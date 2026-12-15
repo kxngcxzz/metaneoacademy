@@ -48,9 +48,44 @@
    image, which showed as a gap inside the frame on every phone and tablet. */
 .bcovers picture{display:block;width:33%;flex:0 0 auto;aspect-ratio:5/8;border-radius:4px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 26px 54px -20px rgba(0,0,0,.8)}
 .bcovers img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
-.bcovers picture:nth-child(1){transform:rotate(-7deg) translateX(16%);z-index:1}
-.bcovers picture:nth-child(2){transform:translateY(-12px);z-index:3;width:36%}
-.bcovers picture:nth-child(3){transform:rotate(7deg) translateX(-16%);z-index:1}
+/* Scroll choreography. --p is written by signal.js as the trio crosses the
+   viewport: 0 on the way in, 1 once it is settled. The three covers start
+   overlapped and flat, then fan open and lift. Only transform and opacity are
+   animated, so this stays on the compositor. The fallback values below are the
+   finished state, so with JavaScript off the fan is simply already open. */
+.bcovers{--p:1}
+.bcovers picture{
+  transform-origin:50% 100%;
+  will-change:transform;
+  opacity:calc(.35 + .65 * var(--p));
+}
+.bcovers picture:nth-child(1){
+  z-index:1;
+  transform:translateX(calc(30% - 14% * var(--p)))
+            translateY(calc(16px - 16px * var(--p)))
+            rotate(calc(-2deg - 5deg * var(--p)));
+}
+.bcovers picture:nth-child(2){
+  z-index:3;width:36%;
+  transform:translateY(calc(10px - 22px * var(--p)))
+            scale(calc(.94 + .06 * var(--p)));
+}
+.bcovers picture:nth-child(3){
+  z-index:1;
+  transform:translateX(calc(-30% + 14% * var(--p)))
+            translateY(calc(16px - 16px * var(--p)))
+            rotate(calc(2deg + 5deg * var(--p)));
+}
+/* The gap-card covers drift a little against their card as it passes. --q is
+   -1 to 1 across the viewport, so the cover is never more than 10px off centre. */
+.gap-vis picture{will-change:transform;transform:translateY(calc(10px * var(--q, 0)))}
+
+@media(prefers-reduced-motion:reduce){
+  /* Hold everything in its finished state and stop writing to it. */
+  .bcovers picture,.gap-vis picture{transition:none!important;will-change:auto}
+  .bcovers{--p:1!important}
+  .gap-vis picture{--q:0!important;transform:none}
+}
 
 /* price cluster */
 .bprow{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-bottom:8px}

@@ -164,6 +164,90 @@ if(nav)addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+/* ---- scroll choreography ----
+   Writes two custom properties and lets CSS decide what to do with them, which
+   keeps the motion in the stylesheet where it can be read and changed:
+     --p  0 to 1   how far a cover trio has settled into view
+     --q -1 to 1   where an element sits relative to the middle of the viewport
+   Everything is read in one rAF pass per frame, so N elements still cost one
+   layout read, and nothing is written during the scroll event itself. */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const fans=[].slice.call(document.querySelectorAll('.bcovers'));
+  const drift=[].slice.call(document.querySelectorAll('.gap-vis picture'));
+  if(!fans.length&&!drift.length)return;
+  const clamp=(n,a,b)=>n<a?a:n>b?b:n;
+  let queued=false,live=[];
+  /* Only elements near the viewport are measured. */
+  const near=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      const i=live.indexOf(e.target);
+      if(e.isIntersecting&&i<0)live.push(e.target);
+      else if(!e.isIntersecting&&i>-1)live.splice(i,1);
+    });
+    frame();
+  },{rootMargin:'20% 0px 20% 0px'});
+  fans.concat(drift).forEach(el=>near.observe(el));
+
+  const ease=t=>t*t*(3-2*t);
+
+  /* One place that decides a trio's value, so init and scroll cannot disagree. */
+  function fanValue(el,vh){
+    const r=el.getBoundingClientRect();
+    const mid=r.top+r.height/2;
+    return ease(clamp((vh*0.95-mid)/(vh*0.33),0,1));
+  }
+
+  function frame(){
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(()=>{
+      queued=false;
+      const vh=innerHeight||document.documentElement.clientHeight;
+      for(const el of live){
+        if(el.dataset.played)continue;   /* the hero plays once, on load */
+        const r=el.getBoundingClientRect();
+        const mid=r.top+r.height/2;
+        if(el.classList.contains('bcovers')){
+          el.style.setProperty('--p',fanValue(el,vh).toFixed(3));
+        }else{
+          el.style.setProperty('--q',clamp((mid-vh/2)/(vh/2),-1,1).toFixed(3));
+        }
+      }
+    });
+  }
+
+  /* A trio sitting above the fold has already finished its scroll run before
+     the user can scroll, so there is nothing left to watch. Those play their
+     fan once on load instead; the ones further down stay scroll-driven. */
+  function playIn(el,ms){
+    el.dataset.played='1';
+    const t0=performance.now();
+    (function step(now){
+      const t=clamp((now-t0)/ms,0,1);
+      el.style.setProperty('--p',ease(t).toFixed(3));
+      if(t<1)requestAnimationFrame(step);
+    })(t0);
+  }
+
+  addEventListener('scroll',frame,{passive:true});
+  addEventListener('resize',frame,{passive:true});
+  frame();
+
+  (function init(){
+    const vh=innerHeight||document.documentElement.clientHeight;
+    fans.forEach(el=>{
+      if(el.getBoundingClientRect().top<vh*0.9){
+        /* above the fold: nothing left to scroll through, so play it once */
+        el.style.setProperty('--p','0');
+        setTimeout(()=>playIn(el,900),160);
+      }else{
+        el.style.setProperty('--p',fanValue(el,vh).toFixed(3));
+      }
+    });
+  })();
+})();
+
 
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */
 document.addEventListener('submit',e=>{
