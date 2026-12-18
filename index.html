@@ -313,6 +313,22 @@
 .close .sec-plate::after,.series .sec-plate::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(5,6,8,.62) 0%,rgba(5,6,8,.78) 45%,rgba(5,6,8,.62) 100%)}
 
+
+/* ---------- REFERENCE-STYLE SECTION HEADS ----------
+   The move the reference leans on throughout: a big centred heading where one
+   phrase carries the accent colour. Cyan, not amber, because these are
+   informational headings and amber on this site means buy. */
+.lede-c{text-align:center;max-width:780px;margin:0 auto 54px}
+.lede-c .eyebrow{display:block;margin-bottom:18px}
+.lede-c h2{font-size:clamp(32px,5vw,62px);line-height:1.0;letter-spacing:-.025em}
+/* .hl is global, not scoped to .lede-c: the closing statement uses the same
+   treatment but is not inside one. */
+.hl{color:var(--cyan);display:block}
+.lede-c p{color:var(--muted);font-size:17px;line-height:1.65;max-width:620px;margin:22px auto 0}
+/* Pill buttons, the other borrowed detail. Only a shape change. */
+.g-ctas .btn,.close .btn,.bcol .btn-amber{border-radius:999px}
+.btn-ghost{border-radius:999px}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
   .bundle-body{grid-template-columns:1fr;padding:34px 24px;gap:36px}
@@ -656,10 +672,10 @@
 <!-- ══════════ THE 3 GAP TRIAGE ══════════ -->
 <section class="sec gaps" id="gaps">
   <div class="wrap">
-    <div class="gaps-head reveal">
-      <div>
-        <span class="eyebrow" style="display:block;margin-bottom:16px">The 3 Gap Framework</span>
-        <h2>Three gaps.<br>You’re stuck in one.</h2>
+    <div class="lede-c reveal">
+        <span class="eyebrow">The 3 Gap Framework</span>
+        <h2>Three gaps.<span class="hl">You're stuck in one.</span></h2>
+        <p>Almost nobody is blocked in all three. Read these in order and stop at the first line that sounds like your last thirty days. That is your gap, and that is your guide.</p>
       </div>
       <p>Almost nobody is blocked in all three. Read these in order and stop at the first line that sounds like your last thirty days. That is your gap, and that is your guide.</p>
     </div>
@@ -928,7 +944,7 @@
   <div class="sec-plate" aria-hidden="true"><picture><source srcset="plate-close-640.webp 640w, plate-close-1024.webp 1024w, plate-close-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="plate-close-1672.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
   <div class="wrap narrow">
     <span class="eyebrow reveal" style="display:block">Last word</span>
-    <h2 class="reveal">The diagnosis is free.<br>The fixes are £19.99.</h2>
+    <h2 class="reveal">The diagnosis is free.<span class="hl" style="display:block">The fixes are £19.99.</span></h2>
     <p class="cp reveal">If you know your gap, close it tonight for £19.99, downloaded in a minute. If you want all three, the Series is £44.99 and it is the complete system.</p>
     <p class="crestate reveal"><b>£59.97</b> → <b>£44.99</b> · just under <b>£15</b> a guide · one-time payment</p>
     <div class="reveal">
