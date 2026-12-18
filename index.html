@@ -43,6 +43,8 @@
 .g-hero-bg img{
   width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;
   opacity:.55;
+  /* scaled up so the parallax travel never exposes an edge */
+  transform:translate3d(0,calc(var(--y,0) * 1px),0) scale(1.14);will-change:transform;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 62%,transparent 97%);
           mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 62%,transparent 97%);
 }
@@ -161,7 +163,8 @@
 /* Keeps the body copy off the brightest part of the plate. */
 .gap-plate::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(14,17,22,.96) 0%,rgba(14,17,22,.86) 42%,rgba(14,17,22,.30) 72%,rgba(14,17,22,.12) 100%)}
-@media(prefers-reduced-motion:reduce){.gap-plate img{transition:none}.gap:hover .gap-plate img{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.gap-plate img{transition:none}.gap:hover .gap-plate img{transform:translateY(-50%)}
+  .g-hero-bg img,.sec-plate img{transform:scale(1.14)!important}}
 @media(max-width:820px){.gap-plate img{opacity:.34}
   .gap-plate::after{background:linear-gradient(180deg,rgba(14,17,22,.90) 0%,rgba(14,17,22,.84) 60%,rgba(14,17,22,.70) 100%)}}
 .gap::after{content:"";position:absolute;inset:0;border-radius:10px;border:1px solid transparent;transition:.35s;pointer-events:none}
@@ -301,7 +304,8 @@
    into the page. The close plate is the amber path, which is the only place
    amber is allowed to dominate because it is the page's final buy. */
 .sec-plate{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.sec-plate img{width:100%;height:100%;object-fit:cover;display:block}
+.sec-plate img{width:100%;height:100%;object-fit:cover;display:block;
+  transform:translate3d(0,calc(var(--y,0) * 1px),0) scale(1.14);will-change:transform}
 .series{position:relative;isolation:isolate}
 .series .sec-plate img{opacity:.5;object-position:50% 50%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);

@@ -175,7 +175,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const fans=[].slice.call(document.querySelectorAll('.bcovers'));
   const drift=[].slice.call(document.querySelectorAll('.gap-vis picture'));
-  if(!fans.length&&!drift.length)return;
+  /* Full-bleed plates travel slower than the page, which is what reads as depth. */
+  const plates=[].slice.call(document.querySelectorAll('.g-hero-bg img,.sec-plate img'));
+  if(!fans.length&&!drift.length&&!plates.length)return;
   const clamp=(n,a,b)=>n<a?a:n>b?b:n;
   let queued=false,live=[];
   /* Only elements near the viewport are measured. */
@@ -187,7 +189,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     });
     frame();
   },{rootMargin:'20% 0px 20% 0px'});
-  fans.concat(drift).forEach(el=>near.observe(el));
+  fans.concat(drift,plates).forEach(el=>near.observe(el));
 
   const ease=t=>t*t*(3-2*t);
 
@@ -210,6 +212,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
         const mid=r.top+r.height/2;
         if(el.classList.contains('bcovers')){
           el.style.setProperty('--p',fanValue(el,vh).toFixed(3));
+        }else if(el.tagName==='IMG'){
+          /* -1 below the fold to 1 above it, scaled to a 44px travel. The image
+             is scaled 1.14 in CSS, which leaves about 7% of its height spare at
+             each end, so this can never pull an edge into view. */
+          el.style.setProperty('--y',(clamp((mid-vh/2)/(vh/2),-1,1)*44).toFixed(1));
         }else{
           el.style.setProperty('--q',clamp((mid-vh/2)/(vh/2),-1,1).toFixed(3));
         }
