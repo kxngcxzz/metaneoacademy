@@ -210,7 +210,7 @@
 .series{background:rgba(10,12,16,.5)}
 .bundle-inner{border:1px solid rgba(243,165,46,.25);background:linear-gradient(135deg,rgba(243,165,46,.05),rgba(47,214,221,.04));border-radius:12px;overflow:hidden;position:relative}
 .bundle-inner::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan))}
-.bundle-body{padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.bundle-body{padding:54px;display:block}
 .bundle-body .btag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px}
 .bundle-body h2{font-size:clamp(30px,4vw,52px);line-height:1;margin-bottom:16px}
 .bundle-body .bdesc{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:34px}
@@ -329,9 +329,36 @@
 .g-ctas .btn,.close .btn,.bcol .btn-amber{border-radius:999px}
 .btn-ghost{border-radius:999px}
 
+
+/* ---------- PLAN CARDS ----------
+   The reference puts its two tiers side by side rather than in a table, and it
+   is the better layout here too: the real decision a visitor makes is one
+   guide or all of them, and a table buries that in arithmetic. Amber is on the
+   Series card only, because that is the one we are asking them to buy. */
+.bundle-head{text-align:center;max-width:720px;margin:0 auto}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px;align-items:stretch}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;
+  padding:30px 28px;background:rgba(10,12,16,.74);position:relative;transition:.3s}
+.plan:hover{border-color:rgba(255,255,255,.26);transform:translateY(-3px)}
+.plan-feat{border-color:rgba(243,165,46,.5);background:linear-gradient(180deg,rgba(243,165,46,.08),rgba(10,12,16,.82))}
+.plan-feat:hover{border-color:rgba(243,165,46,.75)}
+.pl-badge{position:absolute;top:-11px;left:28px;font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:#1a1205;background:var(--amber);padding:4px 11px;border-radius:999px}
+.pl-name{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.pl-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(36px,4.4vw,48px);line-height:1;color:var(--ink)}
+.plan-feat .pl-price{color:var(--amber)}
+.pl-price s{font-size:17px;font-weight:400;color:var(--faint);margin-left:12px}
+.pl-note{font-size:14px;color:var(--muted);margin:14px 0 20px;line-height:1.55;min-height:44px}
+.pl-list{list-style:none;display:grid;gap:10px;margin:0 0 26px;font-size:14px;color:var(--muted);line-height:1.5}
+.pl-list li{display:flex;gap:10px;align-items:flex-start}
+.pl-list li::before{content:"+";color:var(--cyan);font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0}
+.plan-feat .pl-list li::before{color:var(--amber)}
+.plan .btn{width:100%;margin-top:auto;justify-content:center}
+@media(max-width:760px){.plans{grid-template-columns:1fr;gap:26px;margin-top:34px}.pl-note{min-height:0}}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
-  .bundle-body{grid-template-columns:1fr;padding:34px 24px;gap:36px}
+  .bundle-body{padding:34px 22px}
   .bundle-body .bcovers{order:-1;max-width:300px}
     .revgrid{grid-template-columns:1fr}
 }
@@ -783,9 +810,9 @@
   <div class="wrap">
     <div class="bundle-inner reveal">
       <div class="bundle-body">
-        <div>
+        <div class="bundle-head">
           <p class="btag">The complete system — all three gaps</p>
-          <h2>Three gaps.<br>Three guides.<br>One price.</h2>
+          <h2>Three gaps.<br>Three guides.<span class="hl">One price.</span></h2>
           <p class="bdesc">Game Strategy decides who turns up. Algorithm Decoded decides how many. Content Engine decides whether any of it pays you. Buy them one at a time and you pay more and still guess at the order.</p>
           <div class="bcovers">
             <picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w, cover-game-strategy-560.webp 560w" sizes="(max-width:620px) 100px, 190px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" loading="lazy"></picture>
@@ -794,29 +821,36 @@
           </div>
         </div>
 
-        <div class="bcol">
-          <div class="bprow">
-            <span class="bwas">£59.97</span>
-            <span class="bnow">£44.99</span>
+        <div class="plans">
+          <div class="plan">
+            <p class="pl-name">One guide</p>
+            <p class="pl-price">£19.99</p>
+            <p class="pl-note">If you already know which gap is costing you, close that one.</p>
+            <ul class="pl-list">
+              <li>Any single guide, your choice</li>
+              <li>21 or 22 pages, worksheets and a checklist</li>
+              <li>Instant download, read on any device</li>
+            </ul>
+            <a href="#gaps" class="btn btn-ghost" data-cta="plan-single">Find my gap &rarr;</a>
           </div>
-          <span class="bsave" style="margin-bottom:14px">Save £14.98</span>
-          <p class="reframe">Bought separately the three come to £59.97. At £44.99 you are paying full price for two, and £5.01 for the third plus the Bonus Pack.</p>
 
-          <ul class="stack">
-            <li><span>The Social Media Game Strategy — closes the Audience Gap</span><span class="fig">£19.99</span></li>
-            <li><span>The Content Engine Playbook — closes the Conversion Gap</span><span class="fig">£19.99</span></li>
-            <li><span>The Algorithm Decoded — closes the Visibility Gap</span><span class="fig">£19.99</span></li>
-            <li><span>The Creator Bonus Pack — six files</span><span class="fig">Included</span></li>
-            <li><span>Social Media Monetisation 2026 + the 3 Gap Diagnostic</span><span class="fig">Free to everyone</span></li>
-            <li class="total"><span>Total if bought separately</span><span class="fig">£59.97</span></li>
-            <li class="yours"><span>Your price</span><span class="fig">£44.99</span></li>
-          </ul>
-
-          <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="series" data-cta="bundle">Get the Series — £44.99 →</a>
-          <p class="micro" style="text-align:left">Secure checkout on Whop · instant download · one-time payment</p>
-          <p class="micro" style="text-align:left;margin-top:6px">Opens in a new tab · digital products are non-refundable once downloaded (UK Consumer Contracts Regulations) — full detail in our <a href="policies.html">policies</a>.</p>
-          <p class="deliverline">Click, pay, download. You will be reading it within two minutes, on your phone, tablet or laptop, with nothing to cancel. They are PDFs, so if you would rather move fast you can drop one into ChatGPT or Claude and have it pull out the steps.</p>
+          <div class="plan plan-feat">
+            <p class="pl-badge">Best value</p>
+            <p class="pl-name">The Series</p>
+            <p class="pl-price">£44.99 <s>£59.97</s></p>
+            <p class="pl-note">Bought separately the three come to £59.97. You save £14.98, and the Bonus Pack comes with it.</p>
+            <ul class="pl-list">
+              <li>All three guides: Game Strategy, Content Engine, Algorithm Decoded</li>
+              <li>Social Media Monetisation 2026, also free to everyone</li>
+              <li>The Creator Bonus Pack, six files, not sold separately</li>
+              <li>One-time payment, no subscription</li>
+            </ul>
+            <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="series" data-cta="bundle">Get the Series &mdash; £44.99 &rarr;</a>
+          </div>
         </div>
+
+        <p class="micro" style="text-align:center;margin-top:22px">Secure checkout on Whop &middot; instant download &middot; one-time payment</p>
+        <p class="micro" style="text-align:center;margin-top:6px">Digital products are non-refundable once downloaded (UK Consumer Contracts Regulations) &mdash; full detail in our <a href="policies.html">policies</a>.</p>
       </div>
     </div>
 
