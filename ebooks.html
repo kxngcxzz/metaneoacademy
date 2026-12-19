@@ -6,20 +6,20 @@
 <!-- Cookie consent. Loads GA4, the Meta Pixel and the Whop Pixel only after consent (UK PECR). -->
 <script defer src="consent.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Three guides closing the social media income gap: The Game Strategy, Content Engine Playbook, and Algorithm Decoded. £19.99 each, or £44.99 for the full Series of four ebooks plus the Creator Bonus Pack." />
+<meta name="description" content="Three guides that fix the three things between your posts and your customers: The Game Strategy, Content Engine Playbook, and Algorithm Decoded. £19.99 each, or £44.99 for the full Series of four ebooks plus the Creator Bonus Pack." />
 <title>All Social Media Income Ebooks & Guides — Meta Neo Academy</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://metaneoacademy.com/ebooks.html">
 <meta property="og:site_name" content="Meta Neo Academy">
 <meta property="og:title" content="Meta Neo Academy — All Ebooks">
-<meta property="og:description" content="Three guides that close the three gaps between you and real income. £19.99 each, or the full Series for £44.99: four ebooks plus the Creator Bonus Pack.">
+<meta property="og:description" content="Three guides that fix the three things between your posts and your customers. £19.99 each, or the full Series for £44.99: four ebooks plus the Creator Bonus Pack.">
 <meta property="og:image" content="https://metaneoacademy.com/share-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meta Neo Academy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meta Neo Academy — All Ebooks">
-<meta name="twitter:description" content="Three guides that close the three gaps between you and real income. £19.99 each, or the full Series for £44.99: four ebooks plus the Creator Bonus Pack.">
+<meta name="twitter:description" content="Three guides that fix the three things between your posts and your customers. £19.99 each, or the full Series for £44.99: four ebooks plus the Creator Bonus Pack.">
 <meta name="twitter:image" content="https://metaneoacademy.com/share-default.jpg">
 <link rel="canonical" href="https://metaneoacademy.com/ebooks.html">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -41,6 +41,26 @@
 .eb-bundle .p{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--amber);font-weight:700}
 .eb-bundle .p small{font-size:12px;color:var(--muted);font-weight:400}
 .eb-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* ---------- CATALOGUE ----------
+   The three subjects the academy covers. Only a stocked subject is a link;
+   the others state their status rather than opening an empty shelf. */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.cat{display:block;border:1px solid var(--line);border-radius:12px;padding:26px 26px 24px;background:linear-gradient(170deg,var(--surface),var(--bg2));text-align:left;color:inherit;position:relative}
+.cat.live{transition:.3s}
+.cat.live:hover{border-color:var(--line2);transform:translateY(-3px)}
+.cat.soon{opacity:.62}
+.cat .cst{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;display:block}
+.cat.live .cst{color:var(--cyan)}
+.cat.soon .cst{color:var(--faint)}
+.cat h3{font-size:20px;margin-bottom:8px;letter-spacing:-.015em}
+.cat p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.cat .cgo{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);margin-top:16px;display:block}
+.cat-lede{text-align:center;max-width:620px;margin:0 auto 30px}
+.cat-lede p{color:var(--muted);font-size:16px;line-height:1.7}
+.catsec-head{border-top:1px solid var(--line);padding-top:34px;margin-bottom:34px}
+.catsec-head .ct{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.catsec-head h2{font-size:clamp(26px,3.6vw,40px);margin-top:12px;letter-spacing:-.02em}
+@media(max-width:860px){.cats{grid-template-columns:1fr}}
 
 /* BOOKS */
 .book-block{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px;transition:.35s}
@@ -127,7 +147,7 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Meta Neo Academy Ebooks",
-  "description": "Three guides that close the gaps between social media and real income.",
+  "description": "Three guides that fix the three things between posting on social media and getting customers from it.",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -171,9 +191,9 @@
 <main>
 <section class="eb-hero">
   <div class="wrap">
-    <span class="eyebrow reveal in">// The Meta Neo Series — 3 paid guides</span>
+    <span class="eyebrow reveal in">// The Meta Neo Academy library</span>
     <h1 class="reveal in">The complete<br>system.<span class="glow exp">STRATEGY · ENGINE · ALGORITHM</span></h1>
-    <p class="sub reveal in">Three guides. Three gaps closed. Everything you need to grow on social and turn that growth into real income.</p>
+    <p class="sub reveal in">Three guides that fix the three things standing between your posts and your customers. Written for people running a business, not chasing followers.</p>
     <p class="sub reveal in" style="margin-top:-18px">Real examples from a hair salon, a Pilates studio and a bookkeeper.</p>
     <div class="eb-prices reveal in">
       <span class="eb-each">£19.99 each, or</span>
@@ -186,10 +206,39 @@
   </div>
 </section>
 
+<!-- ══════════ THE CATALOGUE ══════════ -->
+<section class="sec" id="library" style="padding-top:10px">
+  <div class="wrap">
+    <div class="cat-lede reveal">
+      <p>The academy covers three subjects. One is written and on sale. The other two are being worked on, and they appear here when there is something real to read.</p>
+    </div>
+    <div class="cats">
+      <a href="#social" class="cat live reveal">
+        <span class="cst">Available now</span>
+        <h3>Social media</h3>
+        <p>How the platforms decide who sees you, who is really watching, and how to turn that attention into customers. Three paid guides and two free ones.</p>
+        <span class="cgo">Read what's inside ↓</span>
+      </a>
+      <div class="cat soon reveal d1">
+        <span class="cst">In development</span>
+        <h3>AI tools</h3>
+        <p>Using open-source AI tools to produce the work, written from an actual build rather than a demo. Nothing published yet.</p>
+      </div>
+      <div class="cat soon reveal d2">
+        <span class="cst">Planned</span>
+        <h3>Putting the two together</h3>
+        <p>Running the whole thing as one system: the AI tools doing the production, the social strategy deciding what gets produced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="books" style="padding-top:40px">
   <div class="wrap">
-    <span class="eyebrow reveal" style="display:block;margin-bottom:14px">// Inside each guide</span>
-    <h2 class="reveal" style="font-size:clamp(28px,4vw,52px);font-weight:800;margin-bottom:48px">Three books.<br>One complete system.</h2>
+    <div class="catsec-head reveal" id="social">
+      <span class="ct">Subject 01 · Social media</span>
+      <h2>Three books. One complete system.</h2>
+    </div>
 
     <!-- BOOK 1 -->
     <div class="book-block reveal">
