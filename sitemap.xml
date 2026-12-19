@@ -13,6 +13,18 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://metaneoacademy.com/blog.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://metaneoacademy.com/blog-3-gap-framework.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://metaneoacademy.com/book-game-strategy.html</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.8</priority>
