@@ -55,7 +55,7 @@
       '#mn-cc p{margin:0;font-size:13.5px;line-height:1.6;color:#9aa2b1;max-width:620px}' +
       '#mn-cc a{color:#2fd6dd}' +
       '#mn-cc .mn-cc-btns{display:flex;gap:10px;flex-wrap:wrap}' +
-      "#mn-cc button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;" +
+      "#mn-cc button{font-family:'Archivo',system-ui,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;" +
       'padding:11px 20px;border-radius:3px;cursor:pointer;border:1px solid transparent;transition:.2s}' +
       '#mn-cc .mn-acc{background:#2fd6dd;color:#04211f}' +
       '#mn-cc .mn-acc:hover{background:#54e7ee}' +

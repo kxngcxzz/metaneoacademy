@@ -38,8 +38,12 @@ main,header.nav,footer.site{position:relative;z-index:2}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.04em;padding:15px 24px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.25s;text-transform:uppercase}
+/* buttons
+   Archivo, not the mono. Monospace on navigation and buttons is the default
+   look of every generated landing page; here it earns its place only on data,
+   so a price inside a button keeps it (.btn b) and the label does not. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Archivo',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:-.005em;padding:15px 24px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.25s}
+.btn b{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.94em;letter-spacing:0}
 .btn-amber{background:var(--amber);color:#1a1205}
 .btn-amber:hover{background:#ffb949;transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(243,165,46,.5)}
 .btn-cyan{background:var(--cyan);color:#04211f}
@@ -54,9 +58,12 @@ header.nav.scrolled{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);border
 .brand{display:flex;align-items:center;gap:11px;font-stretch:130%;font-weight:900;font-size:19px;letter-spacing:.16em}
 .brand .dot{width:9px;height:9px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px var(--cyan)}
 .nav-links{display:flex;gap:34px;align-items:center}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:.03em;transition:.2s}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{padding:11px 18px;font-size:12.5px}
+/* :not(.btn) matters. Without it this rule out-specifies .btn-amber's own
+   colour and paints the nav's buy button grey on amber, which measured
+   1.25:1 against the 9.03:1 of every other amber button on the site. */
+.nav-links a:not(.btn){font-family:'Archivo',system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.01em;transition:.2s}
+.nav-links a:not(.btn):hover{color:var(--ink)}
+.nav-cta{padding:11px 18px;font-size:14px}
 /* ---------- MOBILE MENU ----------
    The burger and the panel are built by signal.js from each page's own
    .nav-links, so all ten pages get the same menu without ten copies of the
@@ -88,7 +95,7 @@ header.nav.scrolled{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);border
 .mn-m-foot{flex:0 0 auto;padding:22px 28px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .mn-m-foot .btn{width:100%}
 .mn-m-foot .btn+.btn{margin-top:10px}
-.mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+.mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'Archivo',system-ui,sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
 body.mn-open{overflow:hidden}
 
 /* FOOTER */
@@ -97,18 +104,18 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
 .foot-top p{color:var(--muted);font-size:14px;margin-top:16px;max-width:360px}
 .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
 .foot-cols .ttl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
-.foot-cols .lk{display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+.foot-cols .lk{display:flex;flex-direction:column;gap:10px;font-family:'Archivo',system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
 .foot-cols .lk a:hover{color:var(--cyan)}
 .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .stars{color:var(--amber);letter-spacing:2px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-family:'Archivo',system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
 
 /* form fields */
-.field input,.field select,.field textarea{background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:15px 16px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:14px;width:100%;transition:.2s}
+.field input,.field select,.field textarea{background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:15px 16px;color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:15px;width:100%;transition:.2s}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.12)}
 .field textarea{resize:vertical;min-height:96px;line-height:1.6}
 .field label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:8px}
-.success{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--cyan);padding:18px 0;line-height:1.6}
+.success{font-family:'Archivo',system-ui,sans-serif;font-size:15.5px;color:var(--cyan);padding:18px 0;line-height:1.6}
 
 @media(max-width:900px){
   /* With JS the links move into the panel, so the bar is just logo + burger
@@ -121,7 +128,7 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
   html.js .nav-in{height:74px;flex-wrap:nowrap;padding:0 28px}
   .nav-in{height:auto;min-height:74px;flex-wrap:wrap;padding:12px 0}
   .nav-links{gap:18px;flex-wrap:wrap}
-  .nav-links a{font-size:12px}
+  .nav-links a:not(.btn){font-size:13.5px}
   .nav-cta{padding:9px 15px;font-size:12px}
 }
 @media(max-width:900px){
