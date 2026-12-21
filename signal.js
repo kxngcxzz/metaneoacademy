@@ -259,7 +259,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* ---- scroll-scrubbed motion ----
    The values below follow the scrollbar, so they rewind when you scroll back.
    Writes, per element:
-     .g-hero        --h   0 to 1, how far the hero has been scrolled away
+     .g-hero, .eb-hero  --h   0 to 1, how far the hero has been scrolled away
      .rise          --s   0 to 1, and --ty, the travel still to go in px
      [data-stage]   --s   0 to 1, how far a staged block has come into place
    Each element's resting position is measured once (and again whenever the
@@ -270,7 +270,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const root=document.documentElement;
-  const hero=document.querySelector('.g-hero');
+  const hero=document.querySelector('.g-hero,.eb-hero');
   const rise=[].slice.call(document.querySelectorAll('.rise'));
   const stage=[].slice.call(document.querySelectorAll('[data-stage]'));
   if(!hero&&!rise.length&&!stage.length)return;
@@ -287,8 +287,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   function measure(){
     const y=scrollY;
     if(hero)heroH=hero.offsetHeight||1;
-    /* Take the current travel back off, so top is where the element rests. */
-    items.forEach(it=>{it.top=it.el.getBoundingClientRect().top+y-(it.ty||0);});
+    /* Take the current travel back off, its own and any rising card's it sits
+       in, so top is where the element rests. */
+    items.forEach(it=>{
+      let off=0;
+      for(let a=it.el;a&&a!==document.body;a=a.parentElement)off+=a._ty||0;
+      it.top=it.el.getBoundingClientRect().top+y-off;
+    });
   }
 
   function frame(){
@@ -310,7 +315,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       if(s===it.last)continue;           /* nothing to write off-screen */
       it.last=s;
       it.el.style.setProperty('--s',s);
-      if(it.kind==='rise'){it.ty=Math.round((1-s)*it.d);it.el.style.setProperty('--ty',it.ty);}
+      if(it.kind==='rise'){it.ty=it.el._ty=Math.round((1-s)*it.d);it.el.style.setProperty('--ty',it.ty);}
     }
   }
 
@@ -324,6 +329,33 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     let pend=false;
     new ResizeObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;measure();write();});}).observe(document.body);
   }
+})();
+
+/* ---- lessons: a page marked Watch opens its animated lesson in the one
+   shared dialog. No video loads until a click. ---- */
+(function(){
+  var dlg=document.getElementById('lesson'); if(!dlg||!dlg.showModal) return;
+  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), current='';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('.in-play'); if(!a) return;
+    e.preventDefault();
+    current=a.getAttribute('data-title');
+    title.textContent=current;
+    /* The footer names and sells the guide this lesson comes from. */
+    var g=dlg.querySelector('.lesson-guide'), buy=dlg.querySelector('.lesson-foot a');
+    if(g&&a.getAttribute('data-guide')) g.textContent=a.getAttribute('data-guide');
+    if(buy&&a.getAttribute('data-href')){buy.href=a.getAttribute('data-href');buy.setAttribute('data-sku',a.getAttribute('data-sku')||'');}
+    vid.poster=a.getAttribute('data-poster');
+    vid.src=a.getAttribute('data-video');
+    dlg.showModal();
+    var p=vid.play(); if(p&&p.catch) p.catch(function(){});
+    if(typeof gtag==='function') gtag('event','lesson_play',{lesson:current});
+  });
+  vid.addEventListener('ended',function(){if(typeof gtag==='function') gtag('event','lesson_complete',{lesson:current});});
+  function shut(){vid.pause();dlg.close();}
+  dlg.querySelector('.lesson-x').addEventListener('click',shut);
+  dlg.addEventListener('click',function(e){if(e.target===dlg) shut();});
+  dlg.addEventListener('close',function(){vid.pause();});
 })();
 
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */

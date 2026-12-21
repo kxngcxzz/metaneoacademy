@@ -141,7 +141,49 @@
   .bundle-body{grid-template-columns:1fr;padding:34px 24px;gap:36px}
   .bcovers{order:-1}
 }
+
+/* ---------- NEW: backdrop, trust line, real pages, motion ----------
+   The shared pieces live in features.css; these rules only fit them to this
+   page's layout. */
+.eb-hero{isolation:isolate}
+.eb-hero .trustrow{margin-top:20px}
+.eb-quiz{display:inline-block;margin-top:14px;font-size:14.5px;font-weight:500;color:var(--cyan);transition:.2s}
+.eb-quiz:hover{opacity:.72}
+/* hero leaves the same way as the home page's */
+.scrolly .eb-hero .wrap>*{translate:0 calc(var(--h,0) * var(--k,0) * 1px);transition:none}
+.scrolly .eb-hero .eyebrow,.scrolly .eb-hero h1,.scrolly .eb-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+.scrolly .eb-hero .eyebrow{--k:96}
+.scrolly .eb-hero h1{--k:90}
+.scrolly .eb-hero .sub{--k:76}
+.scrolly .eb-hero .eb-prices{--k:62}
+.scrolly .eb-hero .eb-ctas{--k:50}
+.scrolly .eb-hero .trustrow,.scrolly .eb-hero .eb-quiz{--k:40}
+/* each cover stands up out of a tilt as its card arrives */
+.book-vis[data-stage]{perspective:1100px}
+.scrolly .book-vis[data-stage] picture{transform-origin:50% 100%;
+  rotate:x calc((1 - var(--s,1)) * 38deg);
+  translate:0 calc((1 - var(--s,1)) * 46px);
+  scale:calc(.9 + .1 * var(--s,1))}
+/* real pages, three to a card */
+.bk-inside{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.bk-inside .bc-tag{margin-bottom:6px}
+.bk-inside .bk-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:6px}
+.in-mini{padding:18px 0 4px}
+.in-mini .in-page{width:33%;margin:0 -9px}
+.in-mini .in-page figcaption{font-size:11.5px;margin-top:10px;line-height:1.35}
+.in-mini .in-badge{bottom:10px;font-size:11.5px;padding:6px 11px 6px 7px;gap:6px}
+.in-mini .in-badge i{width:18px;height:18px}
+.in-mini .in-badge i::after{left:7px;top:5px;border-width:4px 0 4px 6px}
+.scrolly .in-mini.in-panel::before{height:170px;top:46%}
+.scrolly .in-mini.in-panel::after{height:240px;top:46%}
+@media(max-width:760px){
+  /* keep all three in view on a phone instead of the home page's swipe row */
+  .in-mini .in-pages{overflow:visible;justify-content:center;gap:0;padding:0}
+  .in-mini .in-page:nth-child(n){width:33%;margin:0 -3px}
+  .in-mini .in-badge{font-size:0;gap:0;padding:5px}
+}
 </style>
+<link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -190,6 +232,12 @@
 
 <main>
 <section class="eb-hero">
+  <div class="g-hero-bg" aria-hidden="true">
+    <picture>
+      <source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp">
+      <img src="hero-feed-1200.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
   <div class="wrap">
     <span class="eyebrow reveal in">// The Meta Neo Academy library</span>
     <h1 class="reveal in">The complete<br>system.<span class="glow exp">STRATEGY · ENGINE · ALGORITHM</span></h1>
@@ -200,9 +248,14 @@
       <div class="eb-bundle"><span class="l">// All three + free guide + bonuses</span><span class="p">£44.99 <small>full Series</small></span></div>
     </div>
     <div class="eb-ctas reveal in">
-      <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber">Get the full Series — <b>£44.99</b> →</a>
+      <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="series" data-cta="ebooks-hero">Get the full Series — <b>£44.99</b> →</a>
       <a href="#books" class="btn btn-ghost">See what's inside ↓</a>
     </div>
+    <div class="trustrow reveal in">
+      <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop · 3 verified reviews</a>
+      <span class="micro">Secure checkout on Whop</span>
+    </div>
+    <a href="index.html#quiz" class="eb-quiz reveal in">Not sure which one you need? Six yes-or-no questions →</a>
   </div>
 </section>
 
@@ -235,20 +288,20 @@
 
 <section class="sec" id="books" style="padding-top:40px">
   <div class="wrap">
-    <div class="catsec-head reveal" id="social">
+    <div class="catsec-head reveal rise" id="social">
       <span class="ct">Subject 01 · Social media</span>
       <h2>Three books. One complete system.</h2>
     </div>
 
     <!-- BOOK 1 -->
-    <div class="book-block reveal">
-      <div class="book-vis">
+    <div class="book-block reveal rise" data-rise="70">
+      <div class="book-vis" data-stage="cover">
         <div class="glowmark" style="background:radial-gradient(circle,rgba(224,59,59,.1),transparent 70%)"></div>
         <picture><source srcset="cover-game-strategy-320.webp 320w, cover-game-strategy-560.webp 560w" sizes="(max-width:880px) 320px, 280px" type="image/webp"><img src="cover-game-strategy-760.png" alt="The Social Media Game Strategy ebook cover" width="760" height="1213" loading="lazy"></picture>
         <div class="bv-num">// BOOK 01 — STRATEGY</div>
         <h3 class="bv-title">The Social Media<br>Game Strategy</h3>
         <p class="bv-sub">WHO IS IN THE ROOM WHEN YOU POST · 21 PAGES</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-social-media-game-strategy/" target="_blank" rel="noopener" class="btn btn-cyan" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
+        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-social-media-game-strategy/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="strategy" data-cta="ebooks-strategy" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
       </div>
       <div class="book-content">
         <p class="bc-tag">// What you'll learn</p>
@@ -266,18 +319,29 @@
           <li class="ch-item"><span class="ch-n">[10]</span><div class="ch-text"><strong>Checklists</strong></div></li>
         </ul>
         <div class="ch-quote"><p>"Social media is one giant game of attention, and like every game, it has players, and every player wants something."</p><cite>— FROM THE SOCIAL MEDIA GAME STRATEGY</cite></div>
+        <div class="bk-inside">
+          <p class="bc-tag">// Look inside</p>
+          <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF.</p>
+          <div class="in-panel in-mini" data-c="red" data-stage="in">
+            <div class="in-pages">
+          <figure class="in-page"><img src="inside-gs-4-360.webp" srcset="inside-gs-4-360.webp 360w, inside-gs-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Social Media Game Strategy: The 7 players" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.4 · The 7 players</figcaption></figure>
+          <figure class="in-page"><img src="inside-gs-10-360.webp" srcset="inside-gs-10-360.webp 360w, inside-gs-10-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 10 of The Social Media Game Strategy: How to win the awareness game" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.10 · How to win the awareness game</figcaption></figure>
+          <figure class="in-page"><img src="inside-gs-19-360.webp" srcset="inside-gs-19-360.webp 360w, inside-gs-19-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 19 of The Social Media Game Strategy: Your game plan" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.19 · Your game plan</figcaption></figure>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- BOOK 2 -->
-    <div class="book-block rev reveal d1">
-      <div class="book-vis">
+    <div class="book-block rev reveal rise" data-rise="70">
+      <div class="book-vis" data-stage="cover">
         <div class="glowmark" style="background:radial-gradient(circle,rgba(217,154,43,.12),transparent 70%)"></div>
         <picture><source srcset="cover-content-engine-320.webp 320w, cover-content-engine-560.webp 560w" sizes="(max-width:880px) 320px, 280px" type="image/webp"><img src="cover-content-engine-760.png" alt="The Content Engine Playbook ebook cover" width="760" height="1213" loading="lazy"></picture>
         <div class="bv-num">// BOOK 02 — SYSTEM</div>
         <h3 class="bv-title">The Content Engine<br>Playbook</h3>
         <p class="bv-sub">BUILD THE MACHINE THAT MAKES LEADS · 21 PAGES</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-cyan" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
+        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="engine" data-cta="ebooks-engine" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
       </div>
       <div class="book-content">
         <p class="bc-tag">// What you'll learn</p>
@@ -294,18 +358,29 @@
           <li class="ch-item"><span class="ch-n">[09]</span><div class="ch-text"><strong>Your first 30 days</strong></div></li>
         </ul>
         <div class="ch-quote"><p>"A weak fisherman in a pond full of fish will eat better than an expert fisherman in an empty one."</p><cite>— FROM THE CONTENT ENGINE PLAYBOOK</cite></div>
+        <div class="bk-inside">
+          <p class="bc-tag">// Look inside</p>
+          <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
+          <div class="in-panel in-mini" data-c="gold" data-stage="in">
+            <div class="in-pages">
+          <figure class="in-page has-video"><a class="in-play" href="lesson-ce-ch01.mp4" data-video="lesson-ce-ch01.mp4" data-poster="lesson-ce-ch01-poster.webp" data-title="The 4-step filter" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The 4-step filter (0:44)"><img src="inside-ce-4-360.webp" srcset="inside-ce-4-360.webp 360w, inside-ce-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Content Engine Playbook: The 4-step filter" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:44</span></a><figcaption>p.4 · The 4-step filter</figcaption></figure>
+          <figure class="in-page has-video"><a class="in-play" href="lesson-ce-ch02.mp4" data-video="lesson-ce-ch02.mp4" data-poster="lesson-ce-ch02-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: Build the engine (0:47)"><img src="inside-ce-12-360.webp" srcset="inside-ce-12-360.webp 360w, inside-ce-12-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 12 of The Content Engine Playbook: Now the real work starts" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:47</span></a><figcaption>p.12 · Now the real work starts</figcaption></figure>
+          <figure class="in-page has-video"><a class="in-play" href="lesson-ce-ch03.mp4" data-video="lesson-ce-ch03.mp4" data-poster="lesson-ce-ch03-poster.webp" data-title="The accordion" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The accordion (0:41)"><img src="inside-ce-14-360.webp" srcset="inside-ce-14-360.webp 360w, inside-ce-14-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 14 of The Content Engine Playbook: The accordion, quality then quantity then quality" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></a><figcaption>p.14 · The accordion</figcaption></figure>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- BOOK 3 -->
-    <div class="book-block reveal d2">
-      <div class="book-vis">
+    <div class="book-block reveal rise" data-rise="70">
+      <div class="book-vis" data-stage="cover">
         <div class="glowmark"></div>
         <picture><source srcset="cover-algorithm-320.webp 320w, cover-algorithm-560.webp 560w" sizes="(max-width:880px) 320px, 280px" type="image/webp"><img src="cover-algorithm-760.png" alt="The Algorithm Decoded ebook cover" width="760" height="1213" loading="lazy"></picture>
         <div class="bv-num">// BOOK 03 — MECHANICS</div>
         <h3 class="bv-title">The Algorithm Decoded</h3>
         <p class="bv-sub">HOW IT REALLY WORKS UNDER THE HOOD · 22 PAGES</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-cyan" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
+        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="algorithm" data-cta="ebooks-algorithm" style="padding:9px 16px;font-size:12px">Buy now →</a></div>
       </div>
       <div class="book-content">
         <p class="bc-tag">// What you'll learn</p>
@@ -327,6 +402,17 @@
           <li class="ch-item"><span class="ch-n">[14]</span><div class="ch-text"><strong>10-video tracker</strong></div></li>
         </ul>
         <div class="ch-quote"><p>"It’s not random. It’s a machine with one job, and it does that job the same way every single time."</p><cite>— FROM THE ALGORITHM DECODED</cite></div>
+        <div class="bk-inside">
+          <p class="bc-tag">// Look inside</p>
+          <p class="bk-note">Three of the 22 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
+          <div class="in-panel in-mini" data-c="cyan" data-stage="in">
+            <div class="in-pages">
+          <figure class="in-page has-video"><a class="in-play" href="lesson-alg-ch01.mp4" data-video="lesson-alg-ch01.mp4" data-poster="lesson-alg-ch01-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: What happens after you post (0:48)"><img src="inside-alg-6-360.webp" srcset="inside-alg-6-360.webp 360w, inside-alg-6-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 6 of The Algorithm Decoded: What happens after you post" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></a><figcaption>p.6 · What happens after you post</figcaption></figure>
+          <figure class="in-page has-video"><a class="in-play" href="lesson-alg-ch03.mp4" data-video="lesson-alg-ch03.mp4" data-poster="lesson-alg-ch03-poster.webp" data-title="The 200-person test" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: The 200-person test (0:45)"><img src="inside-alg-8-360.webp" srcset="inside-alg-8-360.webp 360w, inside-alg-8-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 8 of The Algorithm Decoded: The 200-person test" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:45</span></a><figcaption>p.8 · The 200-person test</figcaption></figure>
+          <figure class="in-page has-video"><a class="in-play" href="lesson-alg-ch10.mp4" data-video="lesson-alg-ch10.mp4" data-poster="lesson-alg-ch10-poster.webp" data-title="Focus on the cake" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: Focus on the cake (0:38)"><img src="inside-alg-18-360.webp" srcset="inside-alg-18-360.webp 360w, inside-alg-18-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 18 of The Algorithm Decoded: Focus on the cake" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></a><figcaption>p.18 · Focus on the cake</figcaption></figure>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -356,6 +442,7 @@
             <li>Social Media Monetisation 2026 — the free guide</li>
             <li>The Creator Bonus Pack — 6 growth systems (below)</li>
             <li>One-time payment — read on any device</li>
+            <li>Every updated version of all three, free</li>
           </ul>
           <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" style="width:100%">Get the full Series — <b>£44.99</b> →</a>
         </div>
@@ -366,32 +453,41 @@
 
 <section class="sec" id="bonus" style="padding-top:30px">
   <div class="wrap">
-    <span class="eyebrow reveal" style="display:block;margin-bottom:14px">// Included with the Series — free</span>
-    <h2 class="reveal" style="font-size:clamp(28px,4vw,52px);font-weight:800;margin-bottom:14px">The Creator Bonus Pack.</h2>
-    <p class="reveal" style="color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px">Six extra systems to grow faster, create smarter, and post with intention — included free when you get the full Series.</p>
+    <span class="eyebrow reveal rise" style="display:block;margin-bottom:14px">// Included with the Series — free</span>
+    <h2 class="reveal rise" style="font-size:clamp(28px,4vw,52px);font-weight:800;margin-bottom:14px">The Creator Bonus Pack.</h2>
+    <p class="reveal rise" style="color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px">Six extra systems to grow faster, create smarter, and post with intention — included free when you get the full Series.</p>
     <div class="bonusgrid">
-      <div class="bonuscard reveal"><div class="bnum">[01]</div><h3>50 Content Ideas From 1 Topic</h3><p>Turn any single topic into 50 different post ideas, so you never run out of things to make.</p></div>
-      <div class="bonuscard reveal d1"><div class="bnum">[02]</div><h3>100 Ways To Go Viral</h3><p>A library of 100 fill-in-the-blank opening lines built to stop the scroll on Reels, carousels and captions.</p></div>
-      <div class="bonuscard reveal d2"><div class="bnum">[03]</div><h3>Repost Strategy</h3><p>How to use reposts to grow your reach and build relationships that pay you back over time.</p></div>
-      <div class="bonuscard reveal"><div class="bnum">[04]</div><h3>Instagram SEO Playbook</h3><p>How to get found in search rather than waiting on the feed.</p></div>
-      <div class="bonuscard reveal d1"><div class="bnum">[05]</div><h3>Test Reel Blueprint</h3><p>A simple 5-step system to test opening hooks quickly and find what makes strangers stop and watch.</p></div>
-      <div class="bonuscard reveal d2"><div class="bnum">[06]</div><h3>Viral Carousel Guide</h3><p>Design carousels that get two chances to go viral, with a hook on the first slide and the second.</p></div>
+      <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[01]</div><h3>50 Content Ideas From 1 Topic</h3><p>Turn any single topic into 50 different post ideas, so you never run out of things to make.</p></div>
+      <div class="bonuscard reveal d1 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-hooks-192.webp 192w, bonus-hooks-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-hooks-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[02]</div><h3>100 Ways To Go Viral</h3><p>A library of 100 fill-in-the-blank opening lines built to stop the scroll on Reels, carousels and captions.</p></div>
+      <div class="bonuscard reveal d2 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-repost-192.webp 192w, bonus-repost-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-repost-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[03]</div><h3>Repost Strategy</h3><p>How to use reposts to grow your reach and build relationships that pay you back over time.</p></div>
+      <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-seo-192.webp 192w, bonus-seo-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-seo-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[04]</div><h3>Instagram SEO Playbook</h3><p>How to get found in search rather than waiting on the feed.</p></div>
+      <div class="bonuscard reveal d1 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-test-reel-192.webp 192w, bonus-test-reel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-test-reel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[05]</div><h3>Test Reel Blueprint</h3><p>A simple 5-step system to test opening hooks quickly and find what makes strangers stop and watch.</p></div>
+      <div class="bonuscard reveal d2 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-carousel-192.webp 192w, bonus-carousel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-carousel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><div class="bnum">[06]</div><h3>Viral Carousel Guide</h3><p>Design carousels that get two chances to go viral, with a hook on the first slide and the second.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec faq">
   <div class="wrap narrow">
-    <h2 class="reveal">Common questions.</h2>
+    <h2 class="reveal rise">Common questions.</h2>
     <div class="faq-list">
       <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false">Who are these guides for?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>Business owners who want to use social media to get customers, and creators who want to turn their following into income. If you've been posting with nothing to show for it, or getting views but no sales, these are for you.</div></div></div>
       <div class="faq-item reveal d1"><button class="faq-q" type="button" aria-expanded="false">Do I need all three, or can I start with one?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>Each guide works on its own. But they're built as a set, best read in order: Game Strategy, then Content Engine, then Algorithm Decoded. Reading all three gives you the full picture, and the Series price is the cheapest way to get there.</div></div></div>
       <div class="faq-item reveal d2"><button class="faq-q" type="button" aria-expanded="false">Is this just theory, or can I actually use it?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>You can use it straight away. Everything is explained in plain English, and every section ends with something to do. The Algorithm Decoded has a checklist to run before you post. The Content Engine has a 7-step plan. The Game Strategy has a simple worksheet you fill in for your own account.</div></div></div>
       <div class="faq-item reveal d3"><button class="faq-q" type="button" aria-expanded="false">Does this work if I have zero followers?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>Yes — maybe even better. The app doesn't care how many followers you have. It cares whether your posts are good and stay on one clear topic. Starting fresh means no bad habits to undo. These guides show you how to build it right from day one.</div></div></div>
+      <div class="faq-item reveal d1"><button class="faq-q" type="button" aria-expanded="false">Do I get the new versions when a guide is updated?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>Yes. Buy a guide once and every new edition of it is yours, at no extra cost. The platforms change how they work, so the guides are updated to keep up, and everyone who has already bought one gets the new version free.</div></div></div>
       <div class="faq-item reveal"><button class="faq-q" type="button" aria-expanded="false">What's the refund policy?<span class="faq-ic" aria-hidden="true">+</span></button><div class="faq-a"><div>These are digital products delivered instantly, so they're non-refundable once downloaded, in line with UK Consumer Contracts Regulations. If you were double-charged or didn't receive access, open <a href="https://whop.com/orders" target="_blank" rel="noopener">your Whop orders</a> or message <a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener">@_metaneo_</a> and we'll fix it. Full detail on the <a href="policies.html" style="color:var(--cyan)">policies page</a>.</div></div></div>
     </div>
   </div>
 </section>
+<!-- One player for every lesson. Opens only on a click, so no video loads until then. -->
+<dialog class="lesson" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-box">
+    <div class="lesson-top"><p class="lesson-title" id="lesson-title"></p><button type="button" class="lesson-x" aria-label="Close the lesson">&times;</button></div>
+    <video controls playsinline preload="none"></video>
+    <div class="lesson-foot"><span>From <span class="lesson-guide">The Algorithm Decoded</span> · <b>£19.99</b></span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="algorithm" data-cta="lesson">Get the guide →</a></div>
+  </div>
+</dialog>
 </main>
 
 <footer class="site">
