@@ -341,6 +341,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     e.preventDefault();
     current=a.getAttribute('data-title');
     title.textContent=current;
+    /* The footer names and sells the guide this lesson comes from. */
+    var g=dlg.querySelector('.lesson-guide'), buy=dlg.querySelector('.lesson-foot a');
+    if(g&&a.getAttribute('data-guide')) g.textContent=a.getAttribute('data-guide');
+    if(buy&&a.getAttribute('data-href')){buy.href=a.getAttribute('data-href');buy.setAttribute('data-sku',a.getAttribute('data-sku')||'');}
     vid.poster=a.getAttribute('data-poster');
     vid.src=a.getAttribute('data-video');
     dlg.showModal();
