@@ -52,9 +52,30 @@ main,header.nav,footer.site{position:relative;z-index:2}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
 
 /* NAV */
-header.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s;border-bottom:1px solid transparent}
-header.nav.scrolled{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+/* ---------- NAV: floating glass ----------
+   A capsule of frosted glass, like the iPhone's: the page shows through,
+   blurred and a little brighter, with a lit top edge. It firms up slightly
+   once the page scrolls so the links stay readable over busy sections.
+   Header height is unchanged (12px gap + 62px bar = the old 74px), so no
+   page's top padding moves. */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:12px;pointer-events:none}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;pointer-events:auto;
+  padding:0 10px 0 22px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.03),0 10px 34px -12px rgba(0,0,0,.6);
+  transition:background .4s,box-shadow .4s,border-color .4s}
+header.nav.scrolled .nav-in{background:linear-gradient(180deg,rgba(22,26,33,.62),rgba(12,14,19,.52));border-color:rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.03),0 14px 40px -12px rgba(0,0,0,.75)}
+header.nav .wrap.nav-in{max-width:calc(var(--maxw) - 24px)}
+.nav-in .nav-cta{border-radius:999px}
+/* without the blur, glass would just be see-through text: use a solid bar */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .nav-in,header.nav.scrolled .nav-in{background:rgba(10,12,16,.94)}}
+@media(prefers-reduced-transparency:reduce){
+  .nav-in,header.nav.scrolled .nav-in{background:rgba(10,12,16,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:620px){header.nav{padding:10px 12px 0}.nav-in{height:58px;padding:0 6px 0 18px}header.nav .wrap.nav-in{padding:0 6px 0 18px}}
 .brand{display:flex;align-items:center;gap:11px;font-stretch:130%;font-weight:900;font-size:19px;letter-spacing:.16em}
 .brand .dot{width:9px;height:9px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px var(--cyan)}
 .nav-links{display:flex;gap:34px;align-items:center}
@@ -81,7 +102,11 @@ header.nav.scrolled{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);border
    scroll, and body's overflow-x cannot clip a fixed element. */
 #mn-menu-wrap{position:fixed;inset:0;z-index:9500;overflow:hidden;visibility:hidden;pointer-events:none}
 #mn-menu-wrap.open{visibility:visible;pointer-events:auto}
-#mn-menu{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);
+#mn-menu{position:absolute;inset:0;display:flex;flex-direction:column;
+  /* the same glass as the bar, thicker, so the page is only a blur behind it */
+  background:linear-gradient(180deg,rgba(18,22,28,.86),rgba(6,8,11,.94));
+  -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.10);
   transform:translateX(100%);transition:transform .38s cubic-bezier(.16,1,.3,1)}
 #mn-menu-wrap.open #mn-menu{transform:none}
 .mn-m-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px;padding:0 28px;border-bottom:1px solid var(--line)}
@@ -97,6 +122,8 @@ header.nav.scrolled{background:rgba(5,6,8,.82);backdrop-filter:blur(14px);border
 .mn-m-foot .btn+.btn{margin-top:10px}
 .mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'Archivo',system-ui,sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
 body.mn-open{overflow:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mn-menu{background:var(--bg)}}
+@media(prefers-reduced-transparency:reduce){#mn-menu{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* FOOTER */
 footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0 40px}
@@ -139,7 +166,7 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .btn:hover,.btn-amber:hover,.btn-cyan:hover,.btn-ghost:hover{transform:none}
-  header.nav{transition:none}
+  .nav-in{transition:none}
   #mn-menu{transition:none}
 }
 
