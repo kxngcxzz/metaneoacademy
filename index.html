@@ -453,6 +453,59 @@ html:not(.js) .quiz{display:none}
 .gaps::before{content:"";position:absolute;top:0;left:50%;width:min(900px,80%);height:1px;transform:translateX(-50%);
   background:linear-gradient(90deg,transparent,rgba(47,214,221,.55),transparent);box-shadow:0 0 24px 2px rgba(47,214,221,.25)}
 
+/* ---------- LOOK INSIDE ----------
+   Three pages per guide in a shallow fan, the middle one forward. One guide
+   at a time behind tabs; without JavaScript all three panels simply stack. */
+.inside{position:relative;isolation:isolate}
+.inside::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 45% at 50% 62%,rgba(47,214,221,.09),transparent 70%)}
+.in-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 40px;padding:5px;
+  border:1px solid var(--line2);border-radius:999px;width:max-content;max-width:100%;background:rgba(10,12,16,.7)}
+html:not(.js) .in-tabs{display:none}
+.in-tab{font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;transition:.2s}
+.in-tab:hover{color:var(--ink)}
+.in-tab[aria-selected=true]{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.in-tab[aria-selected=true][data-c=cyan]{box-shadow:inset 0 0 0 1px rgba(47,214,221,.5)}
+.in-tab[aria-selected=true][data-c=red]{box-shadow:inset 0 0 0 1px rgba(224,59,59,.55)}
+.in-tab[aria-selected=true][data-c=gold]{box-shadow:inset 0 0 0 1px rgba(217,154,43,.55)}
+.in-panel+.in-panel{margin-top:64px}
+html.js .in-panel+.in-panel{margin-top:0}
+html.js .in-panel[hidden]{display:none}
+.in-name{text-align:center;font-weight:700;font-size:15px;margin-bottom:22px;color:var(--ink)}
+html.js .in-name{display:none}
+.in-pages{display:flex;justify-content:center;align-items:flex-start;gap:0}
+.in-page{width:300px;flex:0 0 auto;margin:0 -14px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.in-page img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line2);
+  box-shadow:0 34px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)}
+.in-page:nth-child(1){transform:rotate(-4deg) translateY(26px)}
+.in-page:nth-child(2){position:relative;z-index:2;transform:scale(1.06)}
+.in-page:nth-child(3){transform:rotate(4deg) translateY(26px)}
+.in-page:hover{z-index:3;position:relative}
+.in-pages .in-page:nth-child(1):hover{transform:rotate(-1deg) translateY(4px) scale(1.04)}
+.in-pages .in-page:nth-child(3):hover{transform:rotate(1deg) translateY(4px) scale(1.04)}
+.in-page figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+.in-panel[data-c=cyan] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(47,214,221,.35),0 0 0 1px rgba(47,214,221,.3)}
+.in-panel[data-c=red] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(224,59,59,.35),0 0 0 1px rgba(224,59,59,.3)}
+.in-panel[data-c=gold] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(217,154,43,.35),0 0 0 1px rgba(217,154,43,.3)}
+.in-buy{display:flex;justify-content:center;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:52px;font-size:14.5px;color:var(--muted)}
+.in-buy b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:600}
+.in-buy .btn{border-radius:999px}
+.in-anim .in-page{animation:inIn .55s cubic-bezier(.16,1,.3,1) both}
+.in-anim .in-page:nth-child(2){animation-delay:.05s}.in-anim .in-page:nth-child(3){animation-delay:.1s}
+@keyframes inIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@media(max-width:1000px){.in-page{width:250px}}
+/* Phones: a swipeable row, flat, one page at a time with the next peeking in. */
+@media(max-width:760px){
+  .in-tabs{width:100%;border-radius:14px;flex-wrap:nowrap;gap:4px}
+  .in-tab{flex:1 1 0;padding:9px 6px;font-size:13px;line-height:1.25;border-radius:10px}
+  .in-pages{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
+    margin:0 -28px;padding:6px 28px 10px;scrollbar-width:none}
+  .in-pages::-webkit-scrollbar{display:none}
+  .in-page,.in-page:nth-child(n){width:62vw;margin:0;transform:none!important;scroll-snap-align:center}
+  .in-buy{margin-top:30px;flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.in-anim .in-page{animation:none}.in-page{transition:none}}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
   .bundle-body{padding:34px 22px}
@@ -983,6 +1036,59 @@ html:not(.js) .quiz{display:none}
   </div>
 </section>
 
+<!-- ══════════ LOOK INSIDE ══════════
+     Nine real pages, three per guide, rendered from the PDFs. Chosen to show the
+     format (diagrams, worksheets, checklists) and to stay clear of anything that
+     needs a client's permission: no named results, no worked money examples. -->
+<section class="sec inside" id="inside">
+  <div class="wrap">
+    <div class="lede-c reveal">
+      <span class="eyebrow">Look inside</span>
+      <h2>Real pages.<span class="hl">Not a sample chapter.</span></h2>
+      <p>Three pages from each guide, exactly as they are in the PDF. Diagrams, worksheets and checklists you fill in for your own account.</p>
+    </div>
+    <div class="in-tabs reveal" role="tablist" aria-label="Choose a guide"><button type="button" role="tab" class="in-tab" id="in-tab-algorithm" aria-controls="in-panel-algorithm" aria-selected="true" data-c="cyan">Algorithm Decoded</button><button type="button" role="tab" class="in-tab" id="in-tab-strategy" aria-controls="in-panel-strategy" aria-selected="false" data-c="red">Game Strategy</button><button type="button" role="tab" class="in-tab" id="in-tab-engine" aria-controls="in-panel-engine" aria-selected="false" data-c="gold">Content Engine</button></div>
+    <div class="in-panels reveal">
+      <div class="in-panel" role="tabpanel" id="in-panel-algorithm" aria-labelledby="in-tab-algorithm" data-c="cyan">
+        <p class="in-name">The Algorithm Decoded</p>
+        <div class="in-pages">
+          <figure class="in-page"><img src="inside-alg-6-360.webp" srcset="inside-alg-6-360.webp 360w, inside-alg-6-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 6 of The Algorithm Decoded: What happens after you post" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.6 · What happens after you post</figcaption></figure>
+          <figure class="in-page"><img src="inside-alg-11-360.webp" srcset="inside-alg-11-360.webp 360w, inside-alg-11-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 11 of The Algorithm Decoded: Two things. That’s all." width="360" height="509" loading="lazy" decoding="async"><figcaption>p.11 · Two things. That’s all.</figcaption></figure>
+          <figure class="in-page"><img src="inside-alg-20-360.webp" srcset="inside-alg-20-360.webp 360w, inside-alg-20-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 20 of The Algorithm Decoded: The pre-post checklist" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.20 · The pre-post checklist</figcaption></figure>
+        </div>
+        <div class="in-buy">
+          <span>The Algorithm Decoded · 22 pages · <b>£19.99</b></span>
+          <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="algorithm" data-cta="inside-algorithm">Get this guide →</a>
+        </div>
+      </div>
+      <div class="in-panel" role="tabpanel" id="in-panel-strategy" aria-labelledby="in-tab-strategy" data-c="red">
+        <p class="in-name">The Social Media Game Strategy</p>
+        <div class="in-pages">
+          <figure class="in-page"><img src="inside-gs-4-360.webp" srcset="inside-gs-4-360.webp 360w, inside-gs-4-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 4 of The Social Media Game Strategy: The 7 players" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.4 · The 7 players</figcaption></figure>
+          <figure class="in-page"><img src="inside-gs-10-360.webp" srcset="inside-gs-10-360.webp 360w, inside-gs-10-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 10 of The Social Media Game Strategy: How to win the awareness game" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.10 · How to win the awareness game</figcaption></figure>
+          <figure class="in-page"><img src="inside-gs-19-360.webp" srcset="inside-gs-19-360.webp 360w, inside-gs-19-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 19 of The Social Media Game Strategy: Your game plan" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.19 · Your game plan</figcaption></figure>
+        </div>
+        <div class="in-buy">
+          <span>The Social Media Game Strategy · 21 pages · <b>£19.99</b></span>
+          <a href="https://whop.com/metaneo/the-social-media-game-strategy/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="strategy" data-cta="inside-strategy">Get this guide →</a>
+        </div>
+      </div>
+      <div class="in-panel" role="tabpanel" id="in-panel-engine" aria-labelledby="in-tab-engine" data-c="gold">
+        <p class="in-name">The Content Engine Playbook</p>
+        <div class="in-pages">
+          <figure class="in-page"><img src="inside-ce-4-360.webp" srcset="inside-ce-4-360.webp 360w, inside-ce-4-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 4 of The Content Engine Playbook: The 4-step filter" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.4 · The 4-step filter</figcaption></figure>
+          <figure class="in-page"><img src="inside-ce-12-360.webp" srcset="inside-ce-12-360.webp 360w, inside-ce-12-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 12 of The Content Engine Playbook: Now the real work starts" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.12 · Now the real work starts</figcaption></figure>
+          <figure class="in-page"><img src="inside-ce-18-360.webp" srcset="inside-ce-18-360.webp 360w, inside-ce-18-720.webp 720w" sizes="(max-width:760px) 62vw, 300px" alt="Page 18 of The Content Engine Playbook: The engine checklist" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.18 · The engine checklist</figcaption></figure>
+        </div>
+        <div class="in-buy">
+          <span>The Content Engine Playbook · 21 pages · <b>£19.99</b></span>
+          <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="engine" data-cta="inside-engine">Get this guide →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ THE SERIES ══════════ -->
 <section class="sec series" id="series">
   <div class="sec-plate" aria-hidden="true"><picture><source srcset="plate-texture-1024.webp 1024w, plate-texture-1916.webp 1916w" sizes="100vw" type="image/webp"><img src="plate-texture-1916.webp" alt="" width="1916" height="821" loading="lazy" decoding="async"></picture></div>
@@ -1247,6 +1353,30 @@ html:not(.js) .quiz{display:none}
   });
   show(false);
 })();
+/* ── Look inside: tabs ── */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.in-tab')); if(!tabs.length) return;
+  function pick(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t, panel=document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; panel.hidden=!on;
+      if(on){panel.classList.remove('in-anim');void panel.offsetWidth;panel.classList.add('in-anim');
+        var row=panel.querySelector('.in-pages'); if(row) row.scrollLeft=0;}
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t);
+      if(typeof gtag==='function') gtag('event','inside_tab',{guide:t.id.replace('in-tab-','')});});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
+      e.preventDefault(); pick(tabs[(i+d+tabs.length)%tabs.length],true);
+    });
+  });
+  pick(tabs[0]);
+  [].slice.call(document.querySelectorAll('.in-panel')).forEach(function(p){p.classList.remove('in-anim')});
+})();
+
 /* ── FAQ accordion ── */
 document.querySelectorAll('.faq-q').forEach(function(q){
   q.addEventListener('click',function(){
