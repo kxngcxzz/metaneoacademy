@@ -256,6 +256,76 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 })();
 
 
+/* ---- scroll-scrubbed motion ----
+   The values below follow the scrollbar, so they rewind when you scroll back.
+   Writes, per element:
+     .g-hero        --h   0 to 1, how far the hero has been scrolled away
+     .rise          --s   0 to 1, and --ty, the travel still to go in px
+     [data-stage]   --s   0 to 1, how far a staged block has come into place
+   Each element's resting position is measured once (and again whenever the
+   page changes height), so a frame does no layout reads at all: it is
+   scrollY arithmetic and a handful of custom-property writes. Measuring the
+   moving element every frame would feed its own translate back into its
+   position. CSS only applies any of it under html.scrolly. */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const root=document.documentElement;
+  const hero=document.querySelector('.g-hero');
+  const rise=[].slice.call(document.querySelectorAll('.rise'));
+  const stage=[].slice.call(document.querySelectorAll('[data-stage]'));
+  if(!hero&&!rise.length&&!stage.length)return;
+  const clamp=(n,a,b)=>n<a?a:n>b?b:n;
+  const ease=t=>t*t*(3-2*t);
+  /* Scrubbed now, so the one-shot reveal would only fight it. */
+  rise.forEach(el=>{el.classList.remove('reveal');io.unobserve(el);});
+
+  const items=rise.map(el=>({el,kind:'rise',d:+el.dataset.rise||56,
+      lag:el.classList.contains('d2')?2:el.classList.contains('d1')?1:0,top:0,ty:0,last:-1}))
+    .concat(stage.map(el=>({el,kind:el.dataset.stage,top:0,last:-1})));
+  let heroH=1,queued=false;
+
+  function measure(){
+    const y=scrollY;
+    if(hero)heroH=hero.offsetHeight||1;
+    /* Take the current travel back off, so top is where the element rests. */
+    items.forEach(it=>{it.top=it.el.getBoundingClientRect().top+y-(it.ty||0);});
+  }
+
+  function frame(){
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(write);
+  }
+  function write(){
+    queued=false;
+    const y=scrollY,vh=innerHeight||root.clientHeight;
+    if(hero)hero.style.setProperty('--h',clamp(y/(heroH*.72),0,1).toFixed(3));
+    for(const it of items){
+      const top=it.top-y;
+      let t;
+      if(it.kind==='rise')t=(vh*.98-top)/(vh*.42)-it.lag*.1;
+      else if(it.kind==='in')t=(vh*.95-top)/(vh*.62);
+      else t=(vh*.95-top)/(vh*.5);
+      const s=Math.round(ease(clamp(t,0,1))*1000)/1000;
+      if(s===it.last)continue;           /* nothing to write off-screen */
+      it.last=s;
+      it.el.style.setProperty('--s',s);
+      if(it.kind==='rise'){it.ty=Math.round((1-s)*it.d);it.el.style.setProperty('--ty',it.ty);}
+    }
+  }
+
+  measure();write();
+  root.classList.add('scrolly');
+  addEventListener('scroll',frame,{passive:true});
+  addEventListener('resize',()=>{measure();frame();},{passive:true});
+  addEventListener('load',()=>{measure();frame();});
+  /* The quiz, the tabs and late images all change the page height. */
+  if(window.ResizeObserver){
+    let pend=false;
+    new ResizeObserver(()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;measure();write();});}).observe(document.body);
+  }
+})();
+
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */
 document.addEventListener('submit',e=>{
   if(!e.target.matches('[data-capture]'))return;

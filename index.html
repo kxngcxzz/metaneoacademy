@@ -456,7 +456,7 @@ html:not(.js) .quiz{display:none}
 /* ---------- LOOK INSIDE ----------
    Three pages per guide in a shallow fan, the middle one forward. One guide
    at a time behind tabs; without JavaScript all three panels simply stack. */
-.inside{position:relative;isolation:isolate}
+.inside{position:relative;isolation:isolate;overflow-x:clip}
 .inside::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(50% 45% at 50% 62%,rgba(47,214,221,.09),transparent 70%)}
 .in-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 40px;padding:5px;
@@ -492,7 +492,7 @@ html.js .in-name{display:none}
 .in-buy .btn{border-radius:999px}
 .in-anim .in-page{animation:inIn .55s cubic-bezier(.16,1,.3,1) both}
 .in-anim .in-page:nth-child(2){animation-delay:.05s}.in-anim .in-page:nth-child(3){animation-delay:.1s}
-@keyframes inIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes inIn{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
 @media(max-width:1000px){.in-page{width:250px}}
 /* Phones: a swipeable row, flat, one page at a time with the next peeking in. */
 @media(max-width:760px){
@@ -575,6 +575,80 @@ html.js .in-name{display:none}
   .reveal{opacity:1;transform:none;transition:none}
   .faq-a{transition:none}
   .faq-ic{transition:none}
+}
+/* ---------- SCROLL-SCRUBBED MOTION ----------
+   Driven by the scrollbar rather than played once, so it runs backwards when
+   you scroll back up. signal.js only adds html.scrolly when motion is allowed,
+   and every value below falls back to the finished state, so without
+   JavaScript or with reduced motion the page is simply still.
+   Only translate, rotate, scale and opacity move: nothing here causes layout.
+   The individual translate/rotate/scale properties are used instead of
+   transform so the hover lifts written with transform still work on top. */
+
+/* Hero: the copy drifts down and fades as you leave, slower the higher it
+   sits, so the covers and the next section rise over it. --h is 0 at the top
+   of the page and 1 once most of the hero has gone. */
+.scrolly .g-hero .wrap>*{translate:0 calc(var(--h,0) * var(--k,0) * 1px);transition:none}
+/* only the words above the buy block fade; the price and the button never dim
+   while any of them is still on screen */
+.scrolly .g-hero .eyebrow,.scrolly .g-hero h1,.scrolly .g-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+.scrolly .g-hero .eyebrow{--k:96}
+.scrolly .g-hero h1{--k:92}
+.scrolly .g-hero .sub{--k:80}
+.scrolly .g-hero .bprow{--k:68}
+.scrolly .g-hero .perunit{--k:62}
+.scrolly .g-hero .g-ctas{--k:54}
+.scrolly .g-hero .trustrow{--k:46}
+.scrolly .g-hero .hero-covers{--k:-40;position:relative;z-index:2}
+.scrolly .g-hero .singleslink,.scrolly .g-hero .wrap>p:last-child{--k:-20}
+/* the backdrop pushes in a little, as if the camera moves towards the horizon */
+.scrolly .g-hero-bg img{scale:calc(1 + var(--h,0) * .1)}
+
+/* Headings and cards rise into place. --ty is the remaining travel in px and
+   --s is 0 to 1; both are written by signal.js, which needs to know the travel
+   so it can measure the element where it will end up. */
+.scrolly .rise{translate:0 calc(var(--ty,0) * 1px);opacity:clamp(0,calc(var(--s,1) * 1.5),1)}
+.scrolly .lede-c.rise,.scrolly h2.rise,.scrolly .bonuswrap h3.rise{scale:calc(.95 + .05 * var(--s,1))}
+/* the cards keep their own hover transition, but the scrubbed values must not lag */
+.scrolly .bonuscard.rise,.scrolly .gap.rise,.scrolly .revcard.rise{transition-property:transform,border-color,background-color,box-shadow}
+
+/* Look inside: the three pages start lying back in 3D, tucked behind the
+   middle one, then stand up and fan out as the section reaches the middle of
+   the screen. A light ring in the guide's colour opens up behind them. */
+.scrolly .in-panel{perspective:1400px;perspective-origin:50% 30%;position:relative;isolation:isolate}
+.scrolly .in-pages{transform-origin:50% 90%;
+  rotate:x calc((1 - var(--s,1)) * 46deg);
+  translate:0 calc((1 - var(--s,1)) * 90px);
+  scale:calc(.84 + .16 * var(--s,1))}
+.scrolly .in-page:nth-child(1){translate:calc((1 - var(--s,1)) * 72%) 0;rotate:calc((1 - var(--s,1)) * 4deg)}
+.scrolly .in-page:nth-child(3){translate:calc((1 - var(--s,1)) * -72%) 0;rotate:calc((1 - var(--s,1)) * -4deg)}
+.in-panel{--ring:47,214,221}
+.in-panel[data-c=red]{--ring:224,59,59}
+.in-panel[data-c=gold]{--ring:217,154,43}
+.scrolly .in-panel::before,.scrolly .in-panel::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:44%}
+/* the ring: a thin lit ellipse, brighter along its top edge */
+.scrolly .in-panel::before{width:min(1040px,112%);height:300px;border-radius:50%;
+  border:1.5px solid rgba(var(--ring),.18);border-top-color:rgba(var(--ring),.85);
+  box-shadow:0 -10px 46px -14px rgba(var(--ring),.7),inset 0 12px 40px -18px rgba(var(--ring),.55);
+  translate:-50% -50%;rotate:-7deg;
+  scale:calc(.55 + .45 * var(--s,1));opacity:calc(var(--s,1) * .95)}
+/* and the pool of light it sits in */
+.scrolly .in-panel::after{width:min(900px,96%);height:420px;translate:-50% -50%;
+  background:radial-gradient(closest-side,rgba(var(--ring),.20),transparent);
+  opacity:var(--s,1)}
+
+/* Plans: the two cards slide in from either side and turn to face you. */
+.scrolly .plans{perspective:1300px}
+.scrolly .plans .plan:first-child{translate:calc((1 - var(--s,1)) * -90px) calc((1 - var(--s,1)) * 40px);rotate:y calc((1 - var(--s,1)) * 22deg);opacity:calc(.25 + .75 * var(--s,1))}
+.scrolly .plans .plan-feat{translate:calc((1 - var(--s,1)) * 90px) calc((1 - var(--s,1)) * 40px);rotate:y calc((1 - var(--s,1)) * -22deg);opacity:calc(.25 + .75 * var(--s,1))}
+
+@media(max-width:760px){
+  /* pages are a swipe row on phones: keep the tilt, drop the tuck */
+  .scrolly .in-page:nth-child(n){translate:none;rotate:none}
+  .scrolly .in-pages{rotate:x calc((1 - var(--s,1)) * 34deg)}
+  .scrolly .in-panel::before{height:200px;top:38%}
+  .scrolly .in-panel::after{height:300px;top:38%}
+  .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
 </style>
 <script type="application/ld+json">
@@ -881,7 +955,7 @@ html.js .in-name{display:none}
 <!-- ══════════ THE 3 GAP TRIAGE ══════════ -->
 <section class="sec gaps" id="gaps">
   <div class="wrap">
-    <div class="lede-c reveal">
+    <div class="lede-c reveal rise">
       <span class="eyebrow">Find your problem</span>
       <h2>Three problems.<span class="hl">You've got one of them.</span></h2>
       <p>Almost nobody has all three. Answer six yes-or-no questions, or read the three below in order and stop at the first one that sounds like your last thirty days. That is the one costing you, and that is the guide you need.</p>
@@ -965,7 +1039,7 @@ html.js .in-name{display:none}
 
     <div class="gaplist">
 
-      <div class="gap reveal" id="gap-visibility" data-c="cyan" data-sku="algorithm">
+      <div class="gap reveal rise" data-rise="80" id="gap-visibility" data-c="cyan" data-sku="algorithm">
         <div class="gap-plate" aria-hidden="true"><picture><source srcset="gap-visibility-560.webp 560w, gap-visibility-1100.webp 1100w" sizes="(max-width:820px) 100vw, 560px" type="image/webp"><img src="gap-visibility-1100.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async"></picture></div>
         <div class="gap-vis">
           <picture><source srcset="cover-algorithm-176.webp 176w, cover-algorithm-320.webp 320w, cover-algorithm-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-algorithm-560.png" alt="The Algorithm Decoded" width="560" height="894" loading="lazy"></picture>
@@ -985,7 +1059,7 @@ html.js .in-name{display:none}
         </div>
       </div>
 
-      <div class="gap reveal d1" id="gap-audience" data-c="red" data-sku="strategy">
+      <div class="gap reveal d1 rise" data-rise="80" id="gap-audience" data-c="red" data-sku="strategy">
         <div class="gap-plate" aria-hidden="true"><picture><source srcset="gap-audience-560.webp 560w, gap-audience-1100.webp 1100w" sizes="(max-width:820px) 100vw, 560px" type="image/webp"><img src="gap-audience-1100.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async"></picture></div>
         <div class="gap-vis">
           <picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w, cover-game-strategy-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" loading="lazy"></picture>
@@ -1005,7 +1079,7 @@ html.js .in-name{display:none}
         </div>
       </div>
 
-      <div class="gap reveal d2" id="gap-conversion" data-c="gold" data-sku="engine">
+      <div class="gap reveal d2 rise" data-rise="80" id="gap-conversion" data-c="gold" data-sku="engine">
         <div class="gap-plate" aria-hidden="true"><picture><source srcset="gap-conversion-560.webp 560w, gap-conversion-1100.webp 1100w" sizes="(max-width:820px) 100vw, 560px" type="image/webp"><img src="gap-conversion-1100.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async"></picture></div>
         <div class="gap-vis">
           <picture><source srcset="cover-content-engine-176.webp 176w, cover-content-engine-320.webp 320w, cover-content-engine-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-content-engine-560.png" alt="The Content Engine Playbook" width="560" height="894" loading="lazy"></picture>
@@ -1039,8 +1113,8 @@ html.js .in-name{display:none}
 <section class="sec honest">
   <div class="sec-plate" aria-hidden="true"><picture><source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="hero-feed-1024.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
   <div class="wrap narrow">
-    <span class="eyebrow reveal" style="display:block">The honest question</span>
-    <h2 class="reveal">You can find all of this for free.<br>Here’s why you haven’t.</h2>
+    <span class="eyebrow reveal rise" style="display:block">The honest question</span>
+    <h2 class="reveal rise">You can find all of this for free.<br>Here’s why you haven’t.</h2>
     <div class="hpanel reveal d1">
       <p class="hard">Free advice is not wrong. It’s unordered.</p>
       <p>A thousand clips, each one true on its own, none of them arranged into something you can follow. You learn that hooks matter. That you should post more. That the algorithm changed again. You never learn which of those applies to your account this month, or what to do first.</p>
@@ -1064,13 +1138,13 @@ html.js .in-name{display:none}
      needs a client's permission: no named results, no worked money examples. -->
 <section class="sec inside" id="inside">
   <div class="wrap">
-    <div class="lede-c reveal">
+    <div class="lede-c reveal rise">
       <span class="eyebrow">Look inside</span>
       <h2>Real pages.<span class="hl">Not a sample chapter.</span></h2>
       <p>Three pages from each guide, exactly as they are in the PDF. Diagrams, worksheets and checklists you fill in for your own account. Where a page says <b>Watch</b>, press it for a short animated lesson on that page.</p>
     </div>
     <div class="in-tabs reveal" role="tablist" aria-label="Choose a guide"><button type="button" role="tab" class="in-tab" id="in-tab-algorithm" aria-controls="in-panel-algorithm" aria-selected="true" data-c="cyan">Algorithm Decoded</button><button type="button" role="tab" class="in-tab" id="in-tab-strategy" aria-controls="in-panel-strategy" aria-selected="false" data-c="red">Game Strategy</button><button type="button" role="tab" class="in-tab" id="in-tab-engine" aria-controls="in-panel-engine" aria-selected="false" data-c="gold">Content Engine</button></div>
-    <div class="in-panels reveal">
+    <div class="in-panels reveal" data-stage="in">
       <div class="in-panel" role="tabpanel" id="in-panel-algorithm" aria-labelledby="in-tab-algorithm" data-c="cyan">
         <p class="in-name">The Algorithm Decoded</p>
         <div class="in-pages">
@@ -1128,7 +1202,7 @@ html.js .in-name{display:none}
           </div>
         </div>
 
-        <div class="plans">
+        <div class="plans" data-stage="plans">
           <div class="plan">
             <p class="pl-name">One guide</p>
             <p class="pl-price">£19.99</p>
@@ -1163,16 +1237,16 @@ html.js .in-name{display:none}
 
     <!-- BONUS PACK -->
     <div class="bonuswrap">
-      <p class="bl reveal">Included free with the Series</p>
-      <h3 class="reveal">The Creator Bonus Pack.</h3>
-      <p class="bp reveal">Six files. Not sold separately, not sold at all. They only come with the Series. Here is exactly what they are.</p>
+      <p class="bl reveal rise">Included free with the Series</p>
+      <h3 class="reveal rise">The Creator Bonus Pack.</h3>
+      <p class="bp reveal rise">Six files. Not sold separately, not sold at all. They only come with the Series. Here is exactly what they are.</p>
       <div class="bonusgrid">
-        <div class="bonuscard reveal"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[01]</p><h4>50 Content Ideas From 1 Topic</h4><p>One topic, fifty posts, so you stop staring at a blank screen.</p></div>
-        <div class="bonuscard reveal d1"><picture class="bicon" aria-hidden="true"><source srcset="bonus-hooks-192.webp 192w, bonus-hooks-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-hooks-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[02]</p><h4>100 Ways To Go Viral</h4><p>A hundred fill-in-the-blank opening lines, ready to use.</p></div>
-        <div class="bonuscard reveal d2"><picture class="bicon" aria-hidden="true"><source srcset="bonus-repost-192.webp 192w, bonus-repost-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-repost-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[03]</p><h4>Repost Strategy</h4><p>Reach you do not have to create from scratch.</p></div>
-        <div class="bonuscard reveal"><picture class="bicon" aria-hidden="true"><source srcset="bonus-seo-192.webp 192w, bonus-seo-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-seo-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[04]</p><h4>Instagram SEO Playbook</h4><p>How to get found in search rather than waiting on the feed.</p></div>
-        <div class="bonuscard reveal d1"><picture class="bicon" aria-hidden="true"><source srcset="bonus-test-reel-192.webp 192w, bonus-test-reel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-test-reel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[05]</p><h4>Test Reel Blueprint</h4><p>A five-step way to find a working hook before you commit to it.</p></div>
-        <div class="bonuscard reveal d2"><picture class="bicon" aria-hidden="true"><source srcset="bonus-carousel-192.webp 192w, bonus-carousel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-carousel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[06]</p><h4>Viral Carousel Guide</h4><p>Two chances to stop the scroll instead of one.</p></div>
+        <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[01]</p><h4>50 Content Ideas From 1 Topic</h4><p>One topic, fifty posts, so you stop staring at a blank screen.</p></div>
+        <div class="bonuscard reveal d1 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-hooks-192.webp 192w, bonus-hooks-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-hooks-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[02]</p><h4>100 Ways To Go Viral</h4><p>A hundred fill-in-the-blank opening lines, ready to use.</p></div>
+        <div class="bonuscard reveal d2 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-repost-192.webp 192w, bonus-repost-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-repost-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[03]</p><h4>Repost Strategy</h4><p>Reach you do not have to create from scratch.</p></div>
+        <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-seo-192.webp 192w, bonus-seo-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-seo-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[04]</p><h4>Instagram SEO Playbook</h4><p>How to get found in search rather than waiting on the feed.</p></div>
+        <div class="bonuscard reveal d1 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-test-reel-192.webp 192w, bonus-test-reel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-test-reel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[05]</p><h4>Test Reel Blueprint</h4><p>A five-step way to find a working hook before you commit to it.</p></div>
+        <div class="bonuscard reveal d2 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-carousel-192.webp 192w, bonus-carousel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-carousel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[06]</p><h4>Viral Carousel Guide</h4><p>Two chances to stop the scroll instead of one.</p></div>
       </div>
     </div>
   </div>
@@ -1181,13 +1255,13 @@ html.js .in-name{display:none}
 <!-- ══════════ PROOF ══════════ -->
 <section class="sec glow-l" id="proof">
   <div class="wrap">
-    <div class="proof-head reveal">
+    <div class="proof-head reveal rise">
       <span class="eyebrow">Verified purchases on Whop</span>
       <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> Rated 5.0 on Whop, read them there →</a>
     </div>
 
     <div class="revgrid">
-      <div class="revcard reveal">
+      <div class="revcard reveal rise" data-rise="80">
         <div class="revtop">
           <div class="mono-tile">S</div>
           <div class="revmeta"><span class="stars">★★★★★</span><span class="rn">S · 19 August 2025</span></div>
@@ -1195,7 +1269,7 @@ html.js .in-name{display:none}
         <p class="vtag">VERIFIED PURCHASE · WHOP</p>
         <blockquote>“This guide exceeded my expectations. It is structured in a way that makes complex ideas straightforward and easy to understand, while also providing depth for those who want to take things further. The strategies are practical, actionable and can be implemented immediately with clear results. What impressed me most was how much clarity it brings to a subject that often feels overwhelming.”</blockquote>
       </div>
-      <div class="revcard reveal d1">
+      <div class="revcard reveal d1 rise" data-rise="80">
         <div class="revtop">
           <div class="mono-tile">M</div>
           <div class="revmeta"><span class="stars">★★★★★</span><span class="rn">Morpheus · 18 August 2025</span></div>
@@ -1203,7 +1277,7 @@ html.js .in-name{display:none}
         <p class="vtag">VERIFIED PURCHASE · WHOP</p>
         <blockquote>“Mindset-shifting, motivational &amp; it offers the spark to get you started on your journey of learning and doing more. I’d recommend.”</blockquote>
       </div>
-      <div class="revcard reveal d2">
+      <div class="revcard reveal d2 rise" data-rise="80">
         <div class="revtop">
           <div class="mono-tile">D</div>
           <div class="revmeta"><span class="stars">★★★★★</span><span class="rn">Dejourn · 16 August 2025</span></div>
@@ -1237,8 +1311,8 @@ html.js .in-name{display:none}
 <!-- ══════════ FAQ ══════════ -->
 <section class="sec faq glow-r" id="faq">
   <div class="wrap narrow">
-    <span class="eyebrow reveal" style="display:block">Before you buy</span>
-    <h2 class="reveal">The questions worth asking.</h2>
+    <span class="eyebrow reveal rise" style="display:block">Before you buy</span>
+    <h2 class="reveal rise">The questions worth asking.</h2>
     <div class="faq-list">
 
       <div class="faq-item reveal">
@@ -1284,8 +1358,8 @@ html.js .in-name{display:none}
 <section class="sec close">
   <div class="sec-plate" aria-hidden="true"><picture><source srcset="plate-close-640.webp 640w, plate-close-1024.webp 1024w, plate-close-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="plate-close-1672.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
   <div class="wrap narrow">
-    <span class="eyebrow reveal" style="display:block">Last word</span>
-    <h2 class="reveal">The diagnosis is free.<span class="hl" style="display:block">The fixes are £19.99.</span></h2>
+    <span class="eyebrow reveal rise" style="display:block">Last word</span>
+    <h2 class="reveal rise">The diagnosis is free.<span class="hl" style="display:block">The fixes are £19.99.</span></h2>
     <p class="cp reveal">If you know which one it is, fix it tonight for £19.99, downloaded in a minute. If you want all three, the Series is £44.99 and it is the complete system.</p>
     <p class="crestate reveal"><b>£59.97</b> → <b>£44.99</b> · just under <b>£15</b> a guide · one-time payment</p>
     <div class="reveal">
