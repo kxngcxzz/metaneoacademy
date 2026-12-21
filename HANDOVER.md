@@ -8,9 +8,9 @@ Last verified: all 10 pages at 375 / 768 / 1440 px and at device pixel ratio 1 a
 
 ---
 
-## Part 1 — Casey's list
+## Part 1 — Owner's list
 
-Things only Casey can do. Roughly in order of how much they cost if left.
+Things only the owner can do. Roughly in order of how much they cost if left.
 
 ### 1. The free guide advertises a product that does not exist — LIVE NOW
 
@@ -58,7 +58,7 @@ exists is a question only the Whop dashboard can answer.
 | Best reel vs first | 445 → 5,617 views (**12×**) |
 | Plus | "Verified badge along the way" |
 
-Attributed to Casey's intervention ("we helped them"), evidenced as "real screenshots"
+Attributed to the owner's intervention ("we helped them"), evidenced as "real screenshots"
 (not reproduced), with **no** "results not typical" caveat anywhere in the book.
 
 **None of this is on the site, and that is the right call.** Before any of it goes public —
@@ -159,7 +159,7 @@ site**: plausible-sounding copy in quote marks that nobody checked against the s
 - The p19 "maths of leaving your 9-5" (£4,000/month, 40 buyers) is echoed **nowhere** on the
   site. Keep it that way, including in ad copy.
 - `policies.html` already carries an earnings disclaimer.
-- The `ebooks.html` chapter lists are Casey's shortened marketing labels, not the books'
+- The `ebooks.html` chapter lists are the owner's shortened marketing labels, not the books'
   printed names. That is intentional and fine.
 
 ---
