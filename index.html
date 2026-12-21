@@ -244,6 +244,16 @@
 .bonusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bonuscard{padding:26px 24px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
 .bonuscard:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
+/* The six icons share one finish and one size: each was cropped to its own
+   shape and set at 90% of a square, so a tall phone and a wide grid read as
+   the same weight. Transparent WebP; the glow sits straight on the card. */
+.bonuscard{position:relative;overflow:hidden}
+.bonuscard::before{content:"";position:absolute;left:-30px;top:-30px;width:200px;height:200px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(47,214,221,.10),transparent);opacity:.7;transition:opacity .3s}
+.bonuscard:hover::before{opacity:1}
+.bicon{display:block;width:96px;height:96px;margin:-6px 0 14px -6px;position:relative}
+.bicon img{width:100%;height:100%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.bonuscard:hover .bicon img{transform:translateY(-3px) scale(1.04)}
 .bonuscard .bnum{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
 .bonuscard h4{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.15;letter-spacing:-.01em}
 .bonuscard p{font-size:13.5px;color:var(--muted);line-height:1.6}
@@ -478,7 +488,12 @@ html:not(.js) .quiz{display:none}
 }
 @media(max-width:560px){
   .bonusgrid{grid-template-columns:1fr}
+  /* One column: icon beside the text rather than above it, so six cards do not run to six screens. */
+  .bonuscard{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:start;padding:22px 20px}
+  .bicon{width:72px;height:72px;margin:0;grid-row:1 / span 3}
+  .bonuscard .bnum{margin-bottom:6px}
 }
+@media(prefers-reduced-motion:reduce){.bonuscard:hover .bicon img{transform:none}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .gap:hover,.bonuscard:hover,.btn:hover{transform:none}
@@ -1024,12 +1039,12 @@ html:not(.js) .quiz{display:none}
       <h3 class="reveal">The Creator Bonus Pack.</h3>
       <p class="bp reveal">Six files. Not sold separately, not sold at all. They only come with the Series. Here is exactly what they are.</p>
       <div class="bonusgrid">
-        <div class="bonuscard reveal"><p class="bnum">[01]</p><h4>50 Content Ideas From 1 Topic</h4><p>One topic, fifty posts, so you stop staring at a blank screen.</p></div>
-        <div class="bonuscard reveal d1"><p class="bnum">[02]</p><h4>100 Ways To Go Viral</h4><p>A hundred fill-in-the-blank opening lines, ready to use.</p></div>
-        <div class="bonuscard reveal d2"><p class="bnum">[03]</p><h4>Repost Strategy</h4><p>Reach you do not have to create from scratch.</p></div>
-        <div class="bonuscard reveal"><p class="bnum">[04]</p><h4>Instagram SEO Playbook</h4><p>How to get found in search rather than waiting on the feed.</p></div>
-        <div class="bonuscard reveal d1"><p class="bnum">[05]</p><h4>Test Reel Blueprint</h4><p>A five-step way to find a working hook before you commit to it.</p></div>
-        <div class="bonuscard reveal d2"><p class="bnum">[06]</p><h4>Viral Carousel Guide</h4><p>Two chances to stop the scroll instead of one.</p></div>
+        <div class="bonuscard reveal"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[01]</p><h4>50 Content Ideas From 1 Topic</h4><p>One topic, fifty posts, so you stop staring at a blank screen.</p></div>
+        <div class="bonuscard reveal d1"><picture class="bicon" aria-hidden="true"><source srcset="bonus-hooks-192.webp 192w, bonus-hooks-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-hooks-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[02]</p><h4>100 Ways To Go Viral</h4><p>A hundred fill-in-the-blank opening lines, ready to use.</p></div>
+        <div class="bonuscard reveal d2"><picture class="bicon" aria-hidden="true"><source srcset="bonus-repost-192.webp 192w, bonus-repost-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-repost-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[03]</p><h4>Repost Strategy</h4><p>Reach you do not have to create from scratch.</p></div>
+        <div class="bonuscard reveal"><picture class="bicon" aria-hidden="true"><source srcset="bonus-seo-192.webp 192w, bonus-seo-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-seo-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[04]</p><h4>Instagram SEO Playbook</h4><p>How to get found in search rather than waiting on the feed.</p></div>
+        <div class="bonuscard reveal d1"><picture class="bicon" aria-hidden="true"><source srcset="bonus-test-reel-192.webp 192w, bonus-test-reel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-test-reel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[05]</p><h4>Test Reel Blueprint</h4><p>A five-step way to find a working hook before you commit to it.</p></div>
+        <div class="bonuscard reveal d2"><picture class="bicon" aria-hidden="true"><source srcset="bonus-carousel-192.webp 192w, bonus-carousel-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-carousel-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><p class="bnum">[06]</p><h4>Viral Carousel Guide</h4><p>Two chances to stop the scroll instead of one.</p></div>
       </div>
     </div>
   </div>
