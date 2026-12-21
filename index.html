@@ -34,37 +34,6 @@
 
 /* ---------- HERO ---------- */
 .g-hero{padding:112px 0 64px;text-align:center;position:relative;isolation:isolate}
-/* Cinematic backdrop. The image is a field of content panels running to a lit
-   horizon; it is anchored so the horizon sits behind the headline and the panel
-   field sits behind the covers and the price. Masked to black at both ends so it
-   joins the page rather than sitting in a box. The particle canvas still shows
-   through the dark top, which gives the two layers some depth together. */
-.g-hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.g-hero-bg img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;
-  opacity:.55;
-  /* scaled up so the parallax travel never exposes an edge */
-  transform:translate3d(0,calc(var(--y,0) * 1px),0) scale(1.14);will-change:transform;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 62%,transparent 97%);
-          mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 62%,transparent 97%);
-}
-/* A touch of the brand cyan pooled at the horizon, plus a scrim.
-   The scrim is not decoration: measured against the plate, the muted body copy
-   came out at 1.99:1 where it crossed the lit panels, against the 4.5:1 that
-   WCAG AA requires. The dark band from 30% to 62% sits exactly under the
-   subhead and the per-unit line and buys that contrast back without flattening
-   the horizon or the field behind the covers. */
-.g-hero-bg::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 70% at 50% 46%,rgba(47,214,221,.10),transparent 60%),
-             linear-gradient(180deg,
-               rgba(5,6,8,.45) 0%,
-               rgba(5,6,8,.30) 22%,
-               rgba(5,6,8,.72) 34%,
-               rgba(5,6,8,.72) 58%,
-               rgba(5,6,8,.34) 72%,
-               rgba(5,6,8,.60) 100%);
-}
 /* Lifted off --muted for the same reason: this copy sits on an image, not on
    the flat page background the token was chosen for. Set on .perunit here and
    on .sub in its own rule below, which would otherwise win on source order. */
@@ -131,19 +100,11 @@
 .bsave{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px}
 .perunit{font-size:14px;color:var(--muted);margin-bottom:22px}
 .g-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.micro{font-size:13px;color:var(--muted);margin-top:16px}
-.trustrow{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}
-.trustrow .micro{margin:0}
 .freelink{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2);transition:.2s}
 .freelink:hover{color:var(--ink)}
-.micro a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:2px}
-.micro a:hover{color:var(--cyan)}
 .singleslink{display:inline-block;font-size:14.5px;font-weight:500;color:var(--cyan);margin-top:4px;transition:.2s}
 .singleslink:hover{opacity:.72}
 
-/* amber outline — single guide buys */
-.btn-amber-line{background:transparent;border-color:rgba(243,165,46,.45);color:var(--amber)}
-.btn-amber-line:hover{background:var(--amber);color:#1a1205;transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(243,165,46,.4)}
 
 /* ---------- GAP TRIAGE ---------- */
 .gaps{background:radial-gradient(80% 60% at 50% 0%,rgba(47,214,221,.06),transparent 60%)}
@@ -244,16 +205,6 @@
 .bonusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bonuscard{padding:26px 24px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
 .bonuscard:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-/* The six icons share one finish and one size: each was cropped to its own
-   shape and set at 90% of a square, so a tall phone and a wide grid read as
-   the same weight. Transparent WebP; the glow sits straight on the card. */
-.bonuscard{position:relative;overflow:hidden}
-.bonuscard::before{content:"";position:absolute;left:-30px;top:-30px;width:200px;height:200px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(47,214,221,.10),transparent);opacity:.7;transition:opacity .3s}
-.bonuscard:hover::before{opacity:1}
-.bicon{display:block;width:96px;height:96px;margin:-6px 0 14px -6px;position:relative}
-.bicon img{width:100%;height:100%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.bonuscard:hover .bicon img{transform:translateY(-3px) scale(1.04)}
 .bonuscard .bnum{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
 .bonuscard h4{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.15;letter-spacing:-.01em}
 .bonuscard p{font-size:13.5px;color:var(--muted);line-height:1.6}
@@ -459,75 +410,6 @@ html:not(.js) .quiz{display:none}
 .inside{position:relative;isolation:isolate;overflow-x:clip}
 .inside::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(50% 45% at 50% 62%,rgba(47,214,221,.09),transparent 70%)}
-.in-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 40px;padding:5px;
-  border:1px solid var(--line2);border-radius:999px;width:max-content;max-width:100%;background:rgba(10,12,16,.7)}
-html:not(.js) .in-tabs{display:none}
-.in-tab{font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;transition:.2s}
-.in-tab:hover{color:var(--ink)}
-.in-tab[aria-selected=true]{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
-.in-tab[aria-selected=true][data-c=cyan]{box-shadow:inset 0 0 0 1px rgba(47,214,221,.5)}
-.in-tab[aria-selected=true][data-c=red]{box-shadow:inset 0 0 0 1px rgba(224,59,59,.55)}
-.in-tab[aria-selected=true][data-c=gold]{box-shadow:inset 0 0 0 1px rgba(217,154,43,.55)}
-.in-panel+.in-panel{margin-top:64px}
-html.js .in-panel+.in-panel{margin-top:0}
-html.js .in-panel[hidden]{display:none}
-.in-name{text-align:center;font-weight:700;font-size:15px;margin-bottom:22px;color:var(--ink)}
-html.js .in-name{display:none}
-.in-pages{display:flex;justify-content:center;align-items:flex-start;gap:0}
-.in-page{width:300px;flex:0 0 auto;margin:0 -14px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.in-page img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line2);
-  box-shadow:0 34px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)}
-.in-page:nth-child(1){transform:rotate(-4deg) translateY(26px)}
-.in-page:nth-child(2){position:relative;z-index:2;transform:scale(1.06)}
-.in-page:nth-child(3){transform:rotate(4deg) translateY(26px)}
-.in-page:hover{z-index:3;position:relative}
-.in-pages .in-page:nth-child(1):hover{transform:rotate(-1deg) translateY(4px) scale(1.04)}
-.in-pages .in-page:nth-child(3):hover{transform:rotate(1deg) translateY(4px) scale(1.04)}
-.in-page figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
-.in-panel[data-c=cyan] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(47,214,221,.35),0 0 0 1px rgba(47,214,221,.3)}
-.in-panel[data-c=red] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(224,59,59,.35),0 0 0 1px rgba(224,59,59,.3)}
-.in-panel[data-c=gold] .in-page:nth-child(2) img{box-shadow:0 34px 80px -30px rgba(217,154,43,.35),0 0 0 1px rgba(217,154,43,.3)}
-.in-buy{display:flex;justify-content:center;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:52px;font-size:14.5px;color:var(--muted)}
-.in-buy b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:600}
-.in-buy .btn{border-radius:999px}
-.in-anim .in-page{animation:inIn .55s cubic-bezier(.16,1,.3,1) both}
-.in-anim .in-page:nth-child(2){animation-delay:.05s}.in-anim .in-page:nth-child(3){animation-delay:.1s}
-@keyframes inIn{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
-@media(max-width:1000px){.in-page{width:250px}}
-/* Phones: a swipeable row, flat, one page at a time with the next peeking in. */
-@media(max-width:760px){
-  .in-tabs{width:100%;border-radius:14px;flex-wrap:nowrap;gap:4px}
-  .in-tab{flex:1 1 0;padding:9px 6px;font-size:13px;line-height:1.25;border-radius:10px}
-  .in-pages{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
-    margin:0 -28px;padding:6px 28px 10px;scrollbar-width:none}
-  .in-pages::-webkit-scrollbar{display:none}
-  .in-page,.in-page:nth-child(n){width:62vw;margin:0;transform:none!important;scroll-snap-align:center}
-  .in-buy{margin-top:30px;flex-direction:column;text-align:center}
-}
-@media(prefers-reduced-motion:reduce){.in-anim .in-page{animation:none}.in-page{transition:none}}
-
-/* Lessons: a Watch badge on the page, and one dialog player. */
-.in-play{display:block;position:relative;border-radius:4px;cursor:pointer}
-.in-play:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.in-badge{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
-  padding:9px 16px 9px 10px;border-radius:999px;background:rgba(5,6,8,.82);border:1px solid rgba(47,214,221,.55);
-  color:var(--ink);font-size:13.5px;font-weight:600;box-shadow:0 10px 30px -8px rgba(47,214,221,.45);backdrop-filter:blur(6px);transition:.25s}
-.in-badge i{width:24px;height:24px;border-radius:50%;background:var(--cyan);position:relative;flex:0 0 auto}
-.in-badge i::after{content:"";position:absolute;left:9px;top:7px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #04211f}
-.in-play:hover .in-badge{background:rgba(5,6,8,.95);border-color:var(--cyan);transform:translateX(-50%) translateY(-2px)}
-.lesson{border:0;padding:0;background:none;max-width:min(1100px,calc(100vw - 24px));width:100%;margin:auto;color:var(--ink)}
-.lesson::backdrop{background:rgba(3,4,6,.86);backdrop-filter:blur(4px)}
-.lesson-box{background:var(--surface);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(47,214,221,.3)}
-.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 12px 12px 22px;border-bottom:1px solid var(--line)}
-.lesson-title{font-weight:700;font-size:16px}
-.lesson-x{width:40px;height:40px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.lesson-x:hover{background:var(--line2)}
-.lesson video{display:block;width:100%;aspect-ratio:16/9;background:#05070a}
-.lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:14px 22px;font-size:14px;color:var(--muted)}
-.lesson-foot b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:600}
-.lesson-foot .btn{border-radius:999px;padding:11px 20px;font-size:14px}
-@media(max-width:620px){.lesson-foot{flex-direction:column;text-align:center}.lesson-foot .btn{width:100%}.in-badge{bottom:12px;font-size:12.5px}}
-
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
   .bundle-body{padding:34px 22px}
@@ -563,12 +445,7 @@ html.js .in-name{display:none}
 }
 @media(max-width:560px){
   .bonusgrid{grid-template-columns:1fr}
-  /* One column: icon beside the text rather than above it, so six cards do not run to six screens. */
-  .bonuscard{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:start;padding:22px 20px}
-  .bicon{width:72px;height:72px;margin:0;grid-row:1 / span 3}
-  .bonuscard .bnum{margin-bottom:6px}
-}
-@media(prefers-reduced-motion:reduce){.bonuscard:hover .bicon img{transform:none}}
+      }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .gap:hover,.bonuscard:hover,.btn:hover{transform:none}
@@ -604,38 +481,6 @@ html.js .in-name{display:none}
 /* the backdrop pushes in a little, as if the camera moves towards the horizon */
 .scrolly .g-hero-bg img{scale:calc(1 + var(--h,0) * .1)}
 
-/* Headings and cards rise into place. --ty is the remaining travel in px and
-   --s is 0 to 1; both are written by signal.js, which needs to know the travel
-   so it can measure the element where it will end up. */
-.scrolly .rise{translate:0 calc(var(--ty,0) * 1px);opacity:clamp(0,calc(var(--s,1) * 1.5),1)}
-.scrolly .lede-c.rise,.scrolly h2.rise,.scrolly .bonuswrap h3.rise{scale:calc(.95 + .05 * var(--s,1))}
-/* the cards keep their own hover transition, but the scrubbed values must not lag */
-.scrolly .bonuscard.rise,.scrolly .gap.rise,.scrolly .revcard.rise{transition-property:transform,border-color,background-color,box-shadow}
-
-/* Look inside: the three pages start lying back in 3D, tucked behind the
-   middle one, then stand up and fan out as the section reaches the middle of
-   the screen. A light ring in the guide's colour opens up behind them. */
-.scrolly .in-panel{perspective:1400px;perspective-origin:50% 30%;position:relative;isolation:isolate}
-.scrolly .in-pages{transform-origin:50% 90%;
-  rotate:x calc((1 - var(--s,1)) * 46deg);
-  translate:0 calc((1 - var(--s,1)) * 90px);
-  scale:calc(.84 + .16 * var(--s,1))}
-.scrolly .in-page:nth-child(1){translate:calc((1 - var(--s,1)) * 72%) 0;rotate:calc((1 - var(--s,1)) * 4deg)}
-.scrolly .in-page:nth-child(3){translate:calc((1 - var(--s,1)) * -72%) 0;rotate:calc((1 - var(--s,1)) * -4deg)}
-.in-panel{--ring:47,214,221}
-.in-panel[data-c=red]{--ring:224,59,59}
-.in-panel[data-c=gold]{--ring:217,154,43}
-.scrolly .in-panel::before,.scrolly .in-panel::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:44%}
-/* the ring: a thin lit ellipse, brighter along its top edge */
-.scrolly .in-panel::before{width:min(1040px,112%);height:300px;border-radius:50%;
-  border:1.5px solid rgba(var(--ring),.18);border-top-color:rgba(var(--ring),.85);
-  box-shadow:0 -10px 46px -14px rgba(var(--ring),.7),inset 0 12px 40px -18px rgba(var(--ring),.55);
-  translate:-50% -50%;rotate:-7deg;
-  scale:calc(.55 + .45 * var(--s,1));opacity:calc(var(--s,1) * .95)}
-/* and the pool of light it sits in */
-.scrolly .in-panel::after{width:min(900px,96%);height:420px;translate:-50% -50%;
-  background:radial-gradient(closest-side,rgba(var(--ring),.20),transparent);
-  opacity:var(--s,1)}
 
 /* Plans: the two cards slide in from either side and turn to face you. */
 .scrolly .plans{perspective:1300px}
@@ -643,14 +488,10 @@ html.js .in-name{display:none}
 .scrolly .plans .plan-feat{translate:calc((1 - var(--s,1)) * 90px) calc((1 - var(--s,1)) * 40px);rotate:y calc((1 - var(--s,1)) * -22deg);opacity:calc(.25 + .75 * var(--s,1))}
 
 @media(max-width:760px){
-  /* pages are a swipe row on phones: keep the tilt, drop the tuck */
-  .scrolly .in-page:nth-child(n){translate:none;rotate:none}
-  .scrolly .in-pages{rotate:x calc((1 - var(--s,1)) * 34deg)}
-  .scrolly .in-panel::before{height:200px;top:38%}
-  .scrolly .in-panel::after{height:300px;top:38%}
   .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
 </style>
+<link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1457,27 +1298,6 @@ html.js .in-name{display:none}
     card.classList.add('lit'); setTimeout(function(){card.classList.remove('lit')},2600);
   });
   show(false);
-})();
-/* ── Lessons ── */
-(function(){
-  var dlg=document.getElementById('lesson'); if(!dlg||!dlg.showModal) return;
-  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), current='';
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('.in-play'); if(!a) return;
-    e.preventDefault();
-    current=a.getAttribute('data-title');
-    title.textContent=current;
-    vid.poster=a.getAttribute('data-poster');
-    vid.src=a.getAttribute('data-video');
-    dlg.showModal();
-    var p=vid.play(); if(p&&p.catch) p.catch(function(){});
-    if(typeof gtag==='function') gtag('event','lesson_play',{lesson:current});
-  });
-  vid.addEventListener('ended',function(){if(typeof gtag==='function') gtag('event','lesson_complete',{lesson:current});});
-  function shut(){vid.pause();dlg.close();}
-  dlg.querySelector('.lesson-x').addEventListener('click',shut);
-  dlg.addEventListener('click',function(e){if(e.target===dlg) shut();});
-  dlg.addEventListener('close',function(){vid.pause();});
 })();
 
 /* ── Look inside: tabs ── */
