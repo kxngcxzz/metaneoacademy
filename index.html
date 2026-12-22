@@ -245,10 +245,11 @@
 .close .cp{font-size:17px;color:var(--muted);max-width:620px;margin:22px auto 10px;line-height:1.65}
 .close .crestate{font-size:14px;color:var(--muted);margin-bottom:26px}
 .close .crestate b{color:var(--ink);font-weight:500;font-family:'JetBrains Mono',monospace}
-.freestrip{display:grid;grid-template-columns:1fr 1.6fr;gap:36px;align-items:center;text-align:left;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.freesec{padding-top:0}
+.freestrip{display:grid;grid-template-columns:1fr 1.9fr;gap:40px;align-items:center;text-align:left;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.025);padding:44px 48px}
 .freestrip img{max-width:170px;width:100%;height:auto;border-radius:6px;border:1px solid var(--line2);box-shadow:0 20px 44px -18px rgba(0,0,0,.8);margin-left:auto}
 .freestrip .fl2{font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:12px}
-.freestrip h3{font-size:24px;margin-bottom:14px}
+.freestrip h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
 .freestrip p{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:22px;max-width:560px}
 /* exit-ramp capture — the only form on the page, and it sits after every buy CTA */
 .freecap{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
@@ -389,7 +390,9 @@ html:not(.js) .quiz{display:none}
 .honest .sec-plate::after{content:"";position:absolute;inset:0;
   background:radial-gradient(70% 60% at 50% 50%,rgba(5,6,8,.55),rgba(5,6,8,.15) 80%)}
 .glow-l,.glow-c,.glow-r{position:relative;isolation:isolate}
-.glow-l::before,.glow-c::before,.glow-r::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.glow-l::before,.glow-c::before,.glow-r::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  /* fades out at both ends, so the light never stops dead at the next section */
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}
 .glow-l::before{background:radial-gradient(55% 60% at 0% 45%,rgba(47,214,221,.13),transparent 70%),
                            radial-gradient(40% 50% at 100% 100%,rgba(27,143,149,.06),transparent 70%)}
 .glow-c::before{background:radial-gradient(60% 80% at 50% 50%,rgba(47,214,221,.05),transparent 70%)}
@@ -424,8 +427,9 @@ html:not(.js) .quiz{display:none}
   .bonusgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .freestrip{grid-template-columns:1fr;text-align:center;gap:26px}
+  .freestrip{grid-template-columns:1fr;text-align:center;gap:26px;padding:34px 22px}
   .freestrip img{margin:0 auto;max-width:140px}
+  .freecap{margin:0 auto;justify-content:center}
   .freestrip p{margin-left:auto;margin-right:auto}
 }
 @media(max-width:620px){
@@ -1048,24 +1052,6 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   </div>
 </section>
 
-<!-- ══════════ WHY PAY ══════════ -->
-<section class="sec honest">
-  <div class="sec-plate" aria-hidden="true"><picture><source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="hero-feed-1024.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
-  <div class="wrap narrow">
-    <h2 class="reveal rise">Why pay when there’s so much free advice?</h2>
-    <div class="hpanel reveal d1">
-      <p>There’s plenty of good free advice. The trouble is that it comes as hundreds of separate clips, and none of them can tell you which tip applies to your account or what to do first. The guides put it in order, so you can work through it one step at a time.</p>
-      <p>Some free advice also sends you after the wrong things, like posting at seven in the evening, using thirty hashtags or changing your settings. The Algorithm Decoded has a chapter called The Cake and the Icing that explains why those make very little difference and what to work on instead.</p>
-
-      <div class="giveaway">
-        <p class="gl">Here’s one idea from The Algorithm Decoded</p>
-        <p class="gb">When you post, the app doesn’t show it to your followers first. It shows it to a small test group of roughly 200 people and watches what they do. You get that test group whether you have eleven followers or a hundred and ten thousand, and what those people do in the first few seconds decides how far your post goes.</p>
-        <p class="gc">The guide goes through that moment step by step, including how the app watches, listens to and reads your video before it picks those 200 people.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ══════════ LOOK INSIDE ══════════
      Nine real pages, three per guide, rendered from the PDFs. Chosen to show the
      format (diagrams, worksheets, checklists) and to stay clear of anything that
@@ -1224,44 +1210,6 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   </div>
 </section>
 
-<!-- ══════════ REELS ══════════
-     Four of the short videos from @_metaneo_. They open in the same player as the
-     lessons. The five-second previews load on hover, or in view on a touch screen. -->
-<section class="sec reels" id="reels">
-  <div class="wrap">
-    <div class="lede-c reveal rise">
-      <h2>Watch our reels</h2>
-      <p>Short videos about starting a page, using AI in your business and how AI works. All of them are faceless. Press one to watch.</p>
-    </div>
-    <div class="rl-row reveal">
-      <button type="button" class="in-play rl-card" data-reel data-video="reel-camera.mp4" data-preview="reel-camera-peek.mp4" data-poster="reel-camera.webp" data-title="You don’t need a £2,000 camera" aria-label="Play the reel: You don’t need a £2,000 camera (0:38)"><span class="rl-pic"><img src="reel-camera.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></span><span class="rl-t">You don’t need a £2,000 camera</span><span class="rl-g">Starting a page</span></button>
-      <button type="button" class="in-play rl-card" data-reel data-video="reel-automation.mp4" data-preview="reel-automation-peek.mp4" data-poster="reel-automation.webp" data-title="How AI automation works" aria-label="Play the reel: How AI automation works (0:48)"><span class="rl-pic"><img src="reel-automation.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></span><span class="rl-t">How AI automation works</span><span class="rl-g">AI for business</span></button>
-      <button type="button" class="in-play rl-card" data-reel data-video="reel-agent.mp4" data-preview="reel-agent-peek.mp4" data-poster="reel-agent.webp" data-title="Build your own AI agent" aria-label="Play the reel: Build your own AI agent (0:41)"><span class="rl-pic"><img src="reel-agent.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></span><span class="rl-t">Build your own AI agent</span><span class="rl-g">AI for business</span></button>
-      <button type="button" class="in-play rl-card" data-reel data-video="reel-chip.mp4" data-preview="reel-chip-peek.mp4" data-poster="reel-chip.webp" data-title="What’s inside an AI chip" aria-label="Play the reel: What’s inside an AI chip (0:50)"><span class="rl-pic"><img src="reel-chip.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:50</span></span><span class="rl-t">What’s inside an AI chip</span><span class="rl-g">How AI works</span></button>
-    </div>
-    <a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener" class="outlink reveal" data-cta="reels-instagram">Follow @_metaneo_ on Instagram →</a>
-  </div>
-</section>
-
-<!-- ══════════ WHY META NEO EXISTS ══════════
-     A teaser. The full mission lives on mission.html. -->
-<section class="mission">
-  <div class="wrap narrow">
-    <span class="eyebrow reveal rise">Why Meta Neo exists</span>
-    <h2 class="reveal rise">Business on social media has a new meta.<span class="hl">These guides teach it.</span></h2>
-    <p class="mp reveal rise">Meta Neo Academy is for people who want to run a business on social media but can’t take the first step, because nobody has explained how it works now. These guides give you the tools to start, whether you want to show your face or stay faceless.</p>
-    <p class="mp reveal rise">The reels and lessons on this page are faceless too. Nobody appears on camera in any of them.</p>
-    <div class="nextg reveal rise">
-      <span class="ng-tag"><i aria-hidden="true"></i>Next guide · Loading…</span>
-      <h3>Build your own AI influencer</h3>
-      <p>How to build your own AI influencer and use it to run your business, so you don’t have to show your own face.</p>
-      <p class="ng-also">Also loading: <b>Ads Masterclass</b> and <b>How to build websites with AI</b>, which includes hands-on lessons.</p>
-      <a href="mission.html" data-cta="home-next-guide">See everything that’s coming →</a>
-    </div>
-    <p class="mlinks reveal rise"><a href="mission.html" data-cta="home-mission">Read the mission →</a><a href="#inside" data-cta="home-mission-lessons">Watch a lesson ↑</a></p>
-  </div>
-</section>
-
 <!-- ══════════ DON'T BUY THESE IF ══════════ -->
 <section class="notforsec glow-c">
   <div class="wrap narrow">
@@ -1323,6 +1271,82 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   </div>
 </section>
 
+<!-- ══════════ WHY META NEO EXISTS ══════════
+     A teaser. The full mission lives on mission.html. -->
+<section class="mission">
+  <div class="wrap narrow">
+    <span class="eyebrow reveal rise">Why Meta Neo exists</span>
+    <h2 class="reveal rise">Business on social media has a new meta.<span class="hl">These guides teach it.</span></h2>
+    <p class="mp reveal rise">Meta Neo Academy is for people who want to run a business on social media but can’t take the first step, because nobody has explained how it works now. These guides give you the tools to start, whether you want to show your face or stay faceless.</p>
+    <p class="mp reveal rise">The reels and lessons on this page are faceless too. Nobody appears on camera in any of them.</p>
+    <div class="nextg reveal rise">
+      <span class="ng-tag"><i aria-hidden="true"></i>Next guide · Loading…</span>
+      <h3>Build your own AI influencer</h3>
+      <p>How to build your own AI influencer and use it to run your business, so you don’t have to show your own face.</p>
+      <p class="ng-also">Also loading: <b>Ads Masterclass</b> and <b>How to build websites with AI</b>, which includes hands-on lessons.</p>
+      <a href="mission.html" data-cta="home-next-guide">See everything that’s coming →</a>
+    </div>
+    <p class="mlinks reveal rise"><a href="mission.html" data-cta="home-mission">Read the mission →</a><a href="#inside" data-cta="home-mission-lessons">Watch a lesson ↑</a></p>
+  </div>
+</section>
+
+<!-- ══════════ REELS ══════════
+     Four of the short videos from @_metaneo_. They open in the same player as the
+     lessons. The five-second previews load on hover, or in view on a touch screen. -->
+<section class="sec reels" id="reels">
+  <div class="wrap">
+    <div class="lede-c reveal rise">
+      <h2>Watch our reels</h2>
+      <p>Short videos about starting a page, using AI in your business and how AI works. All of them are faceless. Press one to watch.</p>
+    </div>
+    <div class="rl-row reveal">
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-camera.mp4" data-preview="reel-camera-peek.mp4" data-poster="reel-camera.webp" data-title="You don’t need a £2,000 camera" aria-label="Play the reel: You don’t need a £2,000 camera (0:38)"><span class="rl-pic"><img src="reel-camera.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></span><span class="rl-t">You don’t need a £2,000 camera</span><span class="rl-g">Starting a page</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-automation.mp4" data-preview="reel-automation-peek.mp4" data-poster="reel-automation.webp" data-title="How AI automation works" aria-label="Play the reel: How AI automation works (0:48)"><span class="rl-pic"><img src="reel-automation.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></span><span class="rl-t">How AI automation works</span><span class="rl-g">AI for business</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-agent.mp4" data-preview="reel-agent-peek.mp4" data-poster="reel-agent.webp" data-title="Build your own AI agent" aria-label="Play the reel: Build your own AI agent (0:41)"><span class="rl-pic"><img src="reel-agent.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></span><span class="rl-t">Build your own AI agent</span><span class="rl-g">AI for business</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-chip.mp4" data-preview="reel-chip-peek.mp4" data-poster="reel-chip.webp" data-title="What’s inside an AI chip" aria-label="Play the reel: What’s inside an AI chip (0:50)"><span class="rl-pic"><img src="reel-chip.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:50</span></span><span class="rl-t">What’s inside an AI chip</span><span class="rl-g">How AI works</span></button>
+    </div>
+    <a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener" class="outlink reveal" data-cta="reels-instagram">Follow @_metaneo_ on Instagram →</a>
+  </div>
+</section>
+
+<!-- ══════════ WHY PAY ══════════ -->
+<section class="sec honest">
+  <div class="sec-plate" aria-hidden="true"><picture><source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="hero-feed-1024.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap narrow">
+    <h2 class="reveal rise">Why pay when there’s so much free advice?</h2>
+    <div class="hpanel reveal d1">
+      <p>There’s plenty of good free advice. The trouble is that it comes as hundreds of separate clips, and none of them can tell you which tip applies to your account or what to do first. The guides put it in order, so you can work through it one step at a time.</p>
+      <p>Some free advice also sends you after the wrong things, like posting at seven in the evening, using thirty hashtags or changing your settings. The Algorithm Decoded has a chapter called The Cake and the Icing that explains why those make very little difference and what to work on instead.</p>
+
+      <div class="giveaway">
+        <p class="gl">Here’s one idea from The Algorithm Decoded</p>
+        <p class="gb">When you post, the app doesn’t show it to your followers first. It shows it to a small test group of roughly 200 people and watches what they do. You get that test group whether you have eleven followers or a hundred and ten thousand, and what those people do in the first few seconds decides how far your post goes.</p>
+        <p class="gc">The guide goes through that moment step by step, including how the app watches, listens to and reads your video before it picks those 200 people.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FREE GUIDE ══════════ -->
+<section class="sec freesec" id="free-guide">
+  <div class="wrap narrow">
+    <div class="freestrip reveal">
+      <picture><source srcset="cover-monetisation-176.webp 176w, cover-monetisation-320.webp 320w, cover-monetisation-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-monetisation-400.png" alt="Social Media Monetisation 2026" width="400" height="566" loading="lazy"></picture>
+      <div>
+        <p class="fl2">Not ready to buy?</p>
+        <h2>Read the free guide first</h2>
+        <p>Social Media Monetisation 2026 is a full guide and it’s free. It comes with the 3 Gap Diagnostic, six questions that take under five minutes and show you what to work on first.</p>
+        <form class="freecap" data-capture action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
+          <input type="email" name="EMAIL" placeholder="your@email.com" required autocomplete="email" aria-label="Your email address">
+          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
+          <button class="btn btn-ghost" type="submit" data-cta="free-guide">Send me the guide</button>
+        </form>
+        <p class="freenote">You can unsubscribe at any time. Or <a href="free.html" style="color:var(--cyan)">read more about it first</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ CLOSE ══════════ -->
 <section class="sec close">
   <div class="sec-plate" aria-hidden="true"><picture><source srcset="plate-close-640.webp 640w, plate-close-1024.webp 1024w, plate-close-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="plate-close-1672.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
@@ -1334,21 +1358,6 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
       <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="series" data-cta="final">Get the Series for <b>£44.99</b></a>
     </div>
     <p class="micro reveal">Secure checkout on Whop · instant download · one-time payment</p>
-
-    <div class="freestrip reveal">
-      <picture><source srcset="cover-monetisation-176.webp 176w, cover-monetisation-320.webp 320w, cover-monetisation-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-monetisation-400.png" alt="Social Media Monetisation 2026" width="400" height="566" loading="lazy"></picture>
-      <div>
-        <p class="fl2">Not ready to buy?</p>
-        <h3>Read the free guide first</h3>
-        <p>Social Media Monetisation 2026 is a full guide and it’s free. It comes with the 3 Gap Diagnostic, six questions that take under five minutes and show you what to work on first.</p>
-        <form class="freecap" data-capture action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
-          <input type="email" name="EMAIL" placeholder="your@email.com" required autocomplete="email" aria-label="Your email address">
-          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
-          <button class="btn btn-ghost" type="submit" data-cta="free-guide">Send me the guide</button>
-        </form>
-        <p class="freenote">You can unsubscribe at any time. Or <a href="free.html" style="color:var(--cyan)">read more about it first</a>.</p>
-      </div>
-    </div>
   </div>
 </section>
 
