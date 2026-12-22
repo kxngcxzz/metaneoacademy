@@ -79,7 +79,6 @@ if(nav)addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40)
   const brand=document.querySelector('header.nav .brand');
   if(brand){
     const c=brand.cloneNode(true);
-    c.removeAttribute('href');
     top.appendChild(c);
   }else{
     top.appendChild(document.createElement('span'));
