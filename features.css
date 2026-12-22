@@ -64,7 +64,6 @@
   /* One column: icon beside the text rather than above it, so six cards do not run to six screens. */
   .bonuscard{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:start;padding:22px 20px}
   .bicon{width:72px;height:72px;margin:0;grid-row:1 / span 3}
-  .bonuscard .bnum{margin-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){.bonuscard:hover .bicon img{transform:none}}
 
@@ -222,7 +221,7 @@ html.js .in-name{display:none}
 /* Next guide card in the home mission teaser: not on sale yet, so cyan (information), no price, no buy button. */
 .nextg{position:relative;margin-top:30px;padding:24px 26px 22px;border-radius:16px;border:1px solid rgba(47,214,221,.28);background:linear-gradient(135deg,rgba(47,214,221,.09),rgba(47,214,221,.015) 60%);max-width:680px;overflow:hidden}
 .nextg::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(47,214,221,.18),transparent 70%);pointer-events:none}
-.nextg .ng-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.nextg .ng-tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cyan)}
 .nextg .ng-tag i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(47,214,221,.6);animation:ngPulse 2.2s infinite}
 @keyframes ngPulse{70%{box-shadow:0 0 0 8px rgba(47,214,221,0)}100%{box-shadow:0 0 0 0 rgba(47,214,221,0)}}
 .nextg h3{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.015em;margin:10px 0 8px;color:var(--ink)}

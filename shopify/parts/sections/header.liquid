@@ -18,9 +18,9 @@
       <a href="/pages/mission"{% if page_key == 'mission' %} aria-current="page"{% endif %}>Mission</a>
       {%- endif -%}
       {%- if template.name == 'product' and product.handle != 'meta-neo-series' and product.available %}
-      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-cyan nav-cta" data-checkout="{{ product.price | divided_by: 100.0 }}">Buy — <b>{{ product.price | money }}</b></a>
+      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-cyan nav-cta" data-checkout="{{ product.price | divided_by: 100.0 }}">Buy for <b>{{ product.price | money }}</b></a>
       {%- else %}
-      <a href="{% render 'buy-url', handle: 'meta-neo-series' %}" class="btn btn-amber nav-cta" data-sku="series" data-cta="nav" data-checkout="44.99">Series — <b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b></a>
+      <a href="{% render 'buy-url', handle: 'meta-neo-series' %}" class="btn btn-amber nav-cta" data-sku="series" data-cta="nav" data-checkout="44.99">Series <b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b></a>
       {%- endif %}
     </nav>
     {%- render 'currency-switch', id: 'cur-switch-header' %}
