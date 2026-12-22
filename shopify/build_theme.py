@@ -34,7 +34,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'lesson-gs-ch01-3d', 'book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas')   # images also served from Files
 
 
 def in_files(name):
@@ -126,7 +126,7 @@ def live_prices(s):
             k = PRICE_OF.get(m.group(1))
             assert k, 'unmapped price ' + m.group(0)
             return "{%% render 'price', of: '%s' %%}" % k
-        out.append(re.sub(r'£(\d+(?:\.\d\d)?)(?![\d.]*\d)', rep, piece))
+        out.append(re.sub(r'£(\d+(?:\.\d\d)?)(?![\d.]*\d)(?!,\d)', rep, piece))
     return ''.join(out)
 
 
@@ -149,7 +149,7 @@ def convert(s):
                 parts.append(' '.join(bits))
             return '%s="%s"' % (name, ', '.join(parts))
         return '%s="%s"' % (name, map_url(val))
-    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-poster|data-atlas|poster|content)="([^"]*)"', attr, s)
+    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-preview|data-poster|data-atlas|poster|content)="([^"]*)"', attr, s)
 
     # a checkout link opens in the same tab
     def same_tab(m):
@@ -240,8 +240,8 @@ def main():
     write('assets/page-home.css', css)
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
-    names = ['hero', 'gaps', 'honest', 'inside', 'series', 'proof', 'mission', 'notfor', 'faq', 'close']
-    labels = ['Hero', 'The three guides', 'Why pay', 'Look inside', 'The Series', 'Reviews',
+    names = ['hero', 'gaps', 'honest', 'inside', 'series', 'proof', 'reels', 'mission', 'notfor', 'faq', 'close']
+    labels = ['Hero', 'The three guides', 'Why pay', 'Look inside', 'The Series', 'Reviews', 'Reels',
               'Why Meta Neo exists', "Don't buy these if", 'FAQ', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
