@@ -1,25 +1,8 @@
 <section class="gen">
-  <div class="wrap narrowish">
-    <header class="gen-head"><h1>{{ 'cart.title' | t }}</h1></header>
-    {%- if cart.item_count > 0 -%}
-    <form action="{{ routes.cart_url }}" method="post" class="gen-cart">
-      {%- for item in cart.items %}
-      <div class="gen-line">
-        <a href="{{ item.url }}" class="t">{{ item.product.title }}</a>
-        <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'cart.quantity' | t }}">
-        <span class="p">{{ item.final_line_price | money }}</span>
-        <a href="{{ item.url_to_remove }}" class="x">{{ 'cart.remove' | t }}</a>
-      </div>
-      {%- endfor %}
-      <div class="gen-total"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></div>
-      <div class="gen-actions">
-        <button type="submit" name="update" class="btn btn-ghost">{{ 'cart.update' | t }}</button>
-        <button type="submit" name="checkout" class="btn btn-amber">{{ 'cart.checkout' | t }}</button>
-      </div>
-    </form>
-    {%- else -%}
-    <p class="gen-empty">{{ 'cart.empty' | t }} <a href="{{ routes.collections_url }}/guides">{{ 'cart.browse' | t }}</a></p>
-    {%- endif -%}
+  <div class="wrap bsk-page">
+    <header class="gen-head"><h1 tabindex="-1">{{ 'cart.title' | t }}</h1></header>
+    <p class="bsk-note" role="status"></p>
+    {% render 'basket', section_id: section.id %}
   </div>
 </section>
 

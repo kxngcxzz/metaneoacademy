@@ -227,15 +227,9 @@ def main():
     js = js.replace("location.pathname.split('/').pop()||'index.html'", "location.pathname")
     js = js.replace('policies.html', '/pages/legal').replace('thank-you.html', '/pages/free-guide-download')
     js = js.replace("location.href='thank-you.html'", "location.href='/pages/free-guide-download'")
-    js = js.replace("""/* ---- analytics: Whop click → InitiateCheckout ---- */""", """/* ---- analytics: checkout-link click → begin_checkout ----
-   Shopify's own pixels (Google & YouTube, Facebook & Instagram apps) report the
-   real checkout. This only fires if a gtag/fbq is on the page. */""")
-    js = js.replace("""const a=e.target.closest('a[href*="whop.com/metaneo"]');if(!a)return;""",
-                    """const a=e.target.closest('a[data-checkout]');if(!a)return;""")
-    js = js.replace("""  const url=a.href;let value=0;
-  if(url.includes('metaneoseries'))value=44.99;
-  else if(url.includes('the-social-media-game-strategy')||url.includes('the-content-engine-playbook')||url.includes('the-algorithm-decoded'))value=19.99;""",
-                    """  let value=parseFloat(a.getAttribute('data-checkout'))||0;""")
+    # clicks on Buy buttons are handled, and reported, by assets/basket.js
+    js, n = re.subn(r"/\* ---- analytics: Whop click.*?\n\}\);\n", '', js, flags=re.S)
+    assert n == 1, 'analytics block not found in signal.js'
     assert 'whop.com' not in js and 'policies.html' not in js and 'thank-you.html' not in js, 'signal.js still points at the old site'
     write('assets/signal.js', js)
     write('assets/dive.js', read('dive.js'))

@@ -1,0 +1,87 @@
+{%- comment -%}
+  What is in the basket: the lines, the Series offer, the total and Checkout.
+  Used by the slide-in panel (sections/cart-drawer) and the basket page
+  (sections/main-cart). basket.js swaps the contents of [data-basket] after each
+  change; without JavaScript the links and the Checkout button still work.
+  Guides are files, so there is only ever one of each and no quantity box.
+  Usage: {% render 'basket', section_id: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign series = all_products['meta-neo-series']
+  assign series_v = series.selected_or_first_available_variant
+  assign handles = 'the-algorithm-decoded,the-social-media-game-strategy,the-content-engine-playbook' | split: ','
+  assign singles = 0
+  assign singles_total = 0
+  assign has_series = false
+  for item in cart.items
+    if item.product.handle == 'meta-neo-series'
+      assign has_series = true
+    elsif handles contains item.product.handle
+      assign singles = singles | plus: 1
+      assign singles_total = singles_total | plus: item.final_line_price
+    endif
+  endfor
+-%}
+{%- capture guides_json -%}
+  {%- for h in handles -%}
+    {%- assign g = all_products[h] -%}
+    {%- if g.id -%}"{{ g.selected_or_first_available_variant.id }}":{{ g.title | json }},{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="bsk-body" data-basket data-section="{{ section_id }}" data-count="{{ cart.item_count }}" data-label="{{ 'cart.open' | t: count: cart.item_count | escape }}" data-value="{{ cart.total_price | divided_by: 100.0 }}" data-currency="{{ cart.currency.iso_code }}" data-series="{{ series_v.id }}" data-guides="{{ guides_json | escape }}">
+{%- if cart.item_count > 0 %}
+  <ul class="bsk-lines" role="list">
+  {%- for item in cart.items %}
+    <li class="bsk-line" data-variant="{{ item.variant_id }}" data-key="{{ item.key | escape }}" data-title="{{ item.product.title | escape }}">
+      <a class="bsk-pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: width: 84, height: 84, loading: 'lazy', alt: '' }}{%- endif -%}
+      </a>
+      <div class="bsk-what">
+        <a class="bsk-t" href="{{ item.url }}">{{ item.product.title }}</a>
+        {%- if item.quantity > 1 %}
+        <span class="bsk-sub">{{ 'cart.copies' | t: count: item.quantity }}</span>
+        {%- endif %}
+        {%- if item.product.handle == 'meta-neo-series' %}
+        <span class="bsk-sub">{{ 'cart.series_has' | t }}</span>
+        {%- elsif has_series and handles contains item.product.handle %}
+        <span class="bsk-sub bsk-dup">{{ 'cart.included' | t }}</span>
+        {%- endif %}
+        <a class="bsk-rm" href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+      </div>
+      <span class="bsk-p">
+        {%- if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s> {% endif -%}
+        {{ item.final_line_price | money }}
+      </span>
+    </li>
+  {%- endfor %}
+  </ul>
+  {%- if singles > 0 and has_series == false and series_v.available %}
+  {%- liquid
+    assign diff = series_v.price | minus: singles_total
+    assign saving = singles_total | minus: series_v.price
+    assign series_price = series_v.price | money
+    assign diff_money = diff | money
+    assign saving_money = saving | money
+  %}
+  <div class="bsk-offer">
+    <p><b>{{ 'cart.offer_title' | t: price: series_price }}</b>
+      {% if diff > 0 %}{{ 'cart.offer_more' | t: amount: diff_money }}{% elsif saving > 0 %}{{ 'cart.offer_less' | t: amount: saving_money }}{% else %}{{ 'cart.offer_same' | t }}{% endif %}</p>
+    <a class="btn btn-amber-line" href="{% render 'buy-url', handle: 'meta-neo-series' %}">{{ 'cart.switch' | t }}</a>
+  </div>
+  {%- endif %}
+  <form class="bsk-foot" action="{{ routes.cart_url }}" method="post">
+    {%- for d in cart.cart_level_discount_applications %}
+    <div class="bsk-row"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>
+    {%- endfor %}
+    <div class="bsk-row bsk-total"><span>{{ 'cart.total' | t }}</span><b>{{ cart.total_price | money }}</b></div>
+    <button type="submit" name="checkout" class="btn btn-amber">{{ 'cart.checkout' | t }}</button>
+    <p class="bsk-small">{{ 'cart.note' | t }}</p>
+  </form>
+{%- else %}
+  <div class="bsk-empty">
+    <p>{{ 'cart.empty' | t }}</p>
+    <a class="btn btn-amber" href="{{ routes.collections_url }}/guides">{{ 'cart.browse' | t }}</a>
+    <a class="bsk-link" href="{{ routes.root_url }}#quiz">{{ 'cart.quiz' | t }}</a>
+  </div>
+{%- endif %}
+</div>

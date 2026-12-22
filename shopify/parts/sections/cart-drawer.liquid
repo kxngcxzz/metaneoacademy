@@ -1,0 +1,14 @@
+<dialog class="bsk" id="basket" aria-labelledby="bsk-title" aria-describedby="bsk-note" data-added="{{ 'cart.added' | t: title: '[title]' | escape }}" data-already="{{ 'cart.already' | t: title: '[title]' | escape }}" data-in-series="{{ 'cart.in_series' | t: title: '[title]' | escape }}" data-swapped="{{ 'cart.swapped' | t | escape }}" data-removed="{{ 'cart.removed' | t: title: '[title]' | escape }}" data-error="{{ 'cart.error' | t | escape }}">
+  <div class="bsk-panel">
+    <div class="bsk-top">
+      <h2 id="bsk-title" tabindex="-1">{{ 'cart.title' | t }}</h2>
+      <button type="button" class="bsk-x" aria-label="{{ 'cart.close' | t }}">&times;</button>
+    </div>
+    <p class="bsk-note" id="bsk-note" role="status"></p>
+    {% render 'basket', section_id: section.id %}
+  </div>
+</dialog>
+
+{% schema %}
+{ "name": "Basket panel", "settings": [] }
+{% endschema %}
