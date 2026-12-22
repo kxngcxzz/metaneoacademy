@@ -41,6 +41,9 @@ jobs:
       # committed is served publicly; these are not meant to be.
       - name: Keep internal notes out of the published site
         run: rm -f HANDOVER.md
+      # The Shopify theme and its build files are not part of this site.
+      - name: Keep the Shopify theme out of the published site
+        run: rm -rf shopify
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

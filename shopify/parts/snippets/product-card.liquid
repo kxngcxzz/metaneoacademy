@@ -1,0 +1,7 @@
+<a href="{{ product.url }}" class="gen-card">
+  {%- if product.featured_image -%}
+    {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(max-width: 620px) 45vw, 220px', alt: product.title }}
+  {%- endif -%}
+  <span class="t">{{ product.title }}</span>
+  <span class="p">{% if product.available %}{{ product.price | money }}{% else %}Coming soon{% endif %}</span>
+</a>

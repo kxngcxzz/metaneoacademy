@@ -1,0 +1,17 @@
+{%- comment -%}
+  Where a "Buy" button goes: straight to Shopify checkout with one copy of the
+  product (a cart permalink), so a single guide is one click from payment.
+  Falls back to the product page if it is sold out, or to the guides if the
+  product has not been created yet.
+  Usage: href="{% render 'buy-url', handle: 'the-algorithm-decoded' %}"
+{%- endcomment -%}
+{%- liquid
+  assign p = all_products[handle]
+  if p.id and p.available
+    echo routes.cart_url | append: '/' | append: p.selected_or_first_available_variant.id | append: ':1'
+  elsif p.id
+    echo p.url
+  else
+    echo routes.all_products_collection_url
+  endif
+-%}

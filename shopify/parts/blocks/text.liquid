@@ -1,0 +1,9 @@
+<div class="gen-rte gen-text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+{% schema %}
+{
+  "name": "Text",
+  "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" }],
+  "presets": [{ "name": "Text" }]
+}
+{% endschema %}

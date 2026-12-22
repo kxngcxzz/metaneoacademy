@@ -1,0 +1,17 @@
+<section class="gen">
+  <div class="wrap">
+    <header class="gen-head"><h1>Collections</h1></header>
+    <div class="gen-cards">
+      {%- for collection in collections -%}
+      <a href="{{ collection.url }}" class="gen-card">
+        {%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', alt: collection.title }}{%- endif -%}
+        <span class="t">{{ collection.title }}</span><span class="p">{{ collection.products_count }} products</span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collections list", "settings": [], "disabled_on": { "groups": ["header", "footer"] } }
+{% endschema %}

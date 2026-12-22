@@ -1,0 +1,12 @@
+<div class="gen-group" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "presets": [{ "name": "Group" }]
+}
+{% endschema %}

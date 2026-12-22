@@ -1,0 +1,17 @@
+Redirect from,Redirect to
+/index.html,/
+/ebooks.html,/collections/guides
+/guides.html,/
+/discovery.html,/
+/book.html,/products/the-algorithm-decoded
+/book-content-engine.html,/products/the-content-engine-playbook
+/book-game-strategy.html,/products/the-social-media-game-strategy
+/mission.html,/pages/mission
+/policies.html,/pages/legal
+/free.html,/pages/free-guide
+/thank-you.html,/pages/free-guide-download
+/order-confirmation.html,/
+/blog.html,/blogs/articles
+/blog-why-social-media-isnt-bringing-customers.html,/blogs/articles/why-social-media-isnt-bringing-customers
+/blog-3-gap-framework.html,/blogs/articles/why-social-media-isnt-bringing-customers
+/404.html,/

@@ -1,0 +1,39 @@
+{%- comment -%}
+  Default product page, for products without a page of their own on the static
+  site (the Series, and new guides such as the AI influencer guide).
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="gen gen-product">
+  <div class="wrap gen-grid">
+    <div class="gen-media">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 820px) 80vw, 420px', alt: product.title }}
+      {%- endif -%}
+    </div>
+    <div class="gen-info">
+      <span class="eyebrow">{{ product.type | default: 'Guide' }}</span>
+      <h1>{{ product.title }}</h1>
+      {%- if product.available %}
+      <div class="gen-price"><span class="now">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</div>
+      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-amber" data-checkout="{{ v.price | divided_by: 100.0 }}">{{ section.settings.buy_label }} — <b>{{ v.price | money }}</b> →</a>
+      <p class="micro gen-micro">{{ section.settings.buy_note }}</p>
+      {%- else %}
+      <p class="gen-price"><span class="now">{{ section.settings.soon_label }}</span></p>
+      {%- endif %}
+      <div class="gen-rte">{{ product.description }}</div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "buy_label", "label": "Buy button", "default": "Buy now" },
+    { "type": "text", "id": "buy_note", "label": "Line under the button", "default": "Secure checkout by Shopify · instant download · one-time payment" },
+    { "type": "text", "id": "soon_label", "label": "When not on sale yet", "default": "Coming soon" }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

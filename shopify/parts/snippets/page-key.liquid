@@ -1,0 +1,43 @@
+{%- comment -%}
+  Names the page so the layout loads that page's stylesheet (assets/page-<key>.css)
+  and its head tags (snippets/meta-tags). Pages that came from the static site
+  have their own key; anything Shopify adds later uses 'generic'.
+{%- endcomment -%}
+{%- liquid
+  assign k = 'generic'
+  case template.name
+    when 'index'
+      assign k = 'home'
+    when 'collection'
+      if template.suffix == 'guides'
+        assign k = 'library'
+      endif
+    when 'product'
+      case template.suffix
+        when 'algorithm'
+          assign k = 'algorithm'
+        when 'game-strategy'
+          assign k = 'strategy'
+        when 'content-engine'
+          assign k = 'engine'
+      endcase
+    when 'page'
+      case template.suffix
+        when 'mission'
+          assign k = 'mission'
+        when 'legal'
+          assign k = 'legal'
+        when 'free-guide'
+          assign k = 'free'
+        when 'free-guide-download'
+          assign k = 'download'
+      endcase
+    when 'blog'
+      assign k = 'blog'
+    when 'article'
+      assign k = 'article'
+    when '404'
+      assign k = 'notfound'
+  endcase
+  echo k
+-%}

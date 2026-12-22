@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en-GB' }}">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- capture page_key -%}{%- render 'page-key' -%}{%- endcapture -%}
+{%- render 'meta-tags', page_key: page_key -%}
+<link rel="icon" href="{{ 'favicon.png' | asset_url }}" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+{{ content_for_header }}
+{%- comment -%} Same cascade as the static site: design system, the page's own styles, then the shared features. {%- endcomment -%}
+{{ 'signal.css' | asset_url | stylesheet_tag }}
+{{ 'page-' | append: page_key | append: '.css' | asset_url | stylesheet_tag }}
+{{ 'features.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="tpl-{{ page_key }}">
+<canvas id="signal-bg" aria-hidden="true"></canvas>
+<div class="bg-vig"></div>
+{% sections 'header-group' %}
+<main id="top">
+{{ content_for_layout }}
+</main>
+{% sections 'footer-group' %}
+{%- render 'lesson-dialog' -%}
+<script src="{{ 'signal.js' | asset_url }}" defer></script>
+</body>
+</html>

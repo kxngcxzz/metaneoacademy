@@ -1,0 +1,25 @@
+<section class="gen">
+  <div class="wrap narrowish">
+    <header class="gen-head"><h1>{{ 'search.title' | t }}</h1></header>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="gen-search">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.title' | t }}">
+      <button type="submit" class="btn btn-ghost">{{ 'search.submit' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      {%- paginate search.results by 20 -%}
+      <div class="gen-results">
+        {%- for item in search.results %}
+        <a href="{{ item.url }}" class="gen-result"><span class="t">{{ item.title }}</span>{% if item.object_type == 'product' %}<span class="p">{{ item.price | money }}</span>{% endif %}</a>
+        {%- else %}
+        <p class="gen-empty">{{ 'search.none' | t: terms: search.terms }}</p>
+        {%- endfor %}
+      </div>
+      {%- if paginate.pages > 1 %}<p class="gen-pages">{{ paginate | default_pagination }}</p>{% endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Search", "settings": [], "disabled_on": { "groups": ["header", "footer"] } }
+{% endschema %}
