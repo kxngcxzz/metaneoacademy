@@ -508,8 +508,9 @@ html:not(.js) .quiz{display:none}
 /* ── The planet of screens, and the guides passing in front of it ──
    dive.js draws the planet on .dive-stage, which stays put while .orbit scrolls
    past. .dive-run is the extra scroll in which you fly through the tunnel; the
-   next section then rises over the end of it. The still image in .globe is only
-   for browsers without JavaScript or WebGL2, and for reduced motion (.flat). */
+   next section then rises over the end of it. With reduced motion the planet is
+   drawn once and stays still (.dive-still). The picture in .globe is only for
+   browsers without JavaScript or WebGL2 (.flat). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orbit{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
 .belt-sec{position:relative;padding:0 0 74px;text-align:center;--iw:max(118vw,1180px);--hz:40px;--w:208px;--gap:46px}
@@ -518,9 +519,9 @@ html:not(.js) .quiz{display:none}
 .globe img{position:absolute;display:block;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(900px + var(--hz) - var(--iw) * .0682);opacity:.86}
 .js .orbit:not(.flat) .globe{display:none}
 .dive,.dive-run{display:none}
-.dive-on .dive{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.dive-stage{position:sticky;top:0;height:100vh;opacity:0;transition:opacity 1s;
-  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.dive-on .dive,.dive-still .dive{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.dive-stage{position:sticky;top:0;height:100vh;opacity:0;transition:opacity 1s}
+.dive-still .dive-stage{position:absolute;inset:0;height:auto}
 .dive-stage.on{opacity:1}
 .dive-stage canvas{display:block;width:100%;height:100%}
 .dive-on .dive-run{display:block;height:180vh}

@@ -34,7 +34,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('book3d-', 'globe-feed-', 'screens-atlas')   # images also served from Files
+FILE_PREFIXES = ('book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas')   # images also served from Files
 
 
 def in_files(name):
