@@ -48,16 +48,16 @@ on the right choose:
 The Series keeps the default template. (Templates only appear once the theme is published, or
 set them right after step 9.)
 
-## 5. Deliver the PDFs: Shopify Digital Downloads
-Install the free **Digital Downloads** app by Shopify (Apps → search "Digital Downloads").
-For each product: **More actions → Digital downloads → Add file**, and attach:
+## 5. Deliver the PDFs: Pendora Downloads
+The store uses the **Pendora Downloads** app (Apps → Pendora Downloads). Use only one delivery app,
+or buyers can get two emails. Attach:
 
 - each guide: its PDF
 - the Series: the three guide PDFs, Social Media Monetisation 2026, and the Creator Bonus Pack files
 
-Buyers get a download link on the order confirmation page and by email.
-After a guide is updated, replace its file here: past buyers' links give them the new edition,
-which is what the site promises ("every updated version, free"). Test it with a past order.
+The store says buyers get a download link on the order confirmation page and by email, so check
+both with a test order. The privacy policy names Pendora; change it there if the app changes.
+The site does not promise free updates to guides (removed December 2026).
 
 ## 6. The guides collection
 **Products → Collections → Create collection**: title `Guides`, type **Automated**, condition
