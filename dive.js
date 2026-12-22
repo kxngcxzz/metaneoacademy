@@ -191,7 +191,7 @@ void main(){
     raf=0;if(!seen||document.hidden)return;
     var goal=Math.max(0,scrollY-top0)/h,d=goal-s,moving=Math.abs(d)>.0006;
     raf=requestAnimationFrame(step);
-    var gap=now-last;
+    var gap=Math.max(0,now-last);
     if(!moving&&!dirty&&gap<30)return;            /* drifting only: about 30 frames a second */
     s=s<0||!moving?goal:s+d*(1-Math.exp(-Math.min(gap,60)/85));
     if(pic&&texOn<1)texOn=Math.min(1,texOn+Math.min(gap,60)/700);
