@@ -524,7 +524,8 @@ html:not(.js) .quiz{display:none}
 .dive-still .dive-stage{position:absolute;inset:0;height:auto}
 .dive-stage.on{opacity:1}
 .dive-stage canvas{display:block;width:100%;height:100%}
-.dive-on .dive-run{display:block;height:180vh}
+.dive-on .dive-run{display:block;height:100vh}
+@media (max-width:700px){.dive-on .dive-run{height:120vh}}
 .dive-on.orbit{margin-bottom:-62vh}
 .dive-on .bh-line{display:none}
 /* the tunnel fades under the heading that follows it */

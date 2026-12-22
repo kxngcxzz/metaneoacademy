@@ -236,7 +236,7 @@ void main(){
   function ease(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 
   function draw(now){
-    var y=s*h,t=(now-t0)/1000,m=ease(.12,1.2,s);
+    var y=s*h,t=(now-t0)/1000,m=ease(.1,1.05,s);
     var k=mix(-1/PLANET,1/R,m),kz=mix(1/PLANET,0,Math.min(1,m*2.2));
     var cam=mix(1.15,R,m)-.38*Math.sin(Math.PI*Math.min(1,m*1.25))*(1-m);
     var f=Math.max(w*.47,(still?innerHeight:h)*.52),dip=Math.acos(1/(1+kz*cam));   /* how far the planet's edge sits below eye level */
