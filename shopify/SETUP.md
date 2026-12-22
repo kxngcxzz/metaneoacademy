@@ -16,6 +16,7 @@ names exactly (the theme finds them by name):
 
 - `lesson-alg-ch01.mp4`, `lesson-alg-ch03.mp4`, `lesson-alg-ch10.mp4`
 - `lesson-ce-ch01.mp4`, `lesson-ce-ch02.mp4`, `lesson-ce-ch03.mp4`
+- `lesson-gs-ch01.mp4`, `lesson-gs-ch03.mp4`
 - `social-media-monetisation-2026.pdf`, `3-gap-diagnostic.pdf` (the free guide and its diagnostic)
 
 The paid guide PDFs do **not** go here. Files in this area are public.
