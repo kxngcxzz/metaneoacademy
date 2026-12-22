@@ -466,15 +466,10 @@ html:not(.js) .quiz{display:none}
 .scrolly .g-hero .wrap>*{translate:0 calc(var(--h,0) * var(--k,0) * 1px);transition:none}
 /* only the words above the buy block fade; the price and the button never dim
    while any of them is still on screen */
-.scrolly .g-hero .eyebrow,.scrolly .g-hero h1,.scrolly .g-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
-.scrolly .g-hero .eyebrow{--k:96}
-.scrolly .g-hero h1{--k:92}
-.scrolly .g-hero .sub{--k:80}
-.scrolly .g-hero .g-ctas{--k:64}
-.scrolly .g-hero .trustrow{--k:52}
-/* the backdrop pushes in a little, as if the camera moves towards the horizon */
-.scrolly .g-hero-bg img{scale:calc(1 + var(--h,0) * .1)}
-
+.scrolly .g-hero h1,.scrolly .g-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+.scrolly .g-hero h1{--k:66}
+.scrolly .g-hero .sub{--k:40}
+.scrolly .g-hero .g-ctas{--k:26;opacity:clamp(0,calc(1.4 - var(--h,0) * 1.45),1)}
 
 /* Plans: the two cards slide in from either side and turn to face you. */
 .scrolly .plans{perspective:1300px}
@@ -485,7 +480,7 @@ html:not(.js) .quiz{display:none}
   .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
 /* ── Brand hero: the wordmark leads, over the feed image ── */
-.brand-hero{padding:120px 0 12px;overflow:hidden}
+.brand-hero{padding:120px 0 12px}
 .brand-hero .wrap{width:100%}
 .bh-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(7,9,12,.55),transparent 75%),radial-gradient(circle at 50% 30%,rgba(47,214,221,.09),transparent 45%)}
 .bh-orb{display:block;width:30px;height:30px;margin:0 auto 34px;border-radius:50%;
@@ -505,28 +500,38 @@ html:not(.js) .quiz{display:none}
   .brand-hero .sub{margin:26px auto 22px}
 }
 @media(prefers-reduced-motion:reduce){.bh-orb{animation:none}}
-.scrolly .g-hero .bh-orb{--k:100}
-.scrolly .g-hero .bh-tag{--k:86;opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+.scrolly .g-hero .bh-orb{--k:74}
+.scrolly .g-hero .bh-tag{--k:52;opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
 
-/* ── The guides on a ring over the sea of screens ──
-   The horizon of the feed image is pinned --hz below the top of this section
-   (it sits 25% down the image, and the image is 56.25% as tall as it is wide).
-   The ring rises and turns with the scroll; signal.js writes --rot and --rise. */
+/* see-through glass button: clear, but bright enough to read as a button */
+.btn-clear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.62);color:#fff;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -12px rgba(0,0,0,.7)}
+.btn-clear:hover{background:rgba(255,255,255,.2);border-color:#fff;transform:translateY(-2px)}
+
+/* ── The planet of screens, and the guides passing in front of it ──
+   The crest of the planet is pinned --hz below the top of this section (it sits
+   6.82% of the image's width down the image). signal.js writes --g on .orbit,
+   0 at the top of the page to 1 a screen later: the planet swells from its
+   crest, so its curve opens out and flattens, and it lags behind the scroll.
+   .orbit does the clipping, so the planet can climb behind the hero's words. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.ring-sec{position:relative;isolation:isolate;overflow:hidden;padding:0 0 70px;text-align:center;
-  --iw:max(100vw,1280px);--hz:46px;--r:600px;--w:208px}
-.ring-sec .g-hero-bg img{position:absolute;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(var(--hz) - var(--iw) * .1406);
-  object-fit:fill;opacity:.62;transform:translate3d(0,calc(var(--y,0) * .5px),0);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 21%,#000 26%,#000 70%,transparent 100%);
-          mask-image:linear-gradient(180deg,transparent 0,transparent 21%,#000 26%,#000 70%,transparent 100%)}
-.ring-sec .g-hero-bg::after{background:radial-gradient(60% 34% at 50% 0,rgba(47,214,221,.14),transparent 70%),linear-gradient(180deg,rgba(5,6,8,0) 0,rgba(5,6,8,.25) 55%,rgba(5,6,8,.85) 100%)}
-@media(prefers-reduced-motion:reduce){.ring-sec .g-hero-bg img{transform:none!important}}
-.ring-stage{position:relative;height:calc(var(--w) * 1.62 + 120px);margin-top:calc(var(--hz) - 18px);perspective:1300px;perspective-origin:50% -30%}
-.ring{position:absolute;left:50%;top:34px;width:var(--w);height:calc(var(--w) * 1.6);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;
-  transform:translateY(var(--rise,0px)) translateZ(calc(var(--r) * -1)) rotateX(-9deg) rotateY(var(--rot,0deg))}
-.ring-item{position:absolute;inset:0;display:flex;align-items:flex-end;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r))}
-.ring-item:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:6px}
+.orbit{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
+.belt-sec{position:relative;padding:0 0 74px;text-align:center;--iw:max(118vw,1180px);--hz:40px;--w:208px;--gap:46px}
+.globe{position:absolute;z-index:-1;left:0;right:0;top:-900px;bottom:0;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent)}
+.globe img{position:absolute;display:block;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(900px + var(--hz) - var(--iw) * .0682);
+  opacity:.86;transform-origin:50% 13.27%;will-change:transform;
+  transform:translate3d(0,calc(var(--g,0) * 190px),0) scale(calc(1 + var(--g,0) * .95))}
+.belt{position:relative;max-width:1400px;margin:0 auto;padding:calc(var(--hz) + 104px) 0 34px;overflow:hidden;overflow:clip;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%)}
+.belt-track{display:flex;align-items:flex-end;width:max-content;animation:belt 46s linear infinite;will-change:transform}
+@keyframes belt{to{transform:translate3d(-50%,0,0)}}
+.belt.held .belt-track{animation-play-state:paused}
+.belt.flip .belt-item[aria-hidden]{order:-1}
+@media(hover:hover){.belt:hover .belt-track{animation-play-state:paused}}
+.belt-item{flex:0 0 var(--w);margin-right:var(--gap);display:flex;align-items:flex-end;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.belt-item:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:6px}
 .rs-book picture{width:100%}
 .rs-soon{--c:47,214,221}
 .rs-soon[data-tone="ads"]{--c:255,98,64}
@@ -546,18 +551,25 @@ html:not(.js) .quiz{display:none}
 .rs-load i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:2px;background:rgb(var(--c));box-shadow:0 0 10px rgba(var(--c),.8);animation:rsLoad 1.9s ease-in-out infinite}
 @keyframes rsLoad{from{transform:translateX(-100%)}to{transform:translateX(265%)}}
 .rs-soon:hover .rs-cover,.rs-soon:focus-visible .rs-cover{transform:translateY(-10px) scale(1.04);box-shadow:0 34px 40px -16px rgba(0,0,0,.85),0 0 26px rgba(var(--c),.45)}
-.ring-foot{position:relative;margin-top:6px}
-.ring-sec .bh-line{bottom:0}
+.belt-foot{position:relative}
+.belt-foot .serieslink{padding:10px 26px;border-radius:999px;background:radial-gradient(closest-side,rgba(5,6,8,.86),rgba(5,6,8,.6) 60%,transparent)}
 @media(max-width:620px){
-  .ring-sec{--iw:250vw;--hz:40px;--r:310px;--w:122px;padding-bottom:54px}
-  .ring-stage{perspective:900px}
+  .belt-sec{--iw:205vw;--hz:34px;--w:132px;--gap:24px;padding-bottom:56px}
+  .belt{padding:calc(var(--hz) + 62px) 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+  .belt-track{animation-duration:34s}
+  .g-ctas .btn-clear{padding-left:16px;padding-right:16px}
   .rs-cover{padding:11px 9px 10px 15px;gap:6px}
   .rs-cover::before{width:7px}
   .rs-brand{font-size:6.5px}
   .rs-desc{display:none}
   .rs-l{font-size:7.5px;letter-spacing:.1em}
 }
-@media(prefers-reduced-motion:reduce){.rs-load i::after{animation:none;width:62%}}
+@media(prefers-reduced-motion:reduce){
+  .rs-load i::after{animation:none;width:62%}
+  .belt{overflow-x:auto;touch-action:auto}
+  .belt-track{animation:none;padding:0 26%}
+  .belt-item[aria-hidden]{display:none}
+}
 </style>
 <link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
@@ -828,6 +840,7 @@ html:not(.js) .quiz{display:none}
 <main id="top">
 
 <!-- ══════════ HERO ══════════ -->
+<div class="orbit">
 <section class="g-hero brand-hero">
   <div class="bh-glow" aria-hidden="true"></div>
   <div class="wrap">
@@ -837,47 +850,43 @@ html:not(.js) .quiz{display:none}
     <p class="sub reveal in">Step-by-step guides for running a business with social media &amp; AI. One-time payment, and every update is free.</p>
     <div class="g-ctas reveal in">
       <a href="ebooks.html" class="btn btn-cyan" data-cta="hero">See the guides →</a>
-      <a href="free.html" class="btn btn-ghost" data-cta="hero-free">Start with the free guide</a>
-    </div>
-    <div class="trustrow reveal in">
-      <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop · 3 verified reviews</a>
+      <a href="free.html" class="btn btn-clear" data-cta="hero-free">Start with the free social media guide</a>
     </div>
   </div>
 </section>
 
-<!-- The guides on a ring that rises and turns as you scroll, over the sea of screens.
-     The ring holds every guide twice so the front half is always full; the second
-     copy is hidden from screen readers and from the keyboard. -->
-<section class="ring-sec" aria-labelledby="ring-h">
-  <div class="g-hero-bg" aria-hidden="true">
-    <picture>
-      <source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w"
-              sizes="100vw" type="image/webp">
-      <img src="hero-feed-1200.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-    </picture>
+<!-- The sea of screens, bent into a planet that swells as you scroll, with the
+     guides passing in a straight row in front of it. The row holds every guide
+     twice so it can loop without a seam; the second copy is hidden from screen
+     readers and from the keyboard. -->
+<section class="belt-sec" aria-labelledby="belt-h">
+  <div class="globe" aria-hidden="true">
+    <img src="globe-feed-1500.webp" srcset="globe-feed-900.webp 900w, globe-feed-1500.webp 1500w, globe-feed-2200.webp 2200w"
+         sizes="(max-width:620px) 110vw, 128vw" alt="" width="2200" height="1130" fetchpriority="high" decoding="async">
   </div>
-  <h2 class="sr-only" id="ring-h">The guides</h2>
-  <div class="ring-stage">
-    <div class="ring" style="--n:12">
-        <a href="book-game-strategy.html" style="--i:0" class="ring-item rs-book" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:1" class="ring-item rs-soon" data-tone="ai" data-cta="ring-soon-ai"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">The face of your business, so it does not have to be yours.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
-        <a href="book-content-engine.html" style="--i:2" class="ring-item rs-book" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:3" class="ring-item rs-soon" data-tone="ads" data-cta="ring-soon-ads"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">Paid ads that bring in buyers, not just clicks.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
-        <a href="book.html" style="--i:4" class="ring-item rs-book" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:5" class="ring-item rs-soon" data-tone="web" data-cta="ring-soon-web"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Your own site, built with AI, without a developer.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
-        <a href="book-game-strategy.html" style="--i:6" class="ring-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="" data-alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:7" class="ring-item rs-soon" data-tone="ai" aria-hidden="true" tabindex="-1" data-cta="ring-soon-ai"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">The face of your business, so it does not have to be yours.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
-        <a href="book-content-engine.html" style="--i:8" class="ring-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="" data-alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:9" class="ring-item rs-soon" data-tone="ads" aria-hidden="true" tabindex="-1" data-cta="ring-soon-ads"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">Paid ads that bring in buyers, not just clicks.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
-        <a href="book.html" style="--i:10" class="ring-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 122px, 208px" alt="" data-alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" style="--i:11" class="ring-item rs-soon" data-tone="web" aria-hidden="true" tabindex="-1" data-cta="ring-soon-web"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Your own site, built with AI, without a developer.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+  <h2 class="sr-only" id="belt-h">The guides</h2>
+  <div class="belt">
+    <div class="belt-track">
+        <a href="book-game-strategy.html" class="belt-item rs-book" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" data-cta="belt-soon-ai"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">The face of your business, so it does not have to be yours.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+        <a href="book-content-engine.html" class="belt-item rs-book" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" data-cta="belt-soon-ads"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">Paid ads that bring in buyers, not just clicks.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+        <a href="book.html" class="belt-item rs-book" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="web" data-cta="belt-soon-web"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Your own site, built with AI, without a developer.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+        <a href="book-game-strategy.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ai"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">The face of your business, so it does not have to be yours.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+        <a href="book-content-engine.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ads"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">Paid ads that bring in buyers, not just clicks.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
+        <a href="book.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="web" aria-hidden="true" tabindex="-1" data-cta="belt-soon-web"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Your own site, built with AI, without a developer.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span></span></a>
     </div>
   </div>
-  <div class="wrap ring-foot">
+  <div class="wrap belt-foot">
     <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="serieslink reveal in" data-sku="series" data-cta="hero-series">Or get all three as the Series — <b>£44.99</b> →</a>
   </div>
   <span class="bh-line" aria-hidden="true"></span>
 </section>
+</div>
 
 <!-- ══════════ THE 3 GAP TRIAGE ══════════ -->
 <section class="sec gaps" id="gaps">

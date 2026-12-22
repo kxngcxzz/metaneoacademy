@@ -407,23 +407,52 @@ document.addEventListener('click',function(e){
   });
 })();
 
-/* The ring of guides on the home page: it rises as it comes into view and turns
-   as you scroll. Books turned away fade out. A guide that gets keyboard focus
-   is turned to the front. */
+/* Home page: the planet of screens swells as you scroll. --g goes from 0 at the
+   top to 1 a screen later, and eases after the scrollbar so it feels weighty. */
 (function(){
-  var sec=document.querySelector('.ring-sec'),ring=sec&&sec.querySelector('.ring');if(!ring)return;
-  var items=[].slice.call(ring.querySelectorAll('.ring-item')),n=items.length,off=0,raf=0,rot=0;
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function ang(i,r){var a=((i*360/n+r)%360+360)%360;return a>180?a-360:a;}
-  function paint(){
-    raf=0;var b=sec.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh-b.top)/(vh+b.height)));
-    rot=still?off:(70-p*320+off);
-    var rise=still?0:Math.max(0,1-p*2.3)*150;
-    ring.style.setProperty('--rot',rot.toFixed(2)+'deg');ring.style.setProperty('--rise',rise.toFixed(1)+'px');
-    items.forEach(function(el,i){var c=Math.cos(ang(i,rot)*Math.PI/180);el.style.opacity=c<=0.05?'0':(0.3+0.7*c).toFixed(3);el.style.pointerEvents=c<0.35?'none':'';});
+  var orbit=document.querySelector('.orbit');
+  if(!orbit||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var g=0,raf=0;
+  function goal(){return Math.max(0,Math.min(1,scrollY/((innerHeight||1)*.95)));}
+  function set(){orbit.style.setProperty('--g',g.toFixed(4));}
+  function step(){
+    var t=goal(),d=t-g;raf=0;
+    g=Math.abs(d)<.0008?t:g+d*.16;set();
+    if(g!==t)raf=requestAnimationFrame(step);
   }
-  function ask(){if(!raf)raf=requestAnimationFrame(paint);}
+  function ask(){if(!raf)raf=requestAnimationFrame(step);}
+  g=goal();set();
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-  ring.addEventListener('focusin',function(e){var el=e.target.closest('.ring-item');if(!el)return;off-=ang(items.indexOf(el),rot);paint();});
-  paint();
+})();
+
+/* Home page: the row of guides moves on its own in CSS. This lets you drag or
+   swipe it, and brings a guide that gets keyboard focus to the middle. */
+(function(){
+  var belt=document.querySelector('.belt'),track=belt&&belt.querySelector('.belt-track');
+  var anim=track&&track.getAnimations&&track.getAnimations()[0];if(!anim)return;
+  var from=0,t0=0,down=false,moved=false;
+  function dur(){return anim.effect.getComputedTiming().duration;}
+  function seek(t){var d=dur();anim.currentTime=((t%d)+d)%d;}
+  function perPx(){return dur()/(track.offsetWidth/2);}
+  belt.addEventListener('pointerdown',function(e){
+    if(e.button)return;down=true;moved=false;from=e.clientX;t0=anim.currentTime||0;
+  });
+  addEventListener('pointermove',function(e){
+    if(!down)return;var dx=e.clientX-from;
+    if(!moved&&Math.abs(dx)<7)return;
+    moved=true;belt.classList.add('held');seek(t0-dx*perPx());
+  });
+  function up(){if(!down)return;down=false;belt.classList.remove('held');}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  belt.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  belt.addEventListener('dragstart',function(e){e.preventDefault();});
+  belt.addEventListener('focusin',function(e){
+    var el=e.target.closest('.belt-item');if(!el||!el.matches(':focus-visible'))return;
+    function mid(){return el.offsetLeft+el.offsetWidth/2-belt.clientWidth/2;}
+    belt.classList.add('held');belt.classList.remove('flip');
+    /* too near the start to reach the middle: put the identical second set first */
+    if(mid()<0)belt.classList.add('flip');
+    seek(mid()*perPx());
+  });
+  belt.addEventListener('focusout',function(){belt.classList.remove('held','flip');});
 })();
