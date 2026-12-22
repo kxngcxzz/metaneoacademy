@@ -330,16 +330,20 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   }
 })();
 
-/* ---- lessons: a page marked Watch opens its animated lesson in the one
-   shared dialog. No video loads until a click. ---- */
+/* ---- lessons and reels: a page marked Watch opens its animated lesson, and a
+   reel opens upright, in the one shared dialog. No full video loads until a
+   click. ---- */
 (function(){
   var dlg=document.getElementById('lesson'); if(!dlg||!dlg.showModal) return;
-  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), current='';
+  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), feet=dlg.querySelectorAll('.lesson-foot'), current='', kind='lesson';
   document.addEventListener('click',function(e){
     var a=e.target.closest('.in-play'); if(!a) return;
     e.preventDefault();
     current=a.getAttribute('data-title');
     title.textContent=current;
+    kind=a.hasAttribute('data-reel')?'reel':'lesson';
+    dlg.classList.toggle('tall',kind==='reel');
+    if(feet[1]){feet[0].hidden=kind==='reel';feet[1].hidden=kind!=='reel';}
     /* The footer names and sells the guide this lesson comes from. */
     var g=dlg.querySelector('.lesson-guide'), buy=dlg.querySelector('.lesson-foot a');
     if(g&&a.getAttribute('data-guide')) g.textContent=a.getAttribute('data-guide');
@@ -348,13 +352,44 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     vid.src=a.getAttribute('data-video');
     dlg.showModal();
     var p=vid.play(); if(p&&p.catch) p.catch(function(){});
-    if(typeof gtag==='function') gtag('event','lesson_play',{lesson:current});
+    if(typeof gtag==='function') gtag('event',kind+'_play',{lesson:current});
   });
-  vid.addEventListener('ended',function(){if(typeof gtag==='function') gtag('event','lesson_complete',{lesson:current});});
+  vid.addEventListener('ended',function(){if(typeof gtag==='function') gtag('event',kind+'_complete',{lesson:current});});
   function shut(){vid.pause();dlg.close();}
   dlg.querySelector('.lesson-x').addEventListener('click',shut);
   dlg.addEventListener('click',function(e){if(e.target===dlg) shut();});
   dlg.addEventListener('close',function(){vid.pause();});
+})();
+
+/* ---- reels: a short silent preview plays under the mouse. On a touch screen it
+   plays for the reel in view. Nothing loads before that, and never when someone
+   has asked for less motion or is saving data. ---- */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('[data-preview]')); if(!cards.length) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
+  function play(a){
+    var v=a._peek;
+    if(!v){
+      v=a._peek=document.createElement('video');
+      v.muted=v.loop=v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1;
+      v.addEventListener('playing',function(){if(a._want) v.classList.add('on');});
+      v.src=a.getAttribute('data-preview');
+      a.querySelector('.rl-pic img').after(v);
+    }
+    a._want=true;
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    if(v.readyState>2) v.classList.add('on');
+  }
+  function stop(a){a._want=false; if(a._peek){a._peek.classList.remove('on');a._peek.pause();}}
+  if(matchMedia('(hover:hover)').matches) cards.forEach(function(a){
+    a.addEventListener('mouseenter',function(){play(a);}); a.addEventListener('mouseleave',function(){stop(a);});
+    a.addEventListener('focus',function(){play(a);}); a.addEventListener('blur',function(){stop(a);});
+    a.addEventListener('click',function(){stop(a);});
+  });
+  else if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target);});},{threshold:.85});
+    cards.forEach(function(a){io.observe(a);});
+  }
 })();
 
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */
