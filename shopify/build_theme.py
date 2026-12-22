@@ -34,7 +34,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('book3d-', 'globe-feed-')   # images also served from Files
+FILE_PREFIXES = ('book3d-', 'globe-feed-', 'screens-atlas')   # images also served from Files
 
 
 def in_files(name):
@@ -148,7 +148,7 @@ def convert(s):
                 parts.append(' '.join(bits))
             return '%s="%s"' % (name, ', '.join(parts))
         return '%s="%s"' % (name, map_url(val))
-    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-poster|poster|content)="([^"]*)"', attr, s)
+    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-poster|data-atlas|poster|content)="([^"]*)"', attr, s)
 
     # a checkout link opens in the same tab
     def same_tab(m):
@@ -238,6 +238,7 @@ def main():
                     """  let value=parseFloat(a.getAttribute('data-checkout'))||0;""")
     assert 'whop.com' not in js and 'policies.html' not in js and 'thank-you.html' not in js, 'signal.js still points at the old site'
     write('assets/signal.js', js)
+    write('assets/dive.js', read('dive.js'))
 
     # ---------- home: one section per block ----------
     css, lds, body, tail, src = parts_of('index.html')
@@ -245,7 +246,7 @@ def main():
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
     names = ['hero', 'gaps', 'honest', 'inside', 'series', 'proof', 'mission', 'notfor', 'faq', 'close']
-    labels = ['Hero', 'Which problem', 'The honest question', 'Look inside', 'The Series', 'Reviews',
+    labels = ['Hero', 'The three guides', 'Why pay', 'Look inside', 'The Series', 'Reviews',
               'Why Meta Neo exists', "Don't buy these if", 'FAQ', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
@@ -253,6 +254,7 @@ def main():
         chunk = convert(chunk)
         if n == 'hero':
             chunk, settings = hero_settings(chunk)
+            chunk += "\n<script src=\"{{ 'dive.js' | asset_url }}\" defer></script>"
         else:
             settings = None
         if i == 0: chunk = convert(lds) + '\n' + chunk                 # ItemList / FAQ JSON-LD

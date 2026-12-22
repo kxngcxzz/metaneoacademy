@@ -407,24 +407,6 @@ document.addEventListener('click',function(e){
   });
 })();
 
-/* Home page: the planet of screens swells as you scroll. --g goes from 0 at the
-   top to 1 a screen later, and eases after the scrollbar so it feels weighty. */
-(function(){
-  var orbit=document.querySelector('.orbit');
-  if(!orbit||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
-  var g=0,raf=0;
-  function goal(){return Math.max(0,Math.min(1,scrollY/((innerHeight||1)*.95)));}
-  function set(){orbit.style.setProperty('--g',g.toFixed(4));}
-  function step(){
-    var t=goal(),d=t-g;raf=0;
-    g=Math.abs(d)<.0008?t:g+d*.16;set();
-    if(g!==t)raf=requestAnimationFrame(step);
-  }
-  function ask(){if(!raf)raf=requestAnimationFrame(step);}
-  g=goal();set();
-  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-})();
-
 /* Home page: the row of guides moves on its own in CSS. This lets you drag or
    swipe it, and brings a guide that gets keyboard focus to the middle. */
 (function(){
