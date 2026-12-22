@@ -1,13 +1,37 @@
 {
   "cart": {
     "title": "Your basket",
-    "quantity": "Quantity",
+    "open": {
+      "zero": "Basket, empty",
+      "one": "Basket, {{ count }} item",
+      "other": "Basket, {{ count }} items"
+    },
+    "close": "Close basket",
     "remove": "Remove",
-    "subtotal": "Subtotal",
-    "update": "Update",
+    "remove_item": "Remove {{ title }}",
+    "copies": {
+      "one": "{{ count }} copy",
+      "other": "{{ count }} copies"
+    },
+    "series_has": "Three guides, the free guide and the Creator Bonus Pack",
+    "included": "Already included in the Series",
+    "offer_title": "Get all three guides for {{ price }}",
+    "offer_more": "That’s {{ amount }} more than your basket now, and you also get the Creator Bonus Pack.",
+    "offer_less": "That’s {{ amount }} less than buying them separately, and you also get the Creator Bonus Pack.",
+    "offer_same": "It costs the same, and you also get the Creator Bonus Pack.",
+    "switch": "Switch to the Series",
+    "total": "Total",
     "checkout": "Checkout",
+    "note": "Instant download. One-time payment. Secure checkout by Shopify.",
     "empty": "Your basket is empty.",
-    "browse": "See the guides"
+    "browse": "See the guides",
+    "quiz": "Not sure which one? Answer six questions",
+    "added": "{{ title }} is in your basket.",
+    "already": "{{ title }} is already in your basket.",
+    "in_series": "The Series already includes {{ title }}.",
+    "swapped": "Your basket now has the Series, which includes all three guides.",
+    "removed": "{{ title }} removed.",
+    "error": "That didn’t work. Please try again."
   },
   "search": {
     "title": "Search",

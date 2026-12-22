@@ -1,6 +1,7 @@
 {%- comment -%}
-  Where a "Buy" button goes: straight to Shopify checkout with one copy of the
-  product (a cart permalink), so a single guide is one click from payment.
+  Where a "Buy" button goes. It is a checkout link with one copy of the product
+  (a cart permalink). assets/basket.js turns a click on it into "add to basket";
+  without JavaScript it goes straight to checkout.
   Falls back to the product page if it is sold out, or to the guides if the
   product has not been created yet.
   Usage: href="{% render 'buy-url', handle: 'the-algorithm-decoded' %}"

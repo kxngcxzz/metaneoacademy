@@ -15,7 +15,7 @@
       <h1>{{ product.title }}</h1>
       {%- if product.available %}
       <div class="gen-price"><span class="now">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</div>
-      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-amber" data-checkout="{{ v.price | divided_by: 100.0 }}">{{ section.settings.buy_label }} for <b>{{ v.price | money }}</b></a>
+      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-amber" data-checkout="{{ v.price | divided_by: 100.0 }}">{{ section.settings.buy_label }} <b>{{ v.price | money }}</b></a>
       <p class="micro gen-micro">{{ section.settings.buy_note }}</p>
       {%- else %}
       <p class="gen-price"><span class="now">{{ section.settings.soon_label }}</span></p>
@@ -30,7 +30,7 @@
 {
   "name": "Product",
   "settings": [
-    { "type": "text", "id": "buy_label", "label": "Buy button", "default": "Buy now" },
+    { "type": "text", "id": "buy_label", "label": "Buy button", "default": "Add to basket" },
     { "type": "text", "id": "buy_note", "label": "Line under the button", "default": "Secure checkout by Shopify · instant download · one-time payment" },
     { "type": "text", "id": "soon_label", "label": "When not on sale yet", "default": "Coming soon" }
   ],
