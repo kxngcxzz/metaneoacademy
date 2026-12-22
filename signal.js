@@ -406,3 +406,24 @@ document.addEventListener('click',function(e){
     });
   });
 })();
+
+/* The ring of guides on the home page: it rises as it comes into view and turns
+   as you scroll. Books turned away fade out. A guide that gets keyboard focus
+   is turned to the front. */
+(function(){
+  var sec=document.querySelector('.ring-sec'),ring=sec&&sec.querySelector('.ring');if(!ring)return;
+  var items=[].slice.call(ring.querySelectorAll('.ring-item')),n=items.length,off=0,raf=0,rot=0;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ang(i,r){var a=((i*360/n+r)%360+360)%360;return a>180?a-360:a;}
+  function paint(){
+    raf=0;var b=sec.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh-b.top)/(vh+b.height)));
+    rot=still?off:(70-p*320+off);
+    var rise=still?0:Math.max(0,1-p*2.3)*150;
+    ring.style.setProperty('--rot',rot.toFixed(2)+'deg');ring.style.setProperty('--rise',rise.toFixed(1)+'px');
+    items.forEach(function(el,i){var c=Math.cos(ang(i,rot)*Math.PI/180);el.style.opacity=c<=0.05?'0':(0.3+0.7*c).toFixed(3);el.style.pointerEvents=c<0.35?'none':'';});
+  }
+  function ask(){if(!raf)raf=requestAnimationFrame(paint);}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  ring.addEventListener('focusin',function(e){var el=e.target.closest('.ring-item');if(!el)return;off-=ang(items.indexOf(el),rot);paint();});
+  paint();
+})();
