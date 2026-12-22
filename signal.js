@@ -386,3 +386,23 @@ document.addEventListener('click',function(e){
   if(typeof gtag==='function')gtag('event','begin_checkout',{currency:'GBP',value:value});
 });
 })();
+
+/* 3D book covers: tilt toward the mouse; a tap on a phone gives a short lift. */
+(function(){
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('picture.b3d'),function(p){
+    var img=p.querySelector('img'),t;if(!img)return;
+    function off(){p.classList.remove('is-hot');img.style.removeProperty('--rx');img.style.removeProperty('--ry');}
+    p.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      p.classList.add('is-hot');if(still)return;
+      var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      img.style.setProperty('--ry',(x*24).toFixed(2)+'deg');img.style.setProperty('--rx',(-y*16).toFixed(2)+'deg');
+    });
+    p.addEventListener('pointerleave',off);
+    p.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse')return;
+      p.classList.add('is-hot');clearTimeout(t);t=setTimeout(off,700);
+    });
+  });
+})();
