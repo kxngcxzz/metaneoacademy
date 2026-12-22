@@ -1,0 +1,34 @@
+<article class="art">
+  <div class="wrap">
+
+    <p class="crumbs"><a href="{{ blog.url }}">{{ blog.title }}</a>{% if article.tags.first %} &nbsp;/&nbsp; {{ article.tags.first }}{% endif %}</p>
+
+    <header class="art-head">
+      <h1>{{ article.title }}</h1>
+      <p class="art-meta">{{ article.published_at | date: '%-d %B %Y' }} &middot; {% render 'read-time', content: article.content %} min read</p>
+    </header>
+
+    <div class="prose">
+      {{ article.content }}
+    </div>
+
+    <div class="endcap">
+      <h3>{{ section.settings.endcap_heading }}</h3>
+      <p>{{ section.settings.endcap_text }}</p>
+      <a href="/pages/free-guide" class="btn btn-ghost">Get the free guide &rarr;</a>
+    </div>
+
+  </div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "text", "id": "endcap_heading", "label": "Closing heading", "default": "Work out which one is yours" },
+    { "type": "textarea", "id": "endcap_text", "label": "Closing text", "default": "Social Media Monetisation 2026 is free, and it comes with the 3 Gap Diagnostic as a second download: six questions, under five minutes, ending in one answer about which of the three is costing you. Read it, run it, and only then decide whether any of the paid guides are worth your money." }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

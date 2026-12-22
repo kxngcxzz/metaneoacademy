@@ -1,0 +1,22 @@
+{
+  "cart": {
+    "title": "Your basket",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "update": "Update",
+    "checkout": "Checkout",
+    "empty": "Your basket is empty.",
+    "browse": "See the guides"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search the guides and articles",
+    "submit": "Search",
+    "none": "Nothing found for “{{ terms }}”."
+  },
+  "password": {
+    "placeholder": "Password",
+    "enter": "Enter"
+  }
+}

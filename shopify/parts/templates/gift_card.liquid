@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en-GB' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ shop.name }} gift card</title>
+<meta name="robots" content="noindex">
+{{ 'signal.css' | asset_url | stylesheet_tag }}
+{{ 'page-generic.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+<main class="gen gen-password"><div class="wrap narrowish">
+  <h1>{{ gift_card.balance | money }} gift card</h1>
+  <p>Code: <b>{{ gift_card.code | format_code }}</b></p>
+  {%- if gift_card.expired %}<p>This gift card has expired.</p>{% endif -%}
+  <a href="{{ shop.url }}" class="btn btn-amber">Shop the guides</a>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<footer class="site">
+  <div class="wrap foot-top">
+    <div>
+      <a href="{{ routes.root_url }}" class="brand"><picture><source srcset="{{ 'logo.webp' | asset_url }}" type="image/webp"><img src="{{ 'logo-364.png' | asset_url }}" alt="Meta Neo Academy" width="364" height="96" loading="lazy" style="height:44px;width:auto;display:block;"></picture></a>
+      <p>{{ section.settings.about }}</p>
+      {%- if section.settings.show_rating %}
+      <div style="margin-top:18px"><a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop</a></div>
+      {%- endif %}
+    </div>
+    <div class="foot-cols">
+      <div><div class="ttl">Explore</div><div class="lk"><a href="{{ routes.root_url }}">Home</a><a href="/pages/mission">Mission</a><a href="/blogs/articles">Articles</a><a href="{{ routes.collections_url }}/guides">The Guides</a><a href="/pages/free-guide">Free Guide</a><a href="/pages/legal">Legal</a><a href="/pages/legal#cookies" class="mn-cookies">Cookies</a></div></div>
+      <div><div class="ttl">Find us</div><div class="lk"><a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener">@_metaneo_</a><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></div></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>&copy; {{ 'now' | date: '%Y' }} Meta Neo Academy &middot; United Kingdom</span><span>{{ section.settings.tagline }}</span></div>
+</footer>
+<script>
+/* "Cookies" opens Shopify's cookie preferences when the store's cookie banner is on
+   (Settings > Customer privacy); otherwise it falls through to the cookie section
+   of the legal page. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.mn-cookies');if(!a)return;
+  if(window.privacyBanner&&typeof window.privacyBanner.showPreferences==='function'){e.preventDefault();window.privacyBanner.showPreferences();}
+});
+</script>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "about", "label": "About text", "default": "Turn attention into income. One connected system: content, audience, conversion. Built for creators and entrepreneurs who take it seriously." },
+    { "type": "text", "id": "email", "label": "Contact email", "default": "hello@metaneoacademy.com" },
+    { "type": "text", "id": "tagline", "label": "Bottom line", "default": "Turn attention into income." },
+    { "type": "checkbox", "id": "show_rating", "label": "Show the 5.0 rating (links to the reviews on Whop)", "default": true }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

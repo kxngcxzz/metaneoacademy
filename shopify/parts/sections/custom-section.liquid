@@ -1,0 +1,15 @@
+<section class="sec gen-custom">
+  <div class="wrap">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom section",
+  "blocks": [{ "type": "@theme" }],
+  "settings": [],
+  "presets": [{ "name": "Custom section" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

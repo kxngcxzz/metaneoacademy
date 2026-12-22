@@ -1,0 +1,58 @@
+<section class="art">
+  <div class="wrap">
+
+    <header class="blog-head">
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.intro }}</p>
+    </header>
+
+    {%- paginate blog.articles by 12 -%}
+    <div class="postgrid">
+      {%- for article in blog.articles %}
+      <a href="{{ article.url }}" class="post">
+        <div class="pk">{{ article.tags.first | default: 'Article' }}</div>
+        <h2>{{ article.title }}</h2>
+        <p>{% if article.excerpt != blank %}{{ article.excerpt | strip_html }}{% else %}{{ article.content | strip_html | truncatewords: 40 }}{% endif %}</p>
+        <div class="pm">{{ article.published_at | date: '%-d %B %Y' }} &nbsp;·&nbsp; {% render 'read-time', content: article.content %} min read</div>
+      </a>
+      {%- endfor %}
+    </div>
+    {%- if paginate.pages > 1 %}
+    <p class="gen-pages">{{ paginate | default_pagination }}</p>
+    {%- endif -%}
+    {%- endpaginate -%}
+
+    {%- if section.settings.soon != blank %}
+    <div class="soon">
+      <div class="ttl">{{ section.settings.soon_title }}</div>
+      <ul>
+        {%- assign lines = section.settings.soon | newline_to_br | split: '<br />' -%}
+        {%- for l in lines -%}{%- assign t = l | strip -%}{%- if t != blank %}
+        <li>{{ t }}</li>{% endif %}{%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+
+    <div class="endcap">
+      <h3>{{ section.settings.endcap_heading }}</h3>
+      <p>{{ section.settings.endcap_text }}</p>
+      <a href="/pages/free-guide" class="btn btn-ghost">Get the free guide &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Articles list",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Articles" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Writing on how social platforms actually decide who sees your work, who is really watching, and why attention does not turn into customers on its own. No tricks, no hacks, and nothing that promises a result." },
+    { "type": "text", "id": "soon_title", "label": "Coming-soon title", "default": "Being written" },
+    { "type": "textarea", "id": "soon", "label": "Coming-soon articles", "info": "One per line.", "default": "Your first 200 viewers: what a platform does with a video in the seconds after you post it.\nA hundred thousand views and no money: the difference between the awareness game and the conversion game.\nPosting times, hashtags and caption length: why the things everyone argues about change almost nothing." },
+    { "type": "text", "id": "endcap_heading", "label": "Closing heading", "default": "Start with the free guide" },
+    { "type": "textarea", "id": "endcap_text", "label": "Closing text", "default": "Social Media Monetisation 2026 covers the same ground in more depth, and comes with the 3 Gap Diagnostic: six questions, ending in one answer about which gap is costing you." }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

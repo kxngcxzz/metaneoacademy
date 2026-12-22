@@ -1,0 +1,38 @@
+{%- capture page_key -%}{%- render 'page-key' -%}{%- endcapture -%}
+{%- assign series = all_products['meta-neo-series'] -%}
+<header class="nav{% if page_key == 'mission' or page_key == 'legal' %} scrolled{% endif %}" id="nav">
+  <div class="wrap nav-in">
+    <a href="{{ routes.root_url }}" class="brand"><picture><source srcset="{{ 'logo.webp' | asset_url }}" type="image/webp"><img src="{{ 'logo-364.png' | asset_url }}" alt="Meta Neo Academy" width="364" height="96" style="height:44px;width:auto;display:block;"></picture></a>
+    <nav class="nav-links">
+      {%- if section.settings.menu.links.size > 0 -%}
+        {%- for link in section.settings.menu.links %}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- unless page_key == 'home' %}
+      <a href="{{ routes.root_url }}">Home</a>
+        {%- endunless %}
+      <a href="/blogs/articles"{% if page_key == 'blog' or page_key == 'article' %} aria-current="page"{% endif %}>Articles</a>
+      <a href="{{ routes.collections_url }}/guides"{% if page_key == 'library' %} aria-current="page"{% endif %}>The Guides</a>
+      <a href="/pages/free-guide"{% if page_key == 'free' %} aria-current="page"{% endif %}>Free guide</a>
+      <a href="/pages/mission"{% if page_key == 'mission' %} aria-current="page"{% endif %}>Mission</a>
+      {%- endif -%}
+      {%- if template.name == 'product' and product.handle != 'meta-neo-series' and product.available %}
+      <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-cyan nav-cta" data-checkout="{{ product.price | divided_by: 100.0 }}">Buy — <b>{{ product.price | money }}</b></a>
+      {%- else %}
+      <a href="{% render 'buy-url', handle: 'meta-neo-series' %}" class="btn btn-amber nav-cta" data-sku="series" data-cta="nav" data-checkout="44.99">Series — <b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b></a>
+      {%- endif %}
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-wrap",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the built-in menu: Home, Articles, The Guides, Free guide, Mission." }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}
