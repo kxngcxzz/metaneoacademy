@@ -358,7 +358,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   function shut(){vid.pause();dlg.close();}
   dlg.querySelector('.lesson-x').addEventListener('click',shut);
   dlg.addEventListener('click',function(e){if(e.target===dlg) shut();});
-  dlg.addEventListener('close',function(){vid.pause();});
+  dlg.addEventListener('close',function(){if(!dlg.open) vid.pause();});
+  /* The videos are for watching here, not saving: no right-click or long-press
+     menu on them. The player's own download button is off in the HTML, and the
+     cards are buttons, so there is no link to the file to save. */
+  document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.in-play,.lesson .iphone')) e.preventDefault();});
 })();
 
 /* ---- reels: a short silent preview plays under the mouse. On a touch screen it
