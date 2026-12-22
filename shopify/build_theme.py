@@ -67,7 +67,8 @@ TEXT = [
     ('Whop click. We do NOT repeat', 'checkout-link click. We do NOT repeat'),
     # legal page: processor swap only; the owner reviews the rest
     ('processed securely by Whop', 'processed securely by Shopify'),
-    ('Whop (payments and product delivery)', 'Shopify (payments and product delivery)'),
+    ('Last updated: November 2026', 'Last updated: December 2026'),  # Shopify and Pendora named below
+    ('Whop (payments and product delivery)', 'Shopify (payments), Pendora Downloads (product delivery)'),
     ('Google Analytics, Meta and Whop (analytics and advertising, only with consent)', 'Google Analytics and Meta (analytics and advertising, only with consent)'),
     ('Google, Meta and Whop for analytics and advertising', 'Google and Meta for analytics and advertising'),
     ('share data with Google, Meta and Whop respectively', 'share data with Google and Meta respectively'),
