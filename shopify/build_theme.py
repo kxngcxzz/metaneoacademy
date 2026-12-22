@@ -57,13 +57,13 @@ PAGES = {
 TEXT = [
     ('Secure checkout on Whop', 'Secure checkout by Shopify'),
     ('Secure checkout via Whop', 'Secure checkout by Shopify'),
-    ('Why Whop and not your own checkout?', 'How do checkout and delivery work?'),
-    ('Because Whop handles the payment, the VAT and the file delivery properly, and keeps your library in one place so you can re-download it on any device. Your card details never touch this site. The reviews on this page are on Whop for the same reason. They are verified there, not collected here.',
-     'Checkout is run by Shopify, so your card details never touch this site. As soon as the payment goes through, your download link appears on the order confirmation page and arrives by email. The reviews on this page are on Whop, where the guides were first sold. They are verified there, not collected here.'),
+    ('Why do I pay through Whop?', 'How do checkout and delivery work?'),
+    ('Whop handles the payment, the VAT and the file delivery, and keeps your guides in one library so you can download them again on any device. This site never sees your card details. The reviews on this page are from verified buyers on Whop.',
+     'Checkout is run by Shopify, so this site never sees your card details. As soon as your payment goes through, your download link appears on the order confirmation page and is sent to your email. The reviews on this page are from verified buyers on Whop, where the guides were first sold.'),
     ('open your Whop orders or message', 'email hello@metaneoacademy.com or message'),
     ('target="_blank" rel="noopener">your Whop orders</a>', '>email us</a>'),
     ('open <a href="mailto:', '<a href="mailto:'),
-    ('<li><strong>Whop Pixel</strong> — connects a visit to this site with a purchase on Whop, so we can tell which pages lead to sales.</li>', ''),
+    ('<li><strong>Whop Pixel</strong>: connects a visit to this site with a purchase on Whop, so we can tell which pages lead to sales.</li>', ''),
     ('Whop click. We do NOT repeat', 'checkout-link click. We do NOT repeat'),
     # legal page: processor swap only; the owner reviews the rest
     ('processed securely by Whop', 'processed securely by Shopify'),
@@ -312,14 +312,14 @@ def hero_settings(chunk):
     cta = re.search(r'(data-cta="hero"[^>]*>)(.*?)(</a>)', chunk)
     price = "{% assign series = all_products['meta-neo-series'] %}<b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b>"
     if '£' in cta.group(2):   # a buy button: the price follows the label
-        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} — ' + price + ' →' + cta.group(3))
+        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} ' + price + cta.group(3))
     else:
-        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} →' + cta.group(3))
+        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }}' + cta.group(3))
     settings = [
         {'type': 'text', 'id': 'wordmark', 'label': 'Big name', 'default': html.unescape(mark)},
         {'type': 'text', 'id': 'tagline', 'label': 'Line under the name', 'default': html.unescape(tag)},
         {'type': 'textarea', 'id': 'subheading', 'label': 'Paragraph', 'default': html.unescape(sub)},
-        {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split(' — ')[0].replace('→', '').strip())},
+        {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split('£')[0].strip())},
     ]
     return chunk, settings
 
