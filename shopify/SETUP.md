@@ -21,6 +21,16 @@ names exactly (the theme finds them by name):
 
 The paid guide PDFs do **not** go here. Files in this area are public.
 
+Shopify refuses video uploads on a trial store, so the videos can only go in once you've
+picked a plan. The two PDFs upload on the trial.
+
+## Pounds and dollars
+The store has a United States market that charges in US dollars (**Settings → Markets**). The
+header shows a £ / $ switch, and every price on the site follows it, worked out from the
+product prices. Dollar prices are converted at Shopify's exchange rate and rounded. To set exact
+dollar prices instead (for example $24.99), open the United States market and set its prices.
+Selling in dollars needs Shopify Payments turned on (step 10).
+
 ## 4. Import the products
 **Products → Import** → upload `store/products.csv`. It creates the Series (£44.99, shown
 against £59.97) and the three guides (£19.99 each), marked as not needing shipping.

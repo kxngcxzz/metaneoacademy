@@ -1,0 +1,20 @@
+{%- comment -%}
+  Pounds / dollars switch. Shows one button per currency the store's Markets offer
+  (Settings > Markets). Hidden when only one currency is on.
+{%- endcomment -%}
+{%- assign seen = '' -%}
+{%- capture buttons -%}
+  {%- for c in localization.available_countries -%}
+    {%- assign code = c.currency.iso_code -%}
+    {%- unless seen contains code -%}
+      {%- assign seen = seen | append: code | append: ',' -%}
+      <button type="submit" name="country_code" value="{{ c.iso_code }}" aria-pressed="{% if localization.country.currency.iso_code == code %}true{% else %}false{% endif %}" aria-label="Prices in {{ c.currency.name | escape }}"><span class="cs-sym">{{ c.currency.symbol }}</span><span class="cs-code">{{ code }}</span></button>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign n = seen | split: ',' | size -%}
+{%- if n > 1 -%}
+  {%- form 'localization', class: 'cur-switch', id: id -%}
+    {{ buttons }}
+  {%- endform -%}
+{%- endif -%}

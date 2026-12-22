@@ -99,6 +99,31 @@ def map_url(u, jsonld=False):
     return u
 
 
+# Prices written into the page copy follow the visitor's currency (GBP or USD via
+# Shopify Markets). Each amount maps to a sum of real product prices; see
+# snippets/price.liquid. Meta tags and JSON-LD keep the GBP list price.
+PRICE_OF = {'19.99': 'guide', '44.99': 'series', '59.97': 'was', '39.98': 'two',
+            '14.98': 'save', '5.01': 'rest', '15': 'per', '14': 'saveover'}
+
+
+def live_prices(s):
+    out, skip = [], None
+    for piece in re.split(r'(<[^>]+>)', s):
+        if piece.startswith('<'):
+            low = piece.lower()
+            if low.startswith('<script') or low.startswith('<style'): skip = low[1:7].rstrip()
+            elif skip and low.startswith('</' + skip): skip = None
+            out.append(piece); continue
+        if skip or '{%' in piece or '{{' in piece:
+            out.append(piece); continue
+        def rep(m):
+            k = PRICE_OF.get(m.group(1))
+            assert k, 'unmapped price ' + m.group(0)
+            return "{%% render 'price', of: '%s' %%}" % k
+        out.append(re.sub(r'£(\d+(?:\.\d\d)?)(?![\d.]*\d)', rep, piece))
+    return ''.join(out)
+
+
 def convert(s):
     # JSON-LD: absolute URLs, products instead of Whop
     def ld(m):
@@ -132,6 +157,7 @@ def convert(s):
     s = re.sub(r'<a\b[^>]*>', same_tab, s)
 
     for a, b in TEXT: s = s.replace(a, b)
+    s = live_prices(s)
     # inline JS that redirects to old pages
     s = s.replace("location.href='thank-you.html'", "location.href='/pages/free-guide-download'")
     return s

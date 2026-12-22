@@ -23,6 +23,7 @@
       <a href="{% render 'buy-url', handle: 'meta-neo-series' %}" class="btn btn-amber nav-cta" data-sku="series" data-cta="nav" data-checkout="44.99">Series — <b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b></a>
       {%- endif %}
     </nav>
+    {%- render 'currency-switch', id: 'cur-switch-header' %}
   </div>
 </header>
 
