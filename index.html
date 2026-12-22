@@ -505,6 +505,31 @@ html:not(.js) .quiz{display:none}
 @media(max-width:760px){
   .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
+/* ── Brand hero: the wordmark leads, over the feed image ── */
+.brand-hero{min-height:min(92svh,860px);display:flex;align-items:center;padding:120px 0 96px;overflow:hidden}
+.brand-hero .wrap{width:100%}
+.bh-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(7,9,12,.55),transparent 75%),radial-gradient(circle at 50% 30%,rgba(47,214,221,.09),transparent 45%)}
+.bh-orb{display:block;width:30px;height:30px;margin:0 auto 34px;border-radius:50%;
+  background:radial-gradient(circle at 40% 38%,#bff8fb 0%,#2fd6dd 42%,#1aa9b0 100%);
+  box-shadow:0 0 22px 6px rgba(47,214,221,.55),0 0 70px 24px rgba(47,214,221,.22);animation:bhBreathe 4.5s ease-in-out infinite}
+@keyframes bhBreathe{50%{box-shadow:0 0 28px 9px rgba(47,214,221,.7),0 0 100px 36px rgba(47,214,221,.28)}}
+.brand-hero .bh-mark{font-size:clamp(34px,7.6vw,104px);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:.015em;line-height:.98;color:#f4f6f8;
+  text-shadow:0 0 60px rgba(255,255,255,.08)}
+.bh-tag{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.25vw,15px);letter-spacing:.42em;text-transform:uppercase;color:#9aa6b4;margin:22px 0 0;padding-left:.42em}
+.brand-hero .sub{margin:34px auto 28px}
+.bh-line{position:absolute;left:50%;bottom:0;width:min(560px,70%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(224,59,59,.85) 40%,rgba(243,165,46,.7) 60%,transparent);box-shadow:0 0 18px 1px rgba(224,59,59,.45)}
+.bh-shelfsec{padding:56px 0 24px;text-align:center}
+.bh-shelfsec .hero-shelf{margin-top:0}
+@media(max-width:620px){
+  .brand-hero{min-height:auto;padding:118px 0 70px}
+  .bh-orb{width:24px;height:24px;margin-bottom:26px}
+  .bh-tag{letter-spacing:.3em;padding-left:.3em;margin-top:16px}
+  .brand-hero .sub{margin:26px auto 22px}
+}
+@media(prefers-reduced-motion:reduce){.bh-orb{animation:none}}
+.scrolly .g-hero .bh-orb{--k:100}
+.scrolly .g-hero .bh-tag{--k:86;opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
 </style>
 <link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
@@ -775,7 +800,7 @@ html:not(.js) .quiz{display:none}
 <main id="top">
 
 <!-- ══════════ HERO ══════════ -->
-<section class="g-hero">
+<section class="g-hero brand-hero">
   <div class="g-hero-bg" aria-hidden="true">
     <picture>
       <source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w"
@@ -783,10 +808,12 @@ html:not(.js) .quiz{display:none}
       <img src="hero-feed-1200.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
     </picture>
   </div>
+  <div class="bh-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow reveal in">Meta Neo Academy</span>
-    <h1 class="reveal in">Turn attention<br>into income.<em class="glow">With social media &amp; AI.</em></h1>
-    <p class="sub reveal in">Step-by-step guides for running a business online. One-time payment, and every update is free.</p>
+    <span class="bh-orb reveal in" aria-hidden="true"></span>
+    <h1 class="bh-mark reveal in">Meta Neo Academy</h1>
+    <p class="bh-tag reveal in">Turn attention into income</p>
+    <p class="sub reveal in">Step-by-step guides for running a business with social media &amp; AI. One-time payment, and every update is free.</p>
     <div class="g-ctas reveal in">
       <a href="ebooks.html" class="btn btn-cyan" data-cta="hero">See the guides →</a>
       <a href="free.html" class="btn btn-ghost" data-cta="hero-free">Start with the free guide</a>
@@ -794,13 +821,15 @@ html:not(.js) .quiz{display:none}
     <div class="trustrow reveal in">
       <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop · 3 verified reviews</a>
     </div>
-
-    <!-- The shelf: every guide in the academy, and the next one being written.
-         A row rather than the fanned trio, because the library keeps growing. -->
+  </div>
+  <span class="bh-line" aria-hidden="true"></span>
+</section>
+<section class="bh-shelfsec">
+  <div class="wrap">
     <div class="hero-shelf reveal in">
-      <a href="book-game-strategy.html" class="hs-book" data-cta="hero-shelf-strategy"><picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" fetchpriority="high"></picture></a>
-      <a href="book-content-engine.html" class="hs-book" data-cta="hero-shelf-engine"><picture><source srcset="cover-content-engine-176.webp 176w, cover-content-engine-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-content-engine-560.png" alt="The Content Engine Playbook" width="560" height="894" fetchpriority="high"></picture></a>
-      <a href="book.html" class="hs-book" data-cta="hero-shelf-algorithm"><picture><source srcset="cover-algorithm-176.webp 176w, cover-algorithm-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-algorithm-560.png" alt="The Algorithm Decoded" width="560" height="894" fetchpriority="high"></picture></a>
+      <a href="book-game-strategy.html" class="hs-book" data-cta="hero-shelf-strategy"><picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" loading="lazy"></picture></a>
+      <a href="book-content-engine.html" class="hs-book" data-cta="hero-shelf-engine"><picture><source srcset="cover-content-engine-176.webp 176w, cover-content-engine-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-content-engine-560.png" alt="The Content Engine Playbook" width="560" height="894" loading="lazy"></picture></a>
+      <a href="book.html" class="hs-book" data-cta="hero-shelf-algorithm"><picture><source srcset="cover-algorithm-176.webp 176w, cover-algorithm-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-algorithm-560.png" alt="The Algorithm Decoded" width="560" height="894" loading="lazy"></picture></a>
       <a href="mission.html" class="hs-next" data-cta="hero-shelf-next"><span class="hs-tag"><i aria-hidden="true"></i>Being written</span><b>Build your own AI influencer</b></a>
     </div>
     <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="serieslink reveal in" data-sku="series" data-cta="hero-series">Or get all three as the Series — <b>£44.99</b> →</a>

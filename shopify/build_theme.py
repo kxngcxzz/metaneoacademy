@@ -298,11 +298,11 @@ def main():
 
 def hero_settings(chunk):
     """Make the hero's words editable in the theme editor (defaults = live copy)."""
-    m = re.search(r'<span class="eyebrow reveal in">(.*?)</span>\s*<h1 class="reveal in">(.*?)<em class="glow">(.*?)</em></h1>\s*<p class="sub reveal in">(.*?)</p>', chunk, re.S)
-    eyebrow, h1, glow, sub = m.groups()
+    m = re.search(r'<h1 class="bh-mark reveal in">(.*?)</h1>\s*<p class="bh-tag reveal in">(.*?)</p>\s*<p class="sub reveal in">(.*?)</p>', chunk, re.S)
+    mark, tag, sub = m.groups()
     chunk = chunk.replace(m.group(0),
-        '<span class="eyebrow reveal in">{{ section.settings.eyebrow }}</span>\n'
-        '    <h1 class="reveal in">{{ section.settings.heading | newline_to_br }}<em class="glow">{{ section.settings.heading_glow }}</em></h1>\n'
+        '<h1 class="bh-mark reveal in">{{ section.settings.wordmark }}</h1>\n'
+        '    <p class="bh-tag reveal in">{{ section.settings.tagline }}</p>\n'
         '    <p class="sub reveal in">{{ section.settings.subheading }}</p>')
     cta = re.search(r'(data-cta="hero"[^>]*>)(.*?)(</a>)', chunk)
     price = "{% assign series = all_products['meta-neo-series'] %}<b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b>"
@@ -311,9 +311,8 @@ def hero_settings(chunk):
     else:
         chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} →' + cta.group(3))
     settings = [
-        {'type': 'text', 'id': 'eyebrow', 'label': 'Small line above the heading', 'default': html.unescape(eyebrow)},
-        {'type': 'textarea', 'id': 'heading', 'label': 'Heading', 'info': 'A new line here is a line break on the page.', 'default': html.unescape(h1.replace('<br>', '\n'))},
-        {'type': 'text', 'id': 'heading_glow', 'label': 'Glowing line under the heading', 'default': html.unescape(glow)},
+        {'type': 'text', 'id': 'wordmark', 'label': 'Big name', 'default': html.unescape(mark)},
+        {'type': 'text', 'id': 'tagline', 'label': 'Line under the name', 'default': html.unescape(tag)},
         {'type': 'textarea', 'id': 'subheading', 'label': 'Paragraph', 'default': html.unescape(sub)},
         {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split(' — ')[0].replace('→', '').strip())},
     ]
