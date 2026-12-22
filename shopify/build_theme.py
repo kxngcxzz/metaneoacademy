@@ -34,6 +34,11 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
+FILE_PREFIXES = ('book3d-',)        # 3D cover images, also served from Files
+
+
+def in_files(name):
+    return name.endswith(FILES) or os.path.basename(name).startswith(FILE_PREFIXES)
 ASSET_RE = r'[\w.-]+\.(?:webp|png|jpe?g|svg|gif|mp4|pdf)'
 
 # key -> (source page, template file, section name, label)
@@ -76,7 +81,7 @@ def write(p, s):
 
 
 def asset_tag(name):
-    f = 'file_url' if name.endswith(FILES) else 'asset_url'
+    f = 'file_url' if in_files(name) else 'asset_url'
     return "{{ '%s' | %s }}" % (name, f)
 
 
@@ -210,9 +215,9 @@ def main():
     for f in pages_used + ['signal.js', 'signal.css', 'features.css']:
         refs |= set(re.findall(ASSET_RE, read(f)))
     refs |= {'favicon.png', 'share-default.jpg', 'logo.webp', 'logo-364.png'}
-    files_needed = sorted(r for r in refs if r.endswith(FILES))
+    files_needed = sorted(r for r in refs if in_files(r))
     for r in sorted(refs):
-        if r.endswith(FILES) or not os.path.exists(os.path.join(ROOT, r)): continue
+        if in_files(r) or not os.path.exists(os.path.join(ROOT, r)): continue
         os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
         shutil.copy(os.path.join(ROOT, r), os.path.join(OUT, 'assets', r))
     for f in ('signal.css', 'features.css'):
