@@ -15,6 +15,7 @@
 {{ 'signal.css' | asset_url | stylesheet_tag }}
 {{ 'page-' | append: page_key | append: '.css' | asset_url | stylesheet_tag }}
 {{ 'features.css' | asset_url | stylesheet_tag }}
+{{ 'store.css' | asset_url | stylesheet_tag }}
 </head>
 <body class="tpl-{{ page_key }}">
 <canvas id="signal-bg" aria-hidden="true"></canvas>

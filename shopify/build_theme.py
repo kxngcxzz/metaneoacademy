@@ -99,6 +99,31 @@ def map_url(u, jsonld=False):
     return u
 
 
+# Prices written into the page copy follow the visitor's currency (GBP or USD via
+# Shopify Markets). Each amount maps to a sum of real product prices; see
+# snippets/price.liquid. Meta tags and JSON-LD keep the GBP list price.
+PRICE_OF = {'19.99': 'guide', '44.99': 'series', '59.97': 'was', '39.98': 'two',
+            '14.98': 'save', '5.01': 'rest', '15': 'per', '14': 'saveover'}
+
+
+def live_prices(s):
+    out, skip = [], None
+    for piece in re.split(r'(<[^>]+>)', s):
+        if piece.startswith('<'):
+            low = piece.lower()
+            if low.startswith('<script') or low.startswith('<style'): skip = low[1:7].rstrip()
+            elif skip and low.startswith('</' + skip): skip = None
+            out.append(piece); continue
+        if skip or '{%' in piece or '{{' in piece:
+            out.append(piece); continue
+        def rep(m):
+            k = PRICE_OF.get(m.group(1))
+            assert k, 'unmapped price ' + m.group(0)
+            return "{%% render 'price', of: '%s' %%}" % k
+        out.append(re.sub(r'£(\d+(?:\.\d\d)?)(?![\d.]*\d)', rep, piece))
+    return ''.join(out)
+
+
 def convert(s):
     # JSON-LD: absolute URLs, products instead of Whop
     def ld(m):
@@ -132,6 +157,7 @@ def convert(s):
     s = re.sub(r'<a\b[^>]*>', same_tab, s)
 
     for a, b in TEXT: s = s.replace(a, b)
+    s = live_prices(s)
     # inline JS that redirects to old pages
     s = s.replace("location.href='thank-you.html'", "location.href='/pages/free-guide-download'")
     return s
@@ -272,21 +298,23 @@ def main():
 
 def hero_settings(chunk):
     """Make the hero's words editable in the theme editor (defaults = live copy)."""
-    m = re.search(r'<span class="eyebrow reveal in">(.*?)</span>\s*<h1 class="reveal in">(.*?)<em class="glow">(.*?)</em></h1>\s*<p class="sub reveal in">(.*?)</p>', chunk, re.S)
-    eyebrow, h1, glow, sub = m.groups()
+    m = re.search(r'<h1 class="bh-mark reveal in">(.*?)</h1>\s*<p class="bh-tag reveal in">(.*?)</p>\s*<p class="sub reveal in">(.*?)</p>', chunk, re.S)
+    mark, tag, sub = m.groups()
     chunk = chunk.replace(m.group(0),
-        '<span class="eyebrow reveal in">{{ section.settings.eyebrow }}</span>\n'
-        '    <h1 class="reveal in">{{ section.settings.heading | newline_to_br }}<em class="glow">{{ section.settings.heading_glow }}</em></h1>\n'
+        '<h1 class="bh-mark reveal in">{{ section.settings.wordmark }}</h1>\n'
+        '    <p class="bh-tag reveal in">{{ section.settings.tagline }}</p>\n'
         '    <p class="sub reveal in">{{ section.settings.subheading }}</p>')
     cta = re.search(r'(data-cta="hero"[^>]*>)(.*?)(</a>)', chunk)
     price = "{% assign series = all_products['meta-neo-series'] %}<b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b>"
-    chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} — ' + price + ' →' + cta.group(3))
+    if '£' in cta.group(2):   # a buy button: the price follows the label
+        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} — ' + price + ' →' + cta.group(3))
+    else:
+        chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} →' + cta.group(3))
     settings = [
-        {'type': 'text', 'id': 'eyebrow', 'label': 'Small line above the heading', 'default': html.unescape(eyebrow)},
-        {'type': 'textarea', 'id': 'heading', 'label': 'Heading', 'info': 'A new line here is a line break on the page.', 'default': html.unescape(h1.replace('<br>', '\n'))},
-        {'type': 'text', 'id': 'heading_glow', 'label': 'Glowing line under the heading', 'default': html.unescape(glow)},
+        {'type': 'text', 'id': 'wordmark', 'label': 'Big name', 'default': html.unescape(mark)},
+        {'type': 'text', 'id': 'tagline', 'label': 'Line under the name', 'default': html.unescape(tag)},
         {'type': 'textarea', 'id': 'subheading', 'label': 'Paragraph', 'default': html.unescape(sub)},
-        {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'info': 'The price is added after it, from the Series product.', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split(' — ')[0].strip())},
+        {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split(' — ')[0].replace('→', '').strip())},
     ]
     return chunk, settings
 

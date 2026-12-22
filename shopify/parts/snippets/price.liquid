@@ -1,0 +1,26 @@
+{%- comment -%}
+  A price in the page copy, in the visitor's currency (pounds or dollars).
+  Worked out from the real product prices, so it follows Shopify Markets and any
+  price change in admin. of: guide | series | was | two | save | rest | per | saveover
+{%- endcomment -%}
+{%- assign s = all_products['meta-neo-series'] -%}
+{%- assign g = all_products['the-algorithm-decoded'] -%}
+{%- if s.id and g.id -%}
+  {%- if s.compare_at_price > s.price -%}{%- assign was = s.compare_at_price -%}{%- else -%}{%- assign was = g.price | times: 3 -%}{%- endif -%}
+  {%- assign two = g.price | times: 2 -%}
+  {%- case of -%}
+    {%- when 'guide' -%}{{ g.price | money }}
+    {%- when 'series' -%}{{ s.price | money }}
+    {%- when 'was' -%}{{ was | money }}
+    {%- when 'two' -%}{{ two | money }}
+    {%- when 'save' -%}{{ was | minus: s.price | money }}
+    {%- when 'rest' -%}{{ s.price | minus: two | money }}
+    {%- when 'per' -%}{{ s.price | plus: 299 | divided_by: 300 | times: 100 | money_without_trailing_zeros }}
+    {%- when 'saveover' -%}{{ was | minus: s.price | divided_by: 100 | times: 100 | money_without_trailing_zeros }}
+  {%- endcase -%}
+{%- else -%}
+  {%- case of -%}
+    {%- when 'guide' -%}£19.99{%- when 'series' -%}£44.99{%- when 'was' -%}£59.97{%- when 'two' -%}£39.98
+    {%- when 'save' -%}£14.98{%- when 'rest' -%}£5.01{%- when 'per' -%}£15{%- when 'saveover' -%}£14
+  {%- endcase -%}
+{%- endif -%}

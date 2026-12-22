@@ -46,8 +46,6 @@
 
 /* fanned cover trio — the picture element is the flex item, so width/transform/z-index live on it */
 .bcovers{display:flex;justify-content:center;align-items:flex-end;max-width:440px;margin:0 auto 30px}
-/* In the hero the covers now follow the buy block rather than lead it. */
-.hero-covers{margin:46px auto 26px}
 /* The frame sits on the picture at a fixed 5/8 (the covers are 1410x2250), so the
    border always wraps the artwork exactly and the img fills the box. Sizing by
    max-height instead used to leave the bordered box a different shape from the
@@ -104,6 +102,27 @@
 .freelink:hover{color:var(--ink)}
 .singleslink{display:inline-block;font-size:14.5px;font-weight:500;color:var(--cyan);margin-top:4px;transition:.2s}
 .singleslink:hover{opacity:.72}
+/* Hero shelf: the three guides plus the one being written, side by side */
+.hero-shelf{display:flex;justify-content:center;align-items:flex-end;gap:16px;max-width:620px;margin:48px auto 22px}
+.hero-shelf>a{flex:none;width:calc((100% - 48px) / 4);box-sizing:border-box;aspect-ratio:5/8;border-radius:5px;transition:transform .25s,box-shadow .25s}
+.hs-book picture{display:block;width:100%;height:100%;border-radius:5px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 26px 54px -20px rgba(0,0,0,.85)}
+.hs-book img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-shelf>a:hover{transform:translateY(-6px)}
+.hs-next{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:14px 12px;text-align:left;border:1px dashed rgba(47,214,221,.5);background:linear-gradient(160deg,rgba(47,214,221,.13),rgba(47,214,221,.02) 70%)}
+.hs-next b{font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1.2;color:var(--ink)}
+.hs-tag{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.hs-tag i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:ngPulse 2.2s infinite}
+.serieslink{display:inline-block;font-size:14.5px;font-weight:500;color:var(--amber);transition:.2s}
+.serieslink:hover{opacity:.72}
+@media(max-width:620px){
+  .hero-shelf{gap:8px;margin:36px auto 18px}
+  .hero-shelf>a{width:calc((100% - 24px) / 4)}
+  .hs-next{padding:9px 7px;gap:6px}
+  .hs-next b{font-size:11px}
+  .hs-tag{font-size:7.5px;letter-spacing:.06em;gap:4px}
+  .hs-tag i{width:5px;height:5px}
+}
+@media(prefers-reduced-motion:reduce){.hs-tag i{animation:none}.hero-shelf>a:hover{transform:none}}
 
 
 /* ---------- GAP TRIAGE ---------- */
@@ -437,8 +456,6 @@ html:not(.js) .quiz{display:none}
   .g-hero{padding:88px 0 44px}
   .g-hero .sub{font-size:16px;margin:18px auto 22px}
   .bcovers{max-width:270px;margin-bottom:22px}
-  .hero-covers{margin-top:36px}
-  .perunit{margin-bottom:18px}
   .hpanel{padding:30px 24px}
   .notfor{padding:26px 22px}
   .g-ctas .btn{width:100%}
@@ -472,12 +489,10 @@ html:not(.js) .quiz{display:none}
 .scrolly .g-hero .eyebrow{--k:96}
 .scrolly .g-hero h1{--k:92}
 .scrolly .g-hero .sub{--k:80}
-.scrolly .g-hero .bprow{--k:68}
-.scrolly .g-hero .perunit{--k:62}
-.scrolly .g-hero .g-ctas{--k:54}
-.scrolly .g-hero .trustrow{--k:46}
-.scrolly .g-hero .hero-covers{--k:-40;position:relative;z-index:2}
-.scrolly .g-hero .singleslink,.scrolly .g-hero .wrap>p:last-child{--k:-20}
+.scrolly .g-hero .g-ctas{--k:64}
+.scrolly .g-hero .trustrow{--k:52}
+.scrolly .g-hero .hero-shelf{--k:-40;position:relative;z-index:2}
+.scrolly .g-hero .serieslink{--k:-20}
 /* the backdrop pushes in a little, as if the camera moves towards the horizon */
 .scrolly .g-hero-bg img{scale:calc(1 + var(--h,0) * .1)}
 
@@ -490,6 +505,31 @@ html:not(.js) .quiz{display:none}
 @media(max-width:760px){
   .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
+/* ── Brand hero: the wordmark leads, over the feed image ── */
+.brand-hero{min-height:min(92svh,860px);display:flex;align-items:center;padding:120px 0 96px;overflow:hidden}
+.brand-hero .wrap{width:100%}
+.bh-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(7,9,12,.55),transparent 75%),radial-gradient(circle at 50% 30%,rgba(47,214,221,.09),transparent 45%)}
+.bh-orb{display:block;width:30px;height:30px;margin:0 auto 34px;border-radius:50%;
+  background:radial-gradient(circle at 40% 38%,#bff8fb 0%,#2fd6dd 42%,#1aa9b0 100%);
+  box-shadow:0 0 22px 6px rgba(47,214,221,.55),0 0 70px 24px rgba(47,214,221,.22);animation:bhBreathe 4.5s ease-in-out infinite}
+@keyframes bhBreathe{50%{box-shadow:0 0 28px 9px rgba(47,214,221,.7),0 0 100px 36px rgba(47,214,221,.28)}}
+.brand-hero .bh-mark{font-size:clamp(34px,7.6vw,104px);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:.015em;line-height:.98;color:#f4f6f8;
+  text-shadow:0 0 60px rgba(255,255,255,.08)}
+.bh-tag{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.25vw,15px);letter-spacing:.42em;text-transform:uppercase;color:#9aa6b4;margin:22px 0 0;padding-left:.42em}
+.brand-hero .sub{margin:34px auto 28px}
+.bh-line{position:absolute;left:50%;bottom:0;width:min(560px,70%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(224,59,59,.85) 40%,rgba(243,165,46,.7) 60%,transparent);box-shadow:0 0 18px 1px rgba(224,59,59,.45)}
+.bh-shelfsec{padding:56px 0 24px;text-align:center}
+.bh-shelfsec .hero-shelf{margin-top:0}
+@media(max-width:620px){
+  .brand-hero{min-height:auto;padding:118px 0 70px}
+  .bh-orb{width:24px;height:24px;margin-bottom:26px}
+  .bh-tag{letter-spacing:.3em;padding-left:.3em;margin-top:16px}
+  .brand-hero .sub{margin:26px auto 22px}
+}
+@media(prefers-reduced-motion:reduce){.bh-orb{animation:none}}
+.scrolly .g-hero .bh-orb{--k:100}
+.scrolly .g-hero .bh-tag{--k:86;opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
 </style>
 <link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
@@ -760,7 +800,7 @@ html:not(.js) .quiz{display:none}
 <main id="top">
 
 <!-- ══════════ HERO ══════════ -->
-<section class="g-hero">
+<section class="g-hero brand-hero">
   <div class="g-hero-bg" aria-hidden="true">
     <picture>
       <source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w"
@@ -768,37 +808,31 @@ html:not(.js) .quiz{display:none}
       <img src="hero-feed-1200.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
     </picture>
   </div>
+  <div class="bh-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow reveal in">How-to guides · Instant download · One-time payment</span>
-    <h1 class="reveal in">You’re good at<br>what you do.<em class="glow">Nobody can find you.</em></h1>
-    <p class="sub reveal in">Posting more is not a plan. Three things decide whether social media brings you customers, and one of them is broken. Each guide fixes one.</p>
-
-    <!-- The buy block comes straight after the promise, before the covers, so the
-         button is on the first screen at 1366x768 and up. It used to sit at 1006px. -->
-    <div class="bprow reveal in">
-      <span class="bwas">£59.97</span>
-      <span class="bnow">£44.99</span>
-      <span class="bsave">Save £14.98</span>
-    </div>
-    <p class="perunit reveal in">Just under £15 a guide. One-time payment, no subscription.</p>
-
+    <span class="bh-orb reveal in" aria-hidden="true"></span>
+    <h1 class="bh-mark reveal in">Meta Neo Academy</h1>
+    <p class="bh-tag reveal in">Turn attention into income</p>
+    <p class="sub reveal in">Step-by-step guides for running a business with social media &amp; AI. One-time payment, and every update is free.</p>
     <div class="g-ctas reveal in">
-      <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="series" data-cta="hero">Get the Series — <b>£44.99</b> →</a>
-      <a href="#quiz" class="btn btn-ghost" data-cta="hero-quiz">Which one is mine? ↓</a>
+      <a href="ebooks.html" class="btn btn-cyan" data-cta="hero">See the guides →</a>
+      <a href="free.html" class="btn btn-ghost" data-cta="hero-free">Start with the free guide</a>
     </div>
     <div class="trustrow reveal in">
       <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop · 3 verified reviews</a>
-      <span class="micro">Secure checkout on Whop</span>
     </div>
-
-    <div class="bcovers hero-covers reveal in">
-      <picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w, cover-game-strategy-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" fetchpriority="high"></picture>
-      <picture><source srcset="cover-content-engine-176.webp 176w, cover-content-engine-320.webp 320w, cover-content-engine-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-content-engine-560.png" alt="The Content Engine Playbook" width="560" height="894" fetchpriority="high"></picture>
-      <picture><source srcset="cover-algorithm-176.webp 176w, cover-algorithm-320.webp 320w, cover-algorithm-560.webp 560w" sizes="(max-width:620px) 97px, 158px" type="image/webp"><img src="cover-algorithm-560.png" alt="The Algorithm Decoded" width="560" height="894" fetchpriority="high"></picture>
+  </div>
+  <span class="bh-line" aria-hidden="true"></span>
+</section>
+<section class="bh-shelfsec">
+  <div class="wrap">
+    <div class="hero-shelf reveal in">
+      <a href="book-game-strategy.html" class="hs-book" data-cta="hero-shelf-strategy"><picture><source srcset="cover-game-strategy-176.webp 176w, cover-game-strategy-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-game-strategy-560.png" alt="The Social Media Game Strategy" width="560" height="894" loading="lazy"></picture></a>
+      <a href="book-content-engine.html" class="hs-book" data-cta="hero-shelf-engine"><picture><source srcset="cover-content-engine-176.webp 176w, cover-content-engine-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-content-engine-560.png" alt="The Content Engine Playbook" width="560" height="894" loading="lazy"></picture></a>
+      <a href="book.html" class="hs-book" data-cta="hero-shelf-algorithm"><picture><source srcset="cover-algorithm-176.webp 176w, cover-algorithm-320.webp 320w" sizes="(max-width:620px) 22vw, 138px" type="image/webp"><img src="cover-algorithm-560.png" alt="The Algorithm Decoded" width="560" height="894" loading="lazy"></picture></a>
+      <a href="mission.html" class="hs-next" data-cta="hero-shelf-next"><span class="hs-tag"><i aria-hidden="true"></i>Being written</span><b>Build your own AI influencer</b></a>
     </div>
-
-    <a href="#gaps" class="singleslink reveal in">Or a single guide — £19.99 each ↓</a>
-    <p class="reveal in" style="margin-top:10px"><a href="free.html" class="freelink">Not ready to buy? Start with the free guide →</a></p>
+    <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="serieslink reveal in" data-sku="series" data-cta="hero-series">Or get all three as the Series — <b>£44.99</b> →</a>
   </div>
 </section>
 
