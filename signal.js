@@ -330,6 +330,130 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   }
 })();
 
+/* ---- look inside: the pages travel round the ring behind them ----
+   pos counts pages: at 0 the first page is at the front, at 1 the second. Each
+   page sits a third of a turn from the next, on the ring's own tilted oval. Left
+   alone it keeps turning and slows as a page reaches the front, so there is time
+   to read it. A mouse over it, a keyboard inside it, an open lesson or the pause
+   button stop it with a page facing you. Swipe or drag to turn it by hand; a
+   click on a page at the side brings it round, and a click at the front plays its
+   lesson. With reduced motion none of this runs and the pages keep their fan. */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!window.IntersectionObserver||!window.ResizeObserver||!window.PointerEvent)return;
+  var TILT=Math.tan(-6*Math.PI/180),EACH=5200,dlg=document.getElementById('lesson');
+  function smooth(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
+  [].forEach.call(document.querySelectorAll('.in-panel'),function(panel){
+    var row=panel.querySelector('.in-pages'),pages=[].slice.call(row?row.children:[]),n=pages.length;
+    if(n<3)return;
+    var stage=panel.closest('[data-stage]')||panel;
+    var pos=1,target=null,speed=0,rx=0,ry=0,seen=false,raf=0,last=0,wait=0,over=false,paused=false,front=-1,drawn='',drag=null,moved=false,wasFront=-1;
+
+    var rings=['','near'].map(function(k){
+      var r=document.createElement('span');r.className='in-ring '+k;r.setAttribute('aria-hidden','true');
+      r.innerHTML='<u></u><b>'+new Array(n+1).join('<i></i>')+'</b>';row.appendChild(r);return r;});
+    var lights=rings.map(function(r){return [].slice.call(r.querySelectorAll('i'));});
+
+    var nav=document.createElement('div');nav.className='in-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label','Pages');
+    var dots=pages.map(function(p,i){
+      var b=document.createElement('button');b.type='button';
+      b.setAttribute('aria-label','Show '+p.querySelector('figcaption').textContent.replace(' · ',': ').replace(/^p\./,'page '));
+      b.addEventListener('click',function(){go(i);wait=7000;});nav.appendChild(b);return b;});
+    var hold=document.createElement('button');hold.type='button';hold.className='in-hold';nav.appendChild(hold);
+    function mark(){hold.setAttribute('aria-label',paused?'Start turning the pages':'Stop turning the pages');
+      hold.innerHTML=paused?'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z"/></svg>':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';}
+    hold.addEventListener('click',function(){paused=!paused;wait=0;if(paused&&target===null)target=Math.round(pos);mark();});
+    mark();
+    row.insertAdjacentElement('afterend',nav);
+    panel.classList.add('in-orbit');
+
+    function near(){return ((Math.round(pos)%n)+n)%n;}
+    function go(i){                              /* the short way round to page i */
+      var d=((i-pos)%n+n)%n;if(d>n/2)d-=n;target=Math.round(pos+d);
+    }
+    function measure(){
+      panel.style.setProperty('--pw',row.offsetWidth+'px');
+      var r=rings[0];rx=r.offsetWidth/2;ry=r.offsetHeight/2;drawn='';
+    }
+    function draw(){
+      var s=parseFloat(stage.style.getPropertyValue('--s'));if(isNaN(s))s=1;
+      var key=pos.toFixed(4)+s;if(key===drawn)return;drawn=key;
+      var step=2*Math.PI/n;
+      pages.forEach(function(p,i){
+        var a=(i-pos)*step,c=Math.cos(a),q=Math.sin(a),x=q*rx*s,y=c*ry*s+x*TILT;
+        var k=1.06/(1+(1-c)*.373),f=smooth(.6,.97,c);
+        p.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) translateY(-50%) perspective(1100px) rotateY('+(q*34).toFixed(2)+'deg) scale('+k.toFixed(4)+')';
+        p.style.zIndex=c>.25?30+Math.round(c*10):10+Math.round(c*9);
+        p.style.opacity=Math.min(1,.42+.58*(c+1)/1.35).toFixed(3);
+        p.style.setProperty('--f',f.toFixed(3));
+      });
+      lights.forEach(function(set){set.forEach(function(l,i){
+        var a=(i+.5-pos)*step;
+        l.style.transform='translate3d('+(Math.sin(a)*rx).toFixed(1)+'px,'+(Math.cos(a)*ry).toFixed(1)+'px,0)';
+      });});
+      var now=near();
+      if(now!==front){front=now;dots.forEach(function(d,i){d.setAttribute('aria-current',i===now?'true':'false');});}
+    }
+    function tick(t){
+      raf=0;if(!seen)return;
+      var dt=Math.min(50,t-last||16);last=t;
+      if(drag&&drag.on){}
+      else if(target!==null){
+        pos+=(target-pos)*(1-Math.exp(-dt/190));speed=0;
+        if(Math.abs(target-pos)<.0008){pos=target;target=null;}
+      }else{
+        if(wait>0)wait-=dt;
+        var still=paused||over||wait>0||(dlg&&dlg.open)||row.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
+        if(still&&Math.abs(pos-Math.round(pos))>.0008)target=Math.round(pos);
+        speed+=((still?0:1)-speed)*(1-Math.exp(-dt/420));
+        if(!still)pos+=speed*dt/EACH*(1-.9*Math.cos(2*Math.PI*pos))*2.29;
+      }
+      draw();raf=requestAnimationFrame(tick);
+    }
+    function wake(){if(seen&&!raf){last=0;raf=requestAnimationFrame(tick);}}
+
+    row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')over=true;});
+    row.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){over=false;wait=Math.max(wait,500);}});
+    row.addEventListener('focusin',function(e){
+      var p=e.target.closest('.in-page');if(p&&e.target.matches(':focus-visible'))go(pages.indexOf(p));});
+    row.addEventListener('dragstart',function(e){e.preventDefault();});
+    row.addEventListener('pointerdown',function(e){
+      if(e.button)return;moved=false;wasFront=near();
+      drag={id:e.pointerId,x:e.clientX,from:pos,on:false,v:0,px:e.clientX,pt:e.timeStamp};});
+    row.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      var dx=e.clientX-drag.x;
+      if(!drag.on){if(Math.abs(dx)<7)return;drag.on=moved=true;drag.x=e.clientX;drag.from=pos;dx=0;target=null;row.setPointerCapture(e.pointerId);row.classList.add('drag');}
+      var dt=e.timeStamp-drag.pt;if(dt>0){drag.v=.6*drag.v+.4*(e.clientX-drag.px)/dt;drag.px=e.clientX;drag.pt=e.timeStamp;}
+      pos=drag.from-dx/(rx*1.05);
+    });
+    function drop(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      if(drag.on){var idle=e.timeStamp-drag.pt>90;target=Math.round(pos-(idle?0:Math.max(-.7,Math.min(.7,drag.v*170/rx))));wait=6000;row.classList.remove('drag');}
+      drag=null;
+    }
+    row.addEventListener('pointerup',drop);row.addEventListener('pointercancel',drop);
+    /* Before the lesson player sees it: a drag is not a click, and a page that
+       was round the side comes to the front first. Keys play it straight away. */
+    row.addEventListener('click',function(e){
+      if(moved&&e.detail){moved=false;e.preventDefault();e.stopPropagation();return;}
+      var p=e.target.closest('.in-page');if(!p||!e.detail)return;
+      var i=pages.indexOf(p);wait=7000;
+      if(i!==wasFront){e.preventDefault();e.stopPropagation();go(i);}
+    },true);
+
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;wake();},{rootMargin:'80px'}).observe(row);
+    var shown=false;
+    new ResizeObserver(function(){
+      var on=row.offsetWidth>0;
+      if(on){measure();draw();}
+      if(!on&&shown){pos=.35;target=1;speed=0;}   /* picked again: swing round to the middle page */
+      shown=on;
+    }).observe(row);
+    measure();draw();
+  });
+})();
+
 /* ---- lessons and reels: a page marked Watch opens its animated lesson, and a
    reel opens upright, in the one shared dialog. No full video loads until a
    click. ---- */
