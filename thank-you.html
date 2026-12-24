@@ -26,14 +26,14 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
 <style>
 .ty-page{max-width:980px;margin:0 auto;padding:120px 28px 90px}
 .ndot{width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 .ty-hero{margin:34px 0 16px}
-.ty-hero h1{font-size:clamp(40px,6vw,78px);font-weight:900}
+.ty-hero h1{font-size:clamp(40px,6vw,78px);font-weight:600}
 .ty-hero h1 .glow{color:var(--cyan);text-shadow:0 0 40px rgba(47,214,221,.4)}
 .ty-hero p{color:var(--muted);font-size:18px;max-width:600px;margin-top:22px}
 .ty-hero p b{color:var(--ink);font-weight:600}
@@ -45,11 +45,11 @@
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .offer-head{padding:28px 34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
 .offer-head .ot{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:10px}
-.offer-head h2{font-size:clamp(24px,3vw,36px);font-weight:800}
+.offer-head h2{font-size:clamp(24px,3vw,36px);font-weight:600}
 .spots{text-align:right}
 .spots .lab{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:8px}
 .spots .box{display:inline-flex;align-items:baseline;gap:8px;border:1px solid rgba(243,165,46,.3);background:rgba(243,165,46,.06);padding:10px 16px;border-radius:4px}
-.spots .num{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+.spots .num{font-family:'Geist',system-ui,sans-serif;font-size:30px;font-weight:600;color:var(--amber);line-height:1}
 .spots .unit{font-size:12.5px;color:var(--muted)}
 .offer-body{padding:30px 34px}
 .books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
@@ -62,13 +62,13 @@
 .bcard picture{flex:0 0 54px;align-self:flex-start;display:block;aspect-ratio:5/8;border-radius:3px;overflow:hidden;border:1px solid var(--line2)}
 .bcard img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0}
 .bcard .bn{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:6px}
-.bcard h3{font-size:16px;font-weight:700;line-height:1.15;margin-bottom:6px}
+.bcard h3{font-size:16px;font-weight:600;line-height:1.15;margin-bottom:6px}
 .bcard p{font-size:12px;color:var(--muted);line-height:1.45}
 .price-sum{border:1px solid rgba(243,165,46,.25);background:rgba(243,165,46,.05);border-radius:8px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
 .price-left .pl{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:8px}
-.price-left .was{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--faint);text-decoration:line-through}
-.price-left .now{font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;color:var(--amber);line-height:1.05}
-.price-left .now span{font-family:'Archivo',system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--muted)}
+.price-left .was{font-family:'Geist',system-ui,sans-serif;font-size:15px;color:var(--faint);text-decoration:line-through}
+.price-left .now{font-family:'Geist',system-ui,sans-serif;font-size:46px;font-weight:600;color:var(--amber);line-height:1.05}
+.price-left .now span{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--muted)}
 .psave{display:inline-block;font-size:12.5px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px;margin-top:10px}
 .price-right{display:flex;flex-direction:column;gap:12px;min-width:260px}
 .btn-skip{text-align:center;font-size:13.5px;color:var(--faint);padding:8px;cursor:pointer;transition:.2s}
@@ -80,12 +80,12 @@
 /* NEXT STEPS */
 .next{margin-top:64px}
 .next .eyebrow{margin-bottom:18px;display:block}
-.next h2{font-size:clamp(26px,3.4vw,44px);font-weight:800;margin-bottom:30px}
+.next h2{font-size:clamp(26px,3.4vw,44px);font-weight:600;margin-bottom:30px}
 .steps{display:flex;flex-direction:column;gap:10px}
 .step{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:start;padding:22px 24px;border:1px solid var(--line);background:var(--surface);border-radius:8px;transition:.3s}
 .step:hover{border-color:var(--line2);background:var(--surface2)}
-.step .sn{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--cyan);opacity:.4;line-height:1}
-.step strong{display:block;font-size:16px;font-weight:700;margin-bottom:5px}
+.step .sn{font-family:'Geist',system-ui,sans-serif;font-size:26px;font-weight:600;color:var(--cyan);opacity:.4;line-height:1}
+.step strong{display:block;font-size:16px;font-weight:600;margin-bottom:5px}
 .step span{font-size:14px;color:var(--muted);line-height:1.6}
 @media(max-width:760px){
   .books-grid{grid-template-columns:1fr}
@@ -125,12 +125,12 @@
     <div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:560px">
       <div style="border:1px solid rgba(47,214,221,.3);background:rgba(47,214,221,.04);border-radius:8px;padding:18px 20px">
         <div style="font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px">Free guide</div>
-        <div style="font-size:14px;font-weight:700;margin-bottom:14px;line-height:1.3">Social Media Monetisation 2026</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;line-height:1.3">Social Media Monetisation 2026</div>
         <a href="https://metaneoacademy.com/social-media-monetisation-2026.pdf" target="_blank" rel="noopener" aria-label="Download Social Media Monetisation 2026 (PDF)" class="btn btn-cyan" style="display:block;text-align:center">Download PDF</a>
       </div>
       <div style="border:1px solid rgba(47,214,221,.3);background:rgba(47,214,221,.04);border-radius:8px;padding:18px 20px">
         <div style="font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px">Self-assessment</div>
-        <div style="font-size:14px;font-weight:700;margin-bottom:14px;line-height:1.3">The 3 Gap Diagnostic</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;line-height:1.3">The 3 Gap Diagnostic</div>
         <a href="https://metaneoacademy.com/3-gap-diagnostic.pdf" target="_blank" rel="noopener" aria-label="Download The 3 Gap Diagnostic (PDF)" class="btn btn-cyan" style="display:block;text-align:center">Download PDF</a>
       </div>
     </div>

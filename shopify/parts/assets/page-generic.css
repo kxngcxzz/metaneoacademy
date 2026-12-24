@@ -13,16 +13,16 @@
 .gen-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:start}
 .gen-media img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line2);box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
 .gen-info .eyebrow{display:block;margin-bottom:14px}
-.gen-price{margin:18px 0 22px;font-family:'JetBrains Mono',monospace}
-.gen-price .now{font-size:34px;font-weight:700;color:var(--amber)}
+.gen-price{margin:18px 0 22px;font-family:'Geist',system-ui,sans-serif}
+.gen-price .now{font-size:34px;font-weight:600;color:var(--amber)}
 .gen-price s{color:var(--faint);margin-left:10px}
 .gen-micro{margin:12px 0 30px}
 .gen-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
 .gen-card{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);transition:border-color .2s}
 .gen-card:hover{border-color:var(--line2)}
 .gen-card img{width:100%;height:auto;border-radius:4px}
-.gen-card .t{font-weight:700;color:var(--ink)}
-.gen-card .p{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)}
+.gen-card .t{font-weight:600;color:var(--ink)}
+.gen-card .p{font-family:'Geist',system-ui,sans-serif;font-size:13px;color:var(--cyan)}
 .gen-empty{color:var(--muted)}
 .gen-empty a{color:var(--cyan)}
 .gen-search input{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:10px 12px;font:inherit}
@@ -30,7 +30,7 @@
 .gen-search input{flex:1}
 .gen-results{display:grid;gap:4px}
 .gen-result{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.gen-result .p{font-family:'JetBrains Mono',monospace;color:var(--cyan)}
+.gen-result .p{font-family:'Geist',system-ui,sans-serif;color:var(--cyan)}
 .gen-pages{margin-top:30px;color:var(--muted)}
 .gen-pages a{color:var(--cyan)}
 .gen-password{min-height:80vh;display:flex;align-items:center;text-align:center}

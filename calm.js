@@ -5,10 +5,27 @@
    With reduced motion on, it is drawn once and stays still. Without
    WebGL2, .flat shows a picture of it instead. */
 (function(){
+/* the stars behind the name: drawn once, thinning out towards the planet */
+function stars(){
+  var box=document.querySelector('.bh-sky'),cv=box&&box.querySelector('canvas');if(!cv)return;
+  var was='';
+  function paint(){
+    var w=box.clientWidth,h=box.clientHeight,q=Math.min(devicePixelRatio||1,2),k=w+'x'+h;if(!w||k===was)return;was=k;
+    cv.width=w*q;cv.height=h*q;var x=cv.getContext('2d'),r=7,n=Math.round(w*h/3600);x.scale(q,q);
+    function rnd(){r=(r*16807)%2147483647;return r/2147483647;}
+    var land=box.parentNode.querySelector('.crest').offsetTop;
+    for(var i=0;i<n;i++){
+      var a=rnd()*w,b=rnd()*land,big=rnd(),s=big>.97?1.5:big>.82?1:.6,o=(.3+.65*rnd())*Math.min(1,(land-b)/(land*.3));
+      x.fillStyle='rgba('+(rnd()>.7?'150,226,240':'226,238,250')+','+o.toFixed(2)+')';
+      x.beginPath();x.arc(a,b,s,0,7);x.fill();
+    }
+  }
+  paint();if('ResizeObserver' in window)new ResizeObserver(paint).observe(box);
+}
 function planet(){
   var orbit=document.querySelector('.orbit'),stage=orbit&&orbit.querySelector('.calm-stage');
   if(!stage)return;
-  var cv=stage.querySelector('canvas'),sec=orbit.querySelector('.belt-sec'),air=stage.querySelector('.calm-air');
+  var cv=stage.querySelector('canvas'),sec=orbit.querySelector('.crest'),air=stage.querySelector('.calm-air');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:false,powerPreference:'high-performance'});
   if(!gl){orbit.classList.add('flat');return;}
@@ -207,7 +224,7 @@ void main(){
   function size(){
     w=stage.clientWidth;h=stage.clientHeight||innerHeight;
     var o=orbit.getBoundingClientRect(),b=sec.getBoundingClientRect();
-    top0=o.top+scrollY;crest=b.top-o.top+parseFloat(getComputedStyle(sec).getPropertyValue('--hz'));
+    top0=o.top+scrollY;crest=b.top-o.top;
     len=Math.max(1,o.height-h);fit();
   }
   /* sharp on every screen, but never more than about 4.5 million pixels */
@@ -276,7 +293,7 @@ void main(){
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting&&!gl.isContextLost();go();}).observe(stage);
   go();requestAnimationFrame(function(){stage.classList.add('on');});
 }
-planet();
+stars();planet();
 /* Shopify's theme editor swaps the section's HTML when you edit it */
-document.addEventListener('shopify:section:load',function(e){if(e.target.querySelector('.calm-stage'))planet();});
+document.addEventListener('shopify:section:load',function(e){if(e.target.querySelector('.calm-stage')){stars();planet();}});
 })();

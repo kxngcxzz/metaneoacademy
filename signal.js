@@ -650,10 +650,13 @@ document.addEventListener('click',function(e){
   function dur(){return anim.effect.getComputedTiming().duration;}
   function seek(t){var d=dur();anim.currentTime=((t%d)+d)%d;}
   function perPx(){return dur()/(track.offsetWidth/2);}
-  /* open on Book 1 (Books 1 to 3 on a wide screen), a little to the right because
-     the row has moved along by the time you have scrolled to it */
+  /* open on Book 1 (Books 1 to 3 on a wide screen), and wait there until it is on screen */
   var wide=belt.clientWidth>760,b=track.children[wide?1:0];
-  if(b)seek((b.offsetLeft+b.offsetWidth/2-belt.clientWidth/2-(wide?70:30))*perPx());
+  if(b)seek((b.offsetLeft+b.offsetWidth/2-belt.clientWidth/2-(wide?30:16))*perPx());
+  if('IntersectionObserver' in window){
+    belt.classList.add('wait');
+    new IntersectionObserver(function(e){belt.classList.toggle('wait',!e[e.length-1].isIntersecting);},{threshold:.35}).observe(belt);
+  }
   belt.addEventListener('pointerdown',function(e){
     if(e.button)return;down=true;moved=false;from=e.clientX;t0=anim.currentTime||0;
   });

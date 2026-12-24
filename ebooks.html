@@ -25,21 +25,21 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
 <style>
 /* HERO */
 .eb-hero{padding:150px 0 70px;text-align:center;position:relative}
 .eb-hero .eyebrow{display:block;margin-bottom:22px}
-.eb-hero h1{font-size:clamp(36px,6.2vw,78px);font-weight:900;line-height:.95}
-.eb-hero h1 .glow{color:var(--cyan);text-shadow:0 0 44px rgba(47,214,221,.4);display:block;font-size:.42em;font-weight:800;letter-spacing:.04em;margin-top:14px}
+.eb-hero h1{font-size:clamp(36px,6.2vw,78px);font-weight:600;line-height:.95}
+.eb-hero h1 .glow{color:var(--cyan);text-shadow:0 0 44px rgba(47,214,221,.4);display:block;font-size:.42em;font-weight:600;letter-spacing:.04em;margin-top:14px}
 .eb-hero .sub{color:var(--muted);font-size:18px;max-width:580px;margin:26px auto 34px}
 .eb-prices{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:32px}
 .eb-each{font-size:14px;color:var(--muted)}
 .eb-bundle{border:1px solid rgba(243,165,46,.3);background:rgba(243,165,46,.06);border-radius:6px;padding:12px 22px;text-align:center}
 .eb-bundle .l{font-size:14px;font-weight:600;color:var(--amber);display:block;margin-bottom:4px}
-.eb-bundle .p{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--amber);font-weight:700}
-.eb-bundle .p small{font-family:'Archivo',system-ui,sans-serif;font-weight:400;font-size:12px;color:var(--muted);font-weight:400}
+.eb-bundle .p{font-family:'Geist',system-ui,sans-serif;font-size:20px;color:var(--amber);font-weight:600}
+.eb-bundle .p small{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:12px;color:var(--muted);font-weight:400}
 .eb-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 /* ---------- CATALOGUE ----------
    The three subjects the academy covers. Only a stocked subject is a link;
@@ -70,7 +70,7 @@
 .book-vis picture{display:block;width:100%;max-width:280px;margin:0 auto 22px;position:relative}
 .book-vis img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 26px 56px -20px rgba(0,0,0,.8);border:1px solid var(--line2)}
 .bv-num{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px;position:relative}
-.bv-title{font-size:26px;font-weight:800;line-height:1.05;margin-bottom:6px;position:relative}
+.bv-title{font-size:26px;font-weight:600;line-height:1.05;margin-bottom:6px;position:relative}
 .bv-sub{font-size:14px;font-weight:600;color:var(--muted);position:relative}
 .ani-btn{padding:9px 16px;font-size:12px}
 .ani-when{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:14px;position:relative}
@@ -82,15 +82,15 @@
 .free-block .gf-form{margin-top:24px}
 .fb-num{display:flex;align-items:center;gap:10px}
 .bv-price-row{display:flex;align-items:center;gap:14px;margin-top:22px;position:relative}
-.bv-price{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+.bv-price{font-family:'Geist',system-ui,sans-serif;font-size:22px;font-weight:600}
 .book-content{padding:44px 40px;background:var(--bg2)}
 .bc-tag{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:16px}
 .bc-hook{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:26px}
 .ch-list{list-style:none;display:flex;flex-direction:column}
 .ch-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .ch-item:last-child{border-bottom:none}
-.ch-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan-dim);flex-shrink:0;margin-top:3px}
-.ch-text strong{display:block;font-size:15px;font-weight:700;margin-bottom:3px}
+.ch-n{font-family:'Geist',system-ui,sans-serif;font-size:11px;color:var(--cyan-dim);flex-shrink:0;margin-top:3px}
+.ch-text strong{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
 .ch-text span{font-size:13.5px;color:var(--muted);line-height:1.5}
 .ch-quote{margin-top:24px;padding:18px 22px;background:rgba(47,214,221,.04);border-left:2px solid var(--cyan);border-radius:0 4px 4px 0}
 .ch-quote p{font-size:15px;color:var(--ink);line-height:1.6;font-style:italic}
@@ -103,7 +103,7 @@
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .bundle-body{padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
 .bundle-body .btag{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:14px}
-.bundle-body h2{font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1;margin-bottom:16px}
+.bundle-body h2{font-size:clamp(30px,4vw,52px);font-weight:600;line-height:1;margin-bottom:16px}
 .bundle-body .bdesc{font-size:16px;color:var(--muted);line-height:1.65}
 .bcovers{display:flex;justify-content:center;align-items:flex-end;margin-bottom:8px}
 .bcovers picture{display:block;width:33%;flex:0 0 auto}
@@ -112,20 +112,20 @@
 .bcovers picture:nth-child(2){transform:translateY(-12px);z-index:3;width:36%}
 .bcovers picture:nth-child(3){transform:rotate(7deg) translateX(-16%);z-index:1}
 .bprow{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
-.bwas{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--faint);text-decoration:line-through}
-.bnow{font-family:'JetBrains Mono',monospace;font-size:54px;font-weight:700;color:var(--amber);line-height:1}
+.bwas{font-family:'Geist',system-ui,sans-serif;font-size:16px;color:var(--faint);text-decoration:line-through}
+.bnow{font-family:'Geist',system-ui,sans-serif;font-size:54px;font-weight:600;color:var(--amber);line-height:1}
 .bsave{display:inline-block;font-size:12.5px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px;margin-bottom:18px}
 .bincludes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
 .bincludes li{font-size:14px;color:var(--muted);display:flex;gap:10px}
 .bincludes li::before{content:"\2713";color:var(--cyan)}
 
 /* FAQ */
-.faq h2{font-size:clamp(28px,4vw,46px);font-weight:800;margin-bottom:38px}
+.faq h2{font-size:clamp(28px,4vw,46px);font-weight:600;margin-bottom:38px}
 .faq-list{display:flex;flex-direction:column;gap:10px}
 .faq-item{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .faq-q{padding:22px 26px;cursor:pointer;text-align:left;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:600;transition:.2s}
 .faq-q:hover{background:var(--surface2)}
-.faq-ic{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:20px;flex-shrink:0;transition:transform .3s}
+.faq-ic{font-family:'Geist',system-ui,sans-serif;color:var(--cyan);font-size:20px;flex-shrink:0;transition:transform .3s}
 .faq-a{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s ease,visibility .35s;font-size:14.5px;color:var(--muted);line-height:1.7}
 .faq-a div{padding:0 26px 22px}
 .faq-item.open .faq-ic{transform:rotate(45deg)}
@@ -137,7 +137,7 @@
 .bonusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bonuscard{padding:26px 24px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
 .bonuscard:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-.bonuscard h3{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.15}
+.bonuscard h3{font-size:17px;font-weight:600;margin-bottom:8px;line-height:1.15}
 .bonuscard p{font-size:13.5px;color:var(--muted);line-height:1.6}
 @media(max-width:880px){.bonusgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bonusgrid{grid-template-columns:1fr}}
@@ -499,7 +499,7 @@
 
 <section class="sec" id="bonus" style="padding-top:30px">
   <div class="wrap">
-    <h2 class="reveal rise" style="font-size:clamp(28px,4vw,52px);font-weight:800;margin-bottom:14px">The Creator Bonus Pack</h2>
+    <h2 class="reveal rise" style="font-size:clamp(28px,4vw,52px);font-weight:600;margin-bottom:14px">The Creator Bonus Pack</h2>
     <p class="reveal rise" style="color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px">Six extra files you only get with the Series.</p>
     <div class="bonusgrid">
       <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><h3>50 Content Ideas From 1 Topic</h3><p>Turn one topic into fifty different post ideas.</p></div>
