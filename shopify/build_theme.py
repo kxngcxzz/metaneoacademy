@@ -82,8 +82,9 @@ TEXT = [
 ANIMATION = 'The AI Animation Method'
 ONLY_HERE = [
     ('On sale soon, when our new shop opens. Leave your email and we’ll tell you.', 'Secure checkout by Shopify. Instant download.'),
-    ('our first AI guide is on sale soon.', 'so is our first AI guide.'),
-    ('<span class="cst">On sale soon</span>', '<span class="cst">Available now</span>'),
+    ('First guide on sale soon, more loading', 'One guide on sale, more loading'),
+    ('How to make videos without filming. On sale soon.', 'How to make videos without filming.'),
+    ('is £39.99, on sale soon.', 'is £39.99.'),
     ('<b>£39.99</b> · On sale soon', '<b>£39.99</b> · One-time payment'),
     ('· <b>On sale soon</b>', '· <b>On sale</b>'),
 ]
@@ -276,9 +277,9 @@ def main():
     write('assets/page-home.css', css)
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
-    names = ['hero', 'gaps', 'inside', 'series', 'proof', 'notfor', 'faq', 'mission', 'reels', 'honest', 'free', 'close']
-    labels = ['Hero', 'The three guides', 'Look inside', 'The Series', 'Reviews', "Don't buy these if", 'FAQ',
-              'Why Meta Neo exists', 'Reels', 'Why pay', 'Free guide', 'Close']
+    names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'mission', 'honest', 'free', 'close']
+    labels = ['Hero', 'Subjects', 'The social media guides', 'Look inside', 'The Series', 'The AI guides', 'Reels', 'Reviews', "Don't buy these if", 'FAQ',
+              'Why Meta Neo exists', 'Why pay', 'Free guide', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
     for i, (n, label, chunk) in enumerate(zip(names, labels, chunks)):

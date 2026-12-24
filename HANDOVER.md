@@ -167,7 +167,7 @@ which uploads the whole repo. Anything committed is public.
 `node sync-prices.js --check` fails if anything drifted.
 
 **Design system.** `signal.css`. Amber is reserved for purchase actions only — cyan is
-informational. Archivo + JetBrains Mono.
+informational. One font everywhere: Geist (400 to 700), loaded from Google Fonts.
 
 **Recurring bug class.** CSS using `img:nth-child()` while the markup wraps images in
 `<picture>` — the `<source>` becomes the first child and the selector silently targets the
@@ -190,3 +190,11 @@ Fixing it properly means editing one of the PDFs.
 **Verification harness** (scratchpad, recreate as needed): Playwright scripts measuring cover
 box ratios, retina sharpness, dead links, horizontal overflow, console errors, and GA4 / Meta
 Pixel firing on signup and checkout. Serve the repo with `python3 -m http.server 8099`.
+
+**More than one subject (24 December 2026).** The site sells guides by subject: social media, AI and
+(loading) ads. The menu and footer are the same on every page: Social media guides, AI guides, Free guide,
+Articles, Mission, and an "All guides" button. The Series is an offer inside the social media section, not
+the site's main button. A new guide goes in three places: the `#gc-grid` cards and its subject's section on
+`ebooks.html`, the matching section on `index.html`, and the list on `mission.html`. The moving row of books
+under the hero is separate (`.belt-track` in `index.html`). Drawn "Loading…" covers are `.rs-cover` in
+`features.css` and scale from `--w`.

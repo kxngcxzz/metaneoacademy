@@ -85,4 +85,5 @@ html.bsk-open{overflow:hidden}
 @media(max-width:400px){header.nav .brand img{height:36px!important}.cur-switch button{padding:0 9px}}
 @media(prefers-reduced-motion:reduce){.bsk,.bsk[open],.bsk::backdrop{transition:none}.bsk-line.new{animation:none}}
 /* small laptops: the full menu, the currency switch and the basket all have to fit */
-@media(min-width:901px) and (max-width:1100px){.cur-switch .cs-code{display:none}.nav-links{gap:22px}.nav-links a{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1100px){.cur-switch .cs-code{display:none}.nav-links{gap:19px}.nav-links a{white-space:nowrap}.nav-links a:not(.btn){font-size:14.5px}}
+@media(min-width:901px) and (max-width:980px){.nav-links{gap:14px}header.nav .brand img{height:38px!important}.nav-links a:not(.btn){font-size:14px}.nav-cta{padding:11px 14px}}
