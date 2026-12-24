@@ -72,6 +72,11 @@
 .bv-num{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px;position:relative}
 .bv-title{font-size:26px;font-weight:800;line-height:1.05;margin-bottom:6px;position:relative}
 .bv-sub{font-size:14px;font-weight:600;color:var(--muted);position:relative}
+.free-block{border-color:rgba(47,214,221,.34)}
+.free-block:hover{border-color:rgba(47,214,221,.55)}
+.free-block .book-vis picture{max-width:230px}
+.free-block .gf-form{margin-top:24px}
+.fb-num{display:flex;align-items:center;gap:10px}
 .bv-price-row{display:flex;align-items:center;gap:14px;margin-top:22px;position:relative}
 .bv-price{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
 .book-content{padding:44px 40px;background:var(--bg2)}
@@ -288,7 +293,41 @@
 <section class="sec" id="books" style="padding-top:40px">
   <div class="wrap">
     <div class="catsec-head reveal rise" id="social">
-      <h2>The three social media guides</h2>
+      <h2>The social media guides</h2>
+    </div>
+
+    <!-- THE FREE GUIDE: first in the list, with an email form where the others have a
+         price and a buy button. Same list as free.html. -->
+    <div class="book-block free-block rev reveal rise" data-rise="70" id="free-guide">
+      <div class="book-vis" data-stage="cover">
+        <div class="glowmark" style="background:radial-gradient(circle,rgba(47,214,221,.16),transparent 70%)"></div>
+        <picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w, book3d-monetisation-760.webp 760w" sizes="(max-width:880px) 320px, 230px" alt="Social Media Monetisation 2026 free guide cover" width="480" height="739" loading="lazy" decoding="async"></picture>
+        <div class="bv-num fb-num"><span class="gf-tag">Free</span>Start here</div>
+        <h3 class="bv-title">Social Media<br>Monetisation 2026</h3>
+        <p class="bv-sub">22 pages, with the 3 Gap Diagnostic</p>
+        <form class="gf-form" data-capture data-cta="ebooks-free" action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
+          <label for="gf-email">Enter your email to get it</label>
+          <input type="email" id="gf-email" name="EMAIL" placeholder="your@email.com" required autocomplete="email">
+          <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
+          <button class="btn btn-cyan" type="submit">Send me the free guide</button>
+          <p class="gf-note">No card needed. Unsubscribe any time.</p>
+        </form>
+      </div>
+      <div class="book-content">
+        <p class="bc-tag">What you’ll learn</p>
+        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you want to make money from social media, but you don’t know where to start. This guide explains in plain English how the platforms work, where the money comes from, and what to do in your first week.</p>
+        <ul class="ch-list">
+          <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>Social Media in Plain English</strong></div></li>
+          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>Social Media Isn’t “Social” Any More. It’s Media</strong></div></li>
+          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>Going Viral Is a Trap</strong></div></li>
+          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>Fish Where the Fish Are</strong></div></li>
+          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Treat Platforms Like Islands</strong></div></li>
+          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>Creators Don’t Keep the Money</strong></div></li>
+          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Turning Followers Into Buyers</strong></div></li>
+          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>Find Your Gap: A 2-Minute Check</strong></div></li>
+          <li class="ch-item"><span class="ch-n">9</span><div class="ch-text"><strong>Your First 7 Days: The Action Plan</strong></div></li>
+        </ul>
+      </div>
     </div>
 
     <!-- BOOK 1 -->
@@ -499,6 +538,7 @@
   </div>
   <div class="wrap foot-bottom"><span>© 2026 Meta Neo Academy · United Kingdom</span><span>Turn attention into income.</span></div>
 </footer>
+<iframe name="mn-mc" style="display:none" title="newsletter" aria-hidden="true"></iframe>
 
 <script src="signal.js"></script>
 <script>
