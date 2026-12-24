@@ -210,6 +210,7 @@ html picture.b3d img{display:block;width:100%;height:auto;border:0;border-radius
 picture.b3d[data-tone="gs"]{--tone:rgba(155,85,255,.6)}
 picture.b3d[data-tone="ce"]{--tone:rgba(243,182,62,.55)}
 picture.b3d[data-tone="alg"]{--tone:rgba(45,165,255,.6)}
+picture.b3d[data-tone="free"]{--tone:rgba(47,214,221,.6)}
 html picture.b3d.is-hot img,a:focus-visible picture.b3d img{--ty:-10px;--s:1.045;--glow:var(--tone);
   filter:drop-shadow(0 30px 30px rgba(0,0,0,.6)) drop-shadow(0 0 22px var(--glow));transition:transform .14s ease-out,filter .35s ease}
 @media(prefers-reduced-motion:reduce){html picture.b3d img{transform:none!important;transition:filter .3s}}
