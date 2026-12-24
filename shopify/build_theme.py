@@ -228,6 +228,7 @@ def main():
     js = js.replace("location.pathname.split('/').pop()||'index.html'", "location.pathname")
     js = js.replace('policies.html', '/pages/legal').replace('thank-you.html', '/pages/free-guide-download')
     js = js.replace("location.href='thank-you.html'", "location.href='/pages/free-guide-download'")
+    js = js.replace('href="free.html"', 'href="/pages/free-guide"')
     # clicks on Buy buttons are handled, and reported, by assets/basket.js
     js, n = re.subn(r"/\* ---- analytics: Whop click.*?\n\}\);\n", '', js, flags=re.S)
     assert n == 1, 'analytics block not found in signal.js'

@@ -48,7 +48,7 @@
 .cat{display:block;border:1px solid var(--line);border-radius:12px;padding:26px 26px 24px;background:linear-gradient(170deg,var(--surface),var(--bg2));text-align:left;color:inherit;position:relative}
 .cat.live{transition:.3s}
 .cat.live:hover{border-color:var(--line2);transform:translateY(-3px)}
-.cat.soon{opacity:.62}
+.cat.soon>:not(.nbtn){opacity:.62}
 .cat .cst{font-size:14px;font-weight:600;margin-bottom:14px;display:block}
 .cat.live .cst{color:var(--cyan)}
 .cat.soon .cst{color:var(--faint)}
@@ -274,6 +274,7 @@
         <span class="cst">In development</span>
         <h3>AI tools</h3>
         <p>How to use open-source AI tools to make your content. Not published yet.</p>
+        <button type="button" class="nbtn" data-notify="Using AI to run your business" aria-label="Get notified: Using AI to run your business">Get notified</button>
       </div>
       <div class="cat soon reveal d2">
         <span class="cst">Planned</span>

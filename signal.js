@@ -403,9 +403,81 @@ document.addEventListener('submit',e=>{
      query string ends up in GA4 page_location, in the Meta referrer and in logs —
      sending personal data to Analytics breaches Google's own terms. */
   if(typeof fbq==='function')fbq('track','Lead',{content_name:'Free Guide'});
-  if(typeof gtag==='function')gtag('event','generate_lead');
+  if(typeof gtag==='function')gtag('event','generate_lead',{cta_position:e.target.getAttribute('data-cta')||'free-guide'});
   setTimeout(()=>{ location.href='thank-you.html'; },700);
 });
+
+/* ---- get notified: a guide that isn't out yet opens a small box that takes an
+   email. It goes to the same Mailchimp list as the free guide, with the guide's
+   name in the WAITING field, so a release email can go to the people who asked
+   for that guide. Mailchimp's answer comes back here, so the box only says it
+   worked when it did. Without this script the books still link to the Mission page. ---- */
+(function(){
+  var MC='https://github.us9.list-manage.com/subscribe',IDS='?u=e10336800a26923a690eb080a&id=ec5515b542';
+  if(!document.querySelector('[data-notify]')||!window.HTMLDialogElement)return;
+  var dlg,guide='',busy=false,n=0;
+  function $(c){return dlg.querySelector(c);}
+  function build(){
+    dlg=document.createElement('dialog');dlg.className='ntf';dlg.setAttribute('aria-labelledby','ntf-h');
+    dlg.innerHTML='<div class="ntf-box"><button type="button" class="ntf-x" aria-label="Close">&times;</button>'+
+      '<p class="ntf-k"></p><h2 id="ntf-h" tabindex="-1"></h2><p class="ntf-p" aria-live="polite"></p>'+
+      '<form novalidate><label for="ntf-email">Your email address</label><input type="email" id="ntf-email" name="EMAIL" placeholder="your@email.com" autocomplete="email" required aria-describedby="ntf-e">'+
+      '<button class="btn btn-cyan" type="submit">Get notified</button><p class="ntf-e" id="ntf-e" role="alert" hidden></p>'+
+      '<p class="ntf-n">You’ll join our email list. Unsubscribe any time.</p></form>'+
+      '<a class="btn btn-ghost ntf-free" href="free.html" hidden>Read the free guide while you wait</a></div>';
+    document.body.appendChild(dlg);
+    $('.ntf-x').addEventListener('click',function(){dlg.close();});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+    $('form').addEventListener('submit',send);
+  }
+  function open(g){
+    if(!dlg)build();
+    guide=g;busy=false;n++;
+    $('.ntf-k').textContent='Not out yet';$('h2').textContent=g;
+    $('.ntf-p').textContent='Leave your email and we’ll tell you when it’s ready.';
+    $('form').hidden=false;$('.ntf-e').hidden=true;$('.ntf-free').hidden=true;button(false);
+    dlg.showModal();$('#ntf-email').focus();
+    if(typeof gtag==='function')gtag('event','notify_open',{guide:g});
+  }
+  function button(on){var b=$('form .btn');b.disabled=on;b.textContent=on?'Sending…':'Get notified';}
+  function fail(text,link){
+    busy=false;button(false);var p=$('.ntf-e');p.textContent=text;p.hidden=false;
+    if(link){var a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='finish signing up here';p.appendChild(a);p.appendChild(document.createTextNode('.'));}
+  }
+  function done(kicker,title,text){
+    busy=false;$('.ntf-k').textContent=kicker;$('h2').textContent=title;$('.ntf-p').textContent=text;
+    $('form').hidden=true;$('.ntf-free').hidden=false;$('h2').focus();
+  }
+  function send(e){
+    e.preventDefault();if(busy)return;
+    var box=$('#ntf-email'),mail=box.value.trim();
+    if(!mail||!box.checkValidity()){fail('That email address doesn’t look right. Please check it.');box.focus();return;}
+    busy=true;button(true);$('.ntf-e').hidden=true;
+    var id=++n,cb='mnNotify'+id,s=document.createElement('script'),t=setTimeout(function(){reply(null);},12000);
+    function reply(r){
+      clearTimeout(t);s.remove();window[cb]=function(){};
+      if(id!==n)return;                       /* closed and opened again since */
+      var m=r&&String(r.msg||'').toLowerCase()||'';
+      if(r&&r.result==='success'){
+        if(typeof gtag==='function')gtag('event','generate_lead',{cta_position:'notify',guide:guide});
+        if(typeof fbq==='function')fbq('track','Lead',{content_name:'Notify: '+guide});
+        if(m.indexOf('confirm')>-1)done('One more step','Check your inbox','Press the link in the email we just sent you, and we’ll email you when “'+guide+'” is out.');
+        else done('You’re on the list','Thank you','We’ll email you when “'+guide+'” is out.');
+      }
+      else if(m.indexOf('already')>-1)done('You’re on the list','You’re already signed up','This address is on our email list, so we’ll email you when “'+guide+'” is out.');
+      else if(/fake|invalid|must contain|enter a value|domain|username portion/.test(m))fail('That email address doesn’t look right. Please check it.');
+      else fail('That didn’t go through. Please try again in a minute, or ',MC+IDS+'&MERGE0='+encodeURIComponent(mail));
+    }
+    window[cb]=reply;s.onerror=function(){reply(null);};
+    s.src=MC+'/post-json'+IDS+'&f_id=0036dae1f0&EMAIL='+encodeURIComponent(mail)+'&WAITING='+encodeURIComponent(guide)+'&b_e10336800a26923a690eb080a_ec5515b542=&c='+cb;
+    document.head.appendChild(s);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-notify]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();open(a.getAttribute('data-notify'));
+  });
+  [].forEach.call(document.querySelectorAll('a[data-notify]'),function(a){a.setAttribute('aria-haspopup','dialog');});
+})();
 
 /* ---- meter fill on view ---- */
 const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-fill]').forEach(b=>b.style.width=b.dataset.fill+'%');mio.unobserve(e.target);}}),{threshold:.3});
