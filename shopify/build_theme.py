@@ -234,7 +234,7 @@ def main():
     assert n == 1, 'analytics block not found in signal.js'
     assert 'whop.com' not in js and 'policies.html' not in js and 'thank-you.html' not in js, 'signal.js still points at the old site'
     write('assets/signal.js', js)
-    write('assets/dive.js', read('dive.js'))
+    write('assets/calm.js', read('calm.js'))
 
     # ---------- home: one section per block ----------
     css, lds, body, tail, src = parts_of('index.html')
@@ -250,7 +250,7 @@ def main():
         chunk = convert(chunk)
         if n == 'hero':
             chunk, settings = hero_settings(chunk)
-            chunk += "\n<script src=\"{{ 'dive.js' | asset_url }}\" defer></script>"
+            chunk += "\n<script src=\"{{ 'calm.js' | asset_url }}\" defer></script>"
         else:
             settings = None
         if i == 0: chunk = convert(lds) + '\n' + chunk                 # ItemList / FAQ JSON-LD
