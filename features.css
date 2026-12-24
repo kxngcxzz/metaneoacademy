@@ -112,7 +112,8 @@ html.js .in-name{display:none}
   .in-pages{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
     margin:0 -28px;padding:6px 28px 10px;scrollbar-width:none}
   .in-pages::-webkit-scrollbar{display:none}
-  .in-page,.in-page:nth-child(n){width:62vw;margin:0;transform:none!important;scroll-snap-align:center}
+  .in-page,.in-page:nth-child(n){width:62vw;margin:0;scroll-snap-align:center}
+  .in-page:where(:not(.in-orbit *)):nth-child(n){transform:none!important}
   .in-buy{margin-top:30px;flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.in-anim .in-page{animation:none}.in-page{transition:none}}
@@ -232,6 +233,45 @@ html.js .in-name{display:none}
   .scrolly .in-panel::before{height:200px;top:38%}
   .scrolly .in-panel::after{height:300px;top:38%}
 }
+
+/* Look inside, turning: signal.js adds .in-orbit when motion is allowed. The three
+   pages then stand on the ring and travel round it. The script places each page
+   on the same tilted oval the ring is drawn with, so the two always line up.
+   --pw the panel's width, --w page width, --rx and --ry the oval's half width and half height, --cy how
+   far down its middle sits. --f on a page is 1 at the front and 0 elsewhere. */
+.in-orbit{--pw:1100px;--w:300px;--rx:min(500px,calc(var(--pw) * .43));--ry:92px;--cy:232px;--h:610px}
+.in-orbit.in-mini{--w:min(230px,calc(var(--pw) * .47));--rx:calc(var(--pw) * .39);--ry:calc(var(--pw) * .1);--cy:calc(var(--w) * .74);--h:calc(var(--w) * 1.95)}
+.in-orbit .in-pages,.in-orbit.in-mini .in-pages{display:block;position:relative;height:var(--h);margin:0;padding:0;overflow:visible;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.in-orbit .in-pages.drag,.in-orbit .in-pages.drag *{cursor:grabbing}
+.in-orbit .in-page:nth-child(n),.in-orbit.in-mini .in-page:nth-child(n){position:absolute;left:50%;top:var(--cy);width:var(--w);margin:0 0 0 calc(var(--w) / -2);transform:none;translate:none;rotate:none;transition:none;animation:none;will-change:transform,opacity}
+.in-orbit .in-page img{-webkit-user-drag:none}
+.in-orbit .in-page:nth-child(n) img{box-shadow:0 34px 80px -30px rgba(var(--ring),calc(.4 * var(--f,0))),0 0 0 1px rgba(var(--ring),calc(.34 * var(--f,0))),0 30px 60px -30px #000}
+.in-orbit .in-page figcaption,.in-orbit .in-badge{opacity:var(--f,0)}
+.in-orbit .in-page figcaption{position:relative;left:50%;translate:-50%;width:max-content}
+/* the ring, drawn in two halves so the near side passes in front of the pages at
+   the back and behind the page at the front */
+.scrolly .in-panel.in-orbit::before{display:none}
+.scrolly .in-panel.in-orbit::after{top:calc(var(--cy) + 40px)}
+.in-ring{position:absolute;left:50%;top:var(--cy);width:calc(var(--rx) * 2);height:calc(var(--ry) * 2);translate:-50% -50%;rotate:-6deg;pointer-events:none;opacity:var(--s,1);z-index:0}
+.in-ring.near{clip-path:inset(50% -60px -60px -60px);z-index:20}
+.in-ring:not(.near){clip-path:inset(-60px -60px 50% -60px)}
+.in-ring b,.in-ring u{position:absolute;inset:0;border-radius:50%}
+.in-ring u{border:1.5px solid rgba(var(--ring),.24);box-shadow:0 0 40px -12px rgba(var(--ring),.55),inset 0 0 40px -18px rgba(var(--ring),.5)}
+.in-ring b{padding:2.5px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.in-ring i{position:absolute;left:50%;top:50%;width:calc(var(--rx) * .9);height:calc(var(--ry) * 1.7);margin:calc(var(--ry) * -.85) 0 0 calc(var(--rx) * -.45);background:radial-gradient(closest-side,rgb(var(--ring)) 12%,rgba(var(--ring),.5) 48%,transparent);will-change:transform}
+/* which page is at the front, and a pause button */
+.in-nav{display:flex;justify-content:center;align-items:center;gap:2px;width:max-content;margin:0 auto;padding:3px 6px;border-radius:999px;border:1px solid var(--line2);background:rgba(10,12,16,.7)}
+.in-nav button{appearance:none;background:none;border:0;padding:0;width:28px;height:32px;display:grid;place-items:center;cursor:pointer;color:var(--muted);border-radius:999px}
+.in-nav button::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--faint);transition:width .35s cubic-bezier(.16,1,.3,1),background-color .35s}
+.in-nav button:hover::before{background:var(--ink)}
+.in-nav button[aria-current=true]::before{width:20px;background:rgb(var(--ring))}
+.in-nav .in-hold::before{content:none}
+.in-nav .in-hold svg{width:12px;height:12px;fill:currentColor;display:block}
+.in-nav .in-hold:hover{color:var(--ink)}
+.in-nav button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.in-orbit .in-buy{margin-top:26px}
+@media(max-width:1000px){.in-orbit:not(.in-mini){--w:250px;--cy:200px;--h:520px}}
+@media(max-width:760px){.in-orbit:not(.in-mini){--w:min(60vw,290px);--rx:45vw;--ry:52px;--cy:calc(var(--w) * .66);--h:calc(var(--w) * 1.46 + 96px)}.in-nav button{width:36px;height:40px}}
 
 /* ---------- WHY META NEO EXISTS ----------
    The mission, then what the academy covers and the honest state of each:
