@@ -120,7 +120,7 @@ header.nav .wrap.nav-in{max-width:calc(var(--maxw) - 24px)}
 .mn-m-links a:active{background:var(--surface)}
 .mn-m-links a .mn-ch{color:var(--faint);font-family:'Geist',system-ui,sans-serif;font-size:15px;font-weight:400;letter-spacing:0}
 .mn-m-foot{flex:0 0 auto;padding:22px 28px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.mn-m-foot .btn{width:100%}
+.mn-m-foot .btn{width:100%;padding:17px 20px;font-size:16px}
 .mn-m-foot .btn+.btn{margin-top:10px}
 .mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'Geist',system-ui,sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
 body.mn-open{overflow:hidden}
