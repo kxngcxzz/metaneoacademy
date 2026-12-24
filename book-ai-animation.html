@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js')</script>
+<!-- Cookie consent. Loads GA4, the Meta Pixel and the Whop Pixel only after consent (UK PECR). -->
+<script defer src="consent.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Make Reels, ads and explainers with AI, without filming. A 71-page guide with seven video projects and a Claude skill, £39.99." />
+<title>The AI Animation Method | Meta Neo Academy</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://metaneoacademy.com/book-ai-animation.html">
+<meta property="og:site_name" content="Meta Neo Academy">
+<meta property="og:title" content="The AI Animation Method | Meta Neo Academy">
+<meta property="og:description" content="Make Reels, ads and explainers with AI, without filming anything or showing your face.">
+<meta property="og:image" content="https://metaneoacademy.com/share-ai-animation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meta Neo Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI Animation Method | Meta Neo Academy">
+<meta name="twitter:description" content="Make Reels, ads and explainers with AI, without filming anything or showing your face.">
+<meta name="twitter:image" content="https://metaneoacademy.com/share-ai-animation.jpg">
+<link rel="canonical" href="https://metaneoacademy.com/book-ai-animation.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="signal.css" />
+<style>
+/* ===== THEME: the blue and gold of this cover ===== */
+:root{--cyan:#62b8f4;}
+.btn-cyan{background:var(--cyan);color:#04131f}
+.btn-cyan:hover{background:#8accf9;box-shadow:0 12px 30px -8px rgba(98,184,244,.5)}
+/* HERO */
+.bk-hero{padding:140px 0 80px}
+.bk-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.bk-cover{position:relative;display:flex;justify-content:center}
+/* Horizontal bleed is a fixed 20px, not 5%: at tablet widths the column is
+   712px wide, so 5% was 36px against a 28px page gutter and the glow pushed
+   8px of horizontal scroll onto the page. */
+.bk-cover::before{content:"";position:absolute;inset:-10% -20px;background:radial-gradient(circle at 50% 40%,rgba(233,186,72,.17),transparent 65%);pointer-events:none}
+.bk-cover picture{display:block;width:78%;max-width:330px;position:relative}
+.bk-cover img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 40px 80px -24px rgba(0,0,0,.85);border:1px solid var(--line2)}
+.bk-info .seriestag{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:18px}
+.bk-info h1{font-size:clamp(38px,5.4vw,72px);font-weight:900;line-height:.96}
+.bk-info .tagline{color:var(--muted);font-size:18px;margin:22px 0 0;max-width:480px;line-height:1.6}
+.bk-meta{display:flex;gap:10px 24px;flex-wrap:wrap;margin:26px 0;font-size:13.5px;color:var(--muted)}
+.bk-meta span{display:flex;align-items:center;gap:8px}
+.bk-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+.bk-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.bk-price{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700}
+.bk-price small{font-family:'Archivo',system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--muted)}
+
+/* SECTIONS */
+.bk-sec{padding:90px 0}
+.bk-sec.alt{background:rgba(10,12,16,.5)}
+.bk-sec .eyebrow{display:block;margin-bottom:14px}
+.bk-sec h2{font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1;margin-bottom:18px}
+.bk-sec .intro{color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px}
+
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chap{padding:26px 28px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
+.chap:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
+.chap h3{font-size:19px;font-weight:800;margin-bottom:8px;line-height:1.15}
+.chap p{font-size:14px;color:var(--muted);line-height:1.6}
+
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.who-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.who-list li{font-size:15.5px;color:var(--muted);line-height:1.55;padding-left:26px;position:relative}
+.who-list li::before{content:"\2192";position:absolute;left:0;color:var(--cyan);font-family:'JetBrains Mono',monospace}
+.pullquote{border-left:2px solid var(--cyan);padding:8px 0 8px 28px}
+.pullquote p{font-size:23px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.pullquote cite{font-size:13.5px;color:var(--cyan);display:block;margin-top:18px;font-style:normal}
+
+/* CROSS-SELL */
+.cross{border:1px solid rgba(243,165,46,.25);background:linear-gradient(135deg,rgba(243,165,46,.06),rgba(217,154,43,.05));border-radius:12px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;position:relative;overflow:hidden}
+.cross::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan));background-size:200% 100%;animation:shimmer 3.4s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.cross .ct{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:12px}
+.cross h3{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.05;margin-bottom:12px}
+.cross p{color:var(--muted);font-size:15px;max-width:440px}
+.cross .right{text-align:right}
+.cross .pr{font-family:'JetBrains Mono',monospace;font-size:40px;font-weight:700;color:var(--amber);line-height:1}
+.cross .pr .w{font-size:16px;color:var(--faint);text-decoration:line-through;margin-right:8px}
+.cross .pl{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+
+/* THIS GUIDE: reels, the three files, the steps */
+.bk-buynote{font-size:13.5px;color:var(--muted);margin-top:16px}
+.bk-sec h2.sm{font-size:clamp(24px,3vw,38px);margin-bottom:24px}
+.got{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px}
+.got .chap .k{display:block;font-size:13.5px;font-weight:600;color:var(--cyan);margin-bottom:12px}
+.got ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.got li{font-size:14px;color:var(--muted);line-height:1.5;padding-left:18px;position:relative}
+.got li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.bk-steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.bk-steps li{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.bk-steps .n{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--cyan);flex:0 0 22px;line-height:1.5}
+.bk-steps h3{font-size:18px;font-weight:800;line-height:1.25;margin-bottom:5px}
+.bk-steps p{font-size:14.5px;color:var(--muted);line-height:1.55}
+.bk-more{margin-top:40px}
+.bk-more h3{font-size:18px;font-weight:800;margin-bottom:16px}
+.bk-more ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.bk-more li{font-size:14px;color:#ccd3de;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;line-height:1.3}
+.who-list li b{color:var(--ink);font-weight:600}
+.bk-plain{font-size:14.5px;color:var(--muted);line-height:1.65;margin-top:28px;max-width:640px}
+.bk-plain a{color:var(--cyan)}
+
+@media(max-width:880px){
+  .got,.bk-steps{grid-template-columns:1fr}
+  .bk-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .bk-cover{order:-1}
+  .bk-meta,.bk-buy{justify-content:center}
+  .bk-info .tagline{margin-left:auto;margin-right:auto}
+  .chapters{grid-template-columns:1fr}
+  .who-grid{grid-template-columns:1fr;gap:32px}
+  .cross{grid-template-columns:1fr;padding:30px 24px}
+  .cross .right{text-align:left}
+}
+
+@media(prefers-reduced-motion:reduce){.cross::before{animation:none}}
+</style>
+<link rel="stylesheet" href="features.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The AI Animation Method",
+  "description": "How to make Reels, ads and explainers with AI, without filming.",
+  "bookFormat": "https://schema.org/EBook",
+  "numberOfPages": 71,
+  "inLanguage": "en-GB",
+  "image": "https://metaneoacademy.com/share-ai-animation.jpg",
+  "url": "https://metaneoacademy.com/book-ai-animation.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Meta Neo Academy"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="signal-bg" aria-hidden="true"></canvas>
+<div class="bg-vig"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Articles</a>
+      <a href="ebooks.html">The Guides</a>
+      <a href="mission.html">Mission</a>
+      <a href="#buy" class="btn btn-cyan nav-cta" data-notify="The AI Animation Method" data-cta="book-nav">Get notified</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main>
+<section class="bk-hero">
+  <div class="wrap bk-grid">
+    <div class="bk-cover reveal in"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:760px) 240px, 330px" alt="The AI Animation Method ebook cover" width="480" height="784" fetchpriority="high" decoding="async"></picture></div>
+    <div class="bk-info reveal in">
+      <div class="seriestag">Our first AI guide</div>
+      <h1>The AI Animation<br>Method</h1>
+      <p class="tagline">Plenty of businesses never need to film anything, especially online ones. This guide shows you how to make Reels, ads and explainers by typing to an AI. No camera, no editing app and no need to show your face.</p>
+      <div class="bk-meta">
+        <span>71-page PDF</span>
+        <span>Seven video projects</span>
+        <span>A skill for Claude</span>
+        <span>One-time payment</span>
+      </div>
+      <div class="bk-buy" id="buy">
+        <span class="bk-price">£39.99 <small>one-time payment</small></span>
+        <button type="button" class="btn btn-cyan" data-notify="The AI Animation Method" data-cta="book-buy">Get notified</button>
+        <a href="#files" class="btn btn-ghost">What you get</a>
+      </div>
+      <p class="bk-buynote">On sale soon, when our new shop opens. Leave your email and we’ll tell you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bk-sec alt" id="made">
+  <div class="wrap">
+    <h2 class="reveal">Made this way</h2>
+    <p class="intro reveal">We made these four Reels the way the guide teaches. Nobody picked up a camera. Press one to watch.</p>
+    <div class="rl-row reveal">
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-camera.mp4" data-preview="reel-camera-peek.mp4" data-poster="reel-camera.webp" data-title="You don’t need a £2,000 camera" aria-label="Play the reel: You don’t need a £2,000 camera (0:40)"><span class="rl-pic"><img src="reel-camera.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:40</span></span><span class="rl-t">You don’t need a £2,000 camera</span><span class="rl-g">Starting a page</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-automation.mp4" data-preview="reel-automation-peek.mp4" data-poster="reel-automation.webp" data-title="How AI automation works" aria-label="Play the reel: How AI automation works (0:48)"><span class="rl-pic"><img src="reel-automation.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></span><span class="rl-t">How AI automation works</span><span class="rl-g">AI for business</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-agent.mp4" data-preview="reel-agent-peek.mp4" data-poster="reel-agent.webp" data-title="Build your own AI agent" aria-label="Play the reel: Build your own AI agent (0:41)"><span class="rl-pic"><img src="reel-agent.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></span><span class="rl-t">Build your own AI agent</span><span class="rl-g">AI for business</span></button>
+      <button type="button" class="in-play rl-card" data-reel data-video="reel-chip.mp4" data-preview="reel-chip-peek.mp4" data-poster="reel-chip.webp" data-title="What’s inside an AI chip" aria-label="Play the reel: What’s inside an AI chip (0:47)"><span class="rl-pic"><img src="reel-chip.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:47</span></span><span class="rl-t">What’s inside an AI chip</span><span class="rl-g">How AI works</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="bk-sec" id="files">
+  <div class="wrap">
+    <h2 class="reveal">What you get</h2>
+    <p class="intro reveal">Three files. The book tells you what to do, and the other two give your AI the tools to do it.</p>
+    <div class="got">
+      <div class="chap reveal"><span class="k">PDF, 71 pages</span><h3>The ebook</h3><p>The full method, from picking a niche to posting a video a day.</p></div>
+      <div class="chap reveal d1"><span class="k">Zip</span><h3>The AI Animation Starter Pack</h3><p>Seven finished video projects with all their working files: a flat Reel, a 3D Reel, a wide video, an ad, a fast promo, a sales funnel and dominoes. Your AI copies one and changes it into yours.</p>
+        <ul><li>START HERE.pdf, which explains how to use them</li><li>PROMPTS.txt, with messages to copy and paste</li><li>The tools your AI uses to build the videos</li></ul></div>
+      <div class="chap reveal d2"><span class="k">Skill for Claude</span><h3>The AI Animation Maker</h3><p>Add it to Claude once and you don’t need to attach the zip each time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bk-sec alt" id="inside">
+  <div class="wrap">
+    <h2 class="reveal">What’s inside the book</h2>
+    <p class="intro reveal">Eight steps, in order. One example, a small coffee roaster we made up, runs through all of them.</p>
+    <ol class="bk-steps reveal">
+      <li><span class="n" aria-hidden="true">1</span><div><h3>Pick a topic worth explaining</h3><p>Find one thing people get wrong that you can put right.</p></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><h3>Write the script</h3><p>45 to 90 words, with one idea on each line.</p></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><h3>Choose the look from a reference</h3><p>Pick a style, using a video you admire as your guide.</p></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><h3>Make the images, only if you need them</h3><p>Some styles need pictures made for them. The rest skip this step.</p></div></li>
+      <li><span class="n" aria-hidden="true">5</span><div><h3>Build the scene with AI</h3><p>The AI builds each scene, and you check still pictures before the video is made.</p></div></li>
+      <li><span class="n" aria-hidden="true">6</span><div><h3>Put it on the beat</h3><p>If there’s music, line the big moments up with it.</p></div></li>
+      <li><span class="n" aria-hidden="true">7</span><div><h3>Voice and sound</h3><p>Record it yourself, clone your own voice or let the captions do the talking.</p></div></li>
+      <li><span class="n" aria-hidden="true">8</span><div><h3>Check it, then post it</h3><p>Watch it once with sound and once without.</p></div></li>
+    </ol>
+    <div class="bk-more reveal">
+      <h3>Also in the book</h3>
+      <ul><li>Turn YouTube into an ebook, then Reels</li><li>Post one video a day on autopilot</li><li>Make it an ad</li><li>Explain something complicated</li><li>Five Reels, taken apart</li><li>What went wrong, and the fixes</li><li>Stay out of trouble</li><li>Get paid to make these</li><li>Prompt pack: copy and paste</li><li>Your first 7 days</li><li>Bonus: GitHub repos worth knowing</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="bk-sec">
+  <div class="wrap who-grid">
+    <div class="reveal">
+      <h2 class="sm">A good fit if</h2>
+      <ul class="who-list">
+        <li>You sell, teach or explain something, and a picture could show how it works.</li>
+        <li>You run an online business and would rather not be on camera.</li>
+        <li>You want Reels, short ads, website videos or lessons.</li>
+        <li>You can’t draw, edit or code. You only need to say clearly what you want.</li>
+      </ul>
+    </div>
+    <div class="reveal d1">
+      <h2 class="sm">Film it instead when</h2>
+      <ul class="who-list">
+        <li>People need to see the real thing, such as your food, your shop or your work.</li>
+        <li>Trust is the whole sale, such as coaching. Show your face for that.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bk-sec alt" id="need">
+  <div class="wrap">
+    <h2 class="sm reveal">What you need</h2>
+    <ul class="who-list reveal">
+      <li><b>A computer.</b></li>
+      <li><b>An AI plan.</b> We used Claude for every video in the book, and it costs us about £20 a month. You can start on the free version, with limited use. ChatGPT and Gemini can do this kind of work too, but we haven’t made a video with them.</li>
+      <li><b>For a video a day on autopilot:</b> a paid Claude plan, a Buffer account (there’s a free plan) and an Instagram creator or business account.</li>
+    </ul>
+    <p class="bk-plain reveal">This guide doesn’t promise you views or income. It teaches you how to make the videos. It’s an instant download, so please check the list above before you buy. <a href="policies.html#refunds">Refund policy</a></p>
+  </div>
+</section>
+
+<section class="bk-sec">
+  <div class="wrap">
+    <div class="cross reveal" data-meterwrap>
+      <div>
+        <div class="ct">The Meta Neo Series</div>
+        <h3>Not sure what to post yet?</h3>
+        <p>The Series is three social media guides on who to aim at, what to post and how to get seen. It’s sold separately from this guide.</p>
+      </div>
+      <div class="right">
+        <div class="pr">£44.99</div>
+        <div class="pl">All three guides and the Bonus Pack</div>
+        <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber">Get the Series</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-top">
+    <div>
+      <a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
+      <p>Step-by-step guides for running a business with social media &amp; AI.</p>
+      <div style="margin-top:18px"><span class="chip"><span class="stars">★★★★★</span> 5.0 on Whop</span></div>
+    </div>
+    <div class="foot-cols">
+      <div><div class="ttl">The Series</div><div class="lk"><a href="book-game-strategy.html">The Game Strategy</a><a href="book-content-engine.html">The Content Engine</a><a href="book.html">The Algorithm Decoded</a><a href="ebooks.html">Get all three</a></div></div>
+      <div><div class="ttl">Find us</div><div class="lk"><a href="https://metaneoacademy.com">metaneoacademy.com</a><a href="https://whop.com/metaneo" target="_blank" rel="noopener">whop.com/metaneo</a><a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener">@_metaneo_</a><a href="blog.html">Articles</a><a href="policies.html">Legal</a><a href="#" class="mn-cookies">Cookies</a></div></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© 2026 Meta Neo Academy · United Kingdom</span><span>Turn attention into income.</span></div>
+</footer>
+
+<!-- One player for every lesson. The file only downloads when it is opened. -->
+<dialog class="lesson" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-box">
+    <div class="lesson-top"><p class="lesson-title" id="lesson-title"></p><button type="button" class="lesson-x" aria-label="Close the video">&times;</button></div>
+    <div class="iphone"><div class="iphone-screen"><span class="island" aria-hidden="true"></span><video controls controlslist="nodownload" playsinline preload="none"></video></div></div>
+    <div class="lesson-foot"><span>From <span class="lesson-guide">The Algorithm Decoded</span> · <b>£19.99</b></span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="algorithm" data-cta="lesson">Get the guide</a></div>
+    <div class="lesson-foot reel-foot" hidden><span>More on <b>@_metaneo_</b></span><a href="ebooks.html" class="btn btn-amber" data-cta="reel">See the guides</a></div>
+  </div>
+</dialog>
+
+<script src="signal.js"></script>
+</body>
+</html>

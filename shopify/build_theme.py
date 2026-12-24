@@ -15,7 +15,8 @@ DOMAIN = 'https://metaneoacademy.com'
 
 # product handles in Shopify
 H = {'series': 'meta-neo-series', 'algorithm': 'the-algorithm-decoded',
-     'engine': 'the-content-engine-playbook', 'strategy': 'the-social-media-game-strategy'}
+     'engine': 'the-content-engine-playbook', 'strategy': 'the-social-media-game-strategy',
+     'animation': 'the-ai-animation-method'}
 WHOP = {
     'https://whop.com/metaneo/metaneoseries/': H['series'],
     'https://whop.com/metaneo/the-algorithm-decoded/': H['algorithm'],
@@ -30,7 +31,8 @@ URLS = {
     'blog-why-social-media-isnt-bringing-customers.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
     'blog-3-gap-framework.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
     'book.html': '/products/' + H['algorithm'], 'book-content-engine.html': '/products/' + H['engine'],
-    'book-game-strategy.html': '/products/' + H['strategy'], 'order-confirmation.html': '/',
+    'book-game-strategy.html': '/products/' + H['strategy'], 'book-ai-animation.html': '/products/' + H['animation'],
+    'order-confirmation.html': '/',
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
@@ -52,6 +54,7 @@ PAGES = {
     'algorithm': ('book.html', 'product.algorithm', 'main-book-algorithm', 'Book: Algorithm'),
     'strategy': ('book-game-strategy.html', 'product.game-strategy', 'main-book-strategy', 'Book: Game Strategy'),
     'engine':   ('book-content-engine.html', 'product.content-engine', 'main-book-engine', 'Book: Content Engine'),
+    'animation': ('book-ai-animation.html', 'product.ai-animation', 'main-book-animation', 'Book: AI Animation'),
 }
 # copy that named Whop as the checkout
 TEXT = [
@@ -73,6 +76,33 @@ TEXT = [
     ('Google, Meta and Whop for analytics and advertising', 'Google and Meta for analytics and advertising'),
     ('share data with Google, Meta and Whop respectively', 'share data with Google and Meta respectively'),
 ]
+
+# The AI Animation Method is sold only in this store, so the static site shows
+# "Get notified" where the store shows a Buy button. Each line must be found.
+ANIMATION = 'The AI Animation Method'
+ONLY_HERE = [
+    ('On sale soon, when our new shop opens. Leave your email and we’ll tell you.', 'Secure checkout by Shopify. Instant download.'),
+    ('our first AI guide is on sale soon.', 'so is our first AI guide.'),
+    ('<span class="cst">On sale soon</span>', '<span class="cst">Available now</span>'),
+    ('<b>£39.99</b> · On sale soon', '<b>£39.99</b> · One-time payment'),
+    ('· <b>On sale soon</b>', '· <b>On sale</b>'),
+]
+seen_here = set()
+
+
+def sell_animation(s):
+    def buy(m):
+        cls, cta = m.group(1), m.group(2)
+        return ('<a href="{%% render \'buy-url\', handle: \'%s\' %%}" class="%s" data-sku="animation" data-cta="%s">%s</a>'
+                % (H['animation'], cls, cta, 'Buy now' if 'ani-btn' in cls else 'Buy the guide'))
+    s = re.sub(r'<button type="button" class="([^"]*)" data-notify="%s" data-cta="([^"]*)">Get notified</button>' % ANIMATION, buy, s)
+    for a, c in ONLY_HERE:
+        if a in s:
+            seen_here.add(a); s = s.replace(a, c)
+    s = re.sub(r'<script type="application/ld\+json">\s*\{[^<]*"@type": "Book"[^<]*</script>',
+               '<script type="application/ld+json">{{ product | structured_data }}</script>', s)
+    assert 'data-notify="%s"' % ANIMATION not in s, 'a Get notified button for a guide this store sells'
+    return s
 
 
 def read(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
@@ -109,7 +139,10 @@ def map_url(u, jsonld=False):
 # Shopify Markets). Each amount maps to a sum of real product prices; see
 # snippets/price.liquid. Meta tags and JSON-LD keep the GBP list price.
 PRICE_OF = {'19.99': 'guide', '44.99': 'series', '59.97': 'was', '39.98': 'two',
-            '14.98': 'save', '5.01': 'rest', '15': 'per', '14': 'saveover'}
+            '14.98': 'save', '5.01': 'rest', '15': 'per', '14': 'saveover', '39.99': 'animation'}
+
+# what other companies charge stays as written: Claude, about £20 a month
+NOT_OURS = {'20'}
 
 
 def live_prices(s):
@@ -123,6 +156,7 @@ def live_prices(s):
         if skip or '{%' in piece or '{{' in piece:
             out.append(piece); continue
         def rep(m):
+            if m.group(1) in NOT_OURS: return m.group(0)
             k = PRICE_OF.get(m.group(1))
             assert k, 'unmapped price ' + m.group(0)
             return "{%% render 'price', of: '%s' %%}" % k
@@ -131,6 +165,7 @@ def live_prices(s):
 
 
 def convert(s):
+    s = sell_animation(s)
     # JSON-LD: absolute URLs, products instead of Whop
     def ld(m):
         body = re.sub(r'"(https?://[^"]+)"', lambda x: '"' + map_url(x.group(1), True) + '"', m.group(2))
@@ -158,7 +193,7 @@ def convert(s):
         if m2:
             t = t.replace(' target="_blank"', '').replace(' rel="noopener"', '')
             if 'data-checkout' not in t:
-                t = t[:-1] + ' data-checkout="%s">' % ('44.99' if m2.group(1) == H['series'] else '19.99')
+                t = t[:-1] + ' data-checkout="%s">' % {H['series']: '44.99', H['animation']: '39.99'}.get(m2.group(1), '19.99')
         return t
     s = re.sub(r'<a\b[^>]*>', same_tab, s)
 
@@ -287,6 +322,9 @@ def main():
         for f in fs:
             rel = os.path.relpath(os.path.join(dp, f), PARTS)
             write(rel, open(os.path.join(dp, f), encoding='utf-8').read())
+
+    missing = [a for a, _ in ONLY_HERE if a not in seen_here]
+    assert not missing, ('store wording not found on the pages', missing)
 
     # lesson player, shared
     d = re.search(r'<dialog class="lesson".*?</dialog>', read('index.html'), re.S).group(0)

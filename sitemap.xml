@@ -43,6 +43,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://metaneoacademy.com/book-ai-animation.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://metaneoacademy.com/free.html</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.7</priority>

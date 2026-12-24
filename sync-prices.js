@@ -27,19 +27,20 @@ const CHECK = process.argv.includes('--check');
 
 const money = n => n.toFixed(2);
 
-/* Everything the site states about price, derived from the two real numbers.
+/* Everything the site states about price, derived from the real numbers.
    Keep this in step with the copy: if a new sentence states a new figure, it
    needs a token here or it will silently go stale. */
 function figures(p) {
   const single = p.single;
   const series = p.series;
+  const animation = p.animation;           // The AI Animation Method, sold on its own
   const sum3 = +(single * 3).toFixed(2);   // "bought separately"
   const save = +(sum3 - series).toFixed(2);
   const two = +(single * 2).toFixed(2);    // "two guides on their own"
   const third = +(series - two).toFixed(2); // "the third guide and the bonuses"
   const perGuide = series / 3;
   return {
-    single, series, sum3, save, two, third,
+    single, series, animation, sum3, save, two, third,
     perGuideCeil: Math.ceil(perGuide),      // reads as "just under £N"
     saveFloor: Math.floor(save),            // reads as "save over £N"
   };
@@ -57,6 +58,7 @@ function pairs(a, b) {
   // literal money in copy
   push(`£${money(a.sum3)}`, `£${money(b.sum3)}`);
   push(`£${money(a.series)}`, `£${money(b.series)}`);
+  push(`£${money(a.animation)}`, `£${money(b.animation)}`);
   push(`£${money(a.two)}`, `£${money(b.two)}`);
   push(`£${money(a.single)}`, `£${money(b.single)}`);
   push(`£${money(a.save)}`, `£${money(b.save)}`);
@@ -100,8 +102,8 @@ function targets() {
 
 function main() {
   const want = JSON.parse(fs.readFileSync(path.join(ROOT, 'prices.json'), 'utf8'));
-  if (typeof want.single !== 'number' || typeof want.series !== 'number') {
-    console.error('prices.json must contain numeric "single" and "series".');
+  if (['single', 'series', 'animation'].some(k => typeof want[k] !== 'number')) {
+    console.error('prices.json must contain numeric "single", "series" and "animation".');
     process.exit(2);
   }
   if (!fs.existsSync(LOCK)) {
@@ -113,6 +115,14 @@ function main() {
   const have = JSON.parse(fs.readFileSync(LOCK, 'utf8'));
 
   const a = figures(have), b = figures(want);
+
+  /* Two products at one price would be the same text on the page, and the next
+     change could not tell them apart. */
+  if ([b.single, b.series, b.two, b.sum3].includes(b.animation)) {
+    console.error(`REFUSING: The AI Animation Method (£${money(b.animation)}) has the same price as another`);
+    console.error('figure on the site. Pick a price that differs by a penny or more.');
+    process.exit(2);
+  }
 
   if (b.save <= 0) {
     console.error(`REFUSING: the Series (£${money(b.series)}) is not cheaper than the three`);
@@ -158,10 +168,11 @@ function main() {
     return;
   }
 
-  fs.writeFileSync(LOCK, JSON.stringify({ single: want.single, series: want.series }, null, 2) + '\n');
+  fs.writeFileSync(LOCK, JSON.stringify({ single: want.single, series: want.series, animation: want.animation }, null, 2) + '\n');
   console.log(`\n${changed} replacement(s) across ${files} file(s).`);
   console.log(`Series £${money(b.series)} · single £${money(b.single)} · separately £${money(b.sum3)} · save £${money(b.save)}`);
-  console.log('Check the Whop listing matches before pushing.');
+  console.log(`The AI Animation Method £${money(b.animation)}`);
+  console.log('Check the Whop listing and the Shopify products match before pushing.');
 }
 
 main();

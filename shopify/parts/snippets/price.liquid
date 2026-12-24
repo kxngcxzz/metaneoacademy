@@ -2,10 +2,14 @@
   A price in the page copy, in the visitor's currency (pounds or dollars).
   Worked out from the real product prices, so it follows Shopify Markets and any
   price change in admin. of: guide | series | was | two | save | rest | per | saveover
+  | animation (The AI Animation Method, which is not in the Series)
 {%- endcomment -%}
 {%- assign s = all_products['meta-neo-series'] -%}
 {%- assign g = all_products['the-algorithm-decoded'] -%}
-{%- if s.id and g.id -%}
+{%- assign a = all_products['the-ai-animation-method'] -%}
+{%- if of == 'animation' -%}
+  {%- if a.id -%}{{ a.price | money }}{%- else -%}£39.99{%- endif -%}
+{%- elsif s.id and g.id -%}
   {%- if s.compare_at_price > s.price -%}{%- assign was = s.compare_at_price -%}{%- else -%}{%- assign was = g.price | times: 3 -%}{%- endif -%}
   {%- assign two = g.price | times: 2 -%}
   {%- case of -%}
