@@ -25,7 +25,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
 <style>
 /* ============================================================
@@ -40,8 +40,8 @@
 .g-hero .perunit{color:#ccd3de}
 .g-hero .wrap{max-width:960px;position:relative}
 .g-hero .eyebrow{display:block;margin-bottom:22px}
-.g-hero h1{font-size:clamp(34px,min(7.4vw,10.4vh),92px);font-weight:900;line-height:.95}
-.g-hero h1 em.glow{font-style:normal;display:block;font-size:.40em;font-weight:800;letter-spacing:.04em;margin-top:14px;color:var(--cyan);text-shadow:0 0 44px rgba(47,214,221,.4)}
+.g-hero h1{font-size:clamp(34px,min(7.4vw,10.4vh),92px);font-weight:600;line-height:.95}
+.g-hero h1 em.glow{font-style:normal;display:block;font-size:.40em;font-weight:600;letter-spacing:.04em;margin-top:14px;color:var(--cyan);text-shadow:0 0 44px rgba(47,214,221,.4)}
 .g-hero .sub{color:#ccd3de;font-size:18px;max-width:600px;margin:22px auto 26px}
 
 /* fanned cover trio — the picture element is the flex item, so width/transform/z-index live on it */
@@ -93,8 +93,8 @@
 
 /* price cluster */
 .bprow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
-.bwas{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:17px;color:var(--muted);text-decoration:line-through}
-.bnow{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(44px,7vw,60px);color:var(--amber);line-height:1}
+.bwas{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:17px;color:var(--muted);text-decoration:line-through}
+.bnow{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:clamp(44px,7vw,60px);color:var(--amber);line-height:1}
 .bsave{display:inline-block;font-size:12.5px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px}
 .perunit{font-size:14px;color:var(--muted);margin-bottom:22px}
 .g-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -140,8 +140,8 @@
 .gap-vis{display:flex;flex-direction:column;gap:14px}
 .gap-vis picture{display:block}
 .gap-vis img{width:100%;height:auto;border-radius:5px;border:1px solid var(--line2);box-shadow:0 16px 36px -18px rgba(0,0,0,.85);display:block}
-.gap-vis .bname{font-size:13px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
-.gap-vis .price{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--ink);display:block;margin-top:-4px}
+.gap-vis .bname{font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.gap-vis .price{font-family:'Geist',system-ui,sans-serif;font-size:17px;font-weight:600;color:var(--ink);display:block;margin-top:-4px}
 .gap-vis .btn{padding:9px 12px;font-size:11px;width:100%;justify-content:center}
 .gap .gnum{font-size:14px;font-weight:600;display:block}
 .gap[data-c=cyan] .gnum{color:var(--cyan)}.gap[data-c=red] .gnum{color:var(--red-text)}.gap[data-c=gold] .gnum{color:var(--gold)}
@@ -155,7 +155,7 @@
 .gap-free .gf-form{grid-column:2;grid-row:1 / span 2;align-self:center}
 @media(max-width:980px){.gap-free .gap-body{display:block}.gap-free .gf-form{margin-bottom:22px}}
 .gap .symptom{font-size:18px;font-weight:600;color:var(--ink);line-height:1.4;margin:12px 0 0;letter-spacing:-.01em}
-.gap h3{font-size:21px;margin:10px 0 8px;font-weight:800}
+.gap h3{font-size:21px;margin:10px 0 8px;font-weight:600}
 .gap .desc{color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:18px}
 .chlist{list-style:none;border-top:1px solid var(--line)}
 .chlist li{padding:11px 0;border-bottom:1px solid var(--line)}
@@ -164,7 +164,7 @@
 
 .overflowline{font-size:15px;color:var(--muted);max-width:620px;margin:30px auto 0;text-align:center;line-height:1.65}
 .bridge{text-align:center;font-size:15px;color:var(--muted);line-height:1.8;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:720px;margin:28px auto 0}
-.bridge b{color:var(--ink);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:14px}
+.bridge b{color:var(--ink);font-weight:600;font-family:'Geist',system-ui,sans-serif;font-size:14px}
 .outlink{display:block;text-align:center;font-size:14.5px;font-weight:500;color:var(--cyan);margin-top:22px;transition:.2s}
 .outlink:hover{opacity:.72}
 
@@ -192,12 +192,12 @@
 .bcol .bnow{font-size:clamp(48px,7vw,64px)}
 .reframe{font-size:14px;color:var(--muted);margin-bottom:22px;line-height:1.7}
 .stack{list-style:none;margin-bottom:0}
-.stack li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.stack li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;font-family:'Geist',system-ui,sans-serif;font-size:13px;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5}
 .stack li .fig{flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums}
 .stack li.total{border-bottom:none;border-top:1px solid var(--line2);padding-top:14px;margin-top:3px}
 .stack li.total .fig{color:var(--muted);text-decoration:line-through}
 .stack li.yours{border-bottom:none;padding-top:4px;color:var(--ink)}
-.stack li.yours .fig{font-size:20px;font-weight:700;color:var(--amber);text-decoration:none}
+.stack li.yours .fig{font-size:20px;font-weight:600;color:var(--amber);text-decoration:none}
 .bcol .btn-amber{width:100%;margin-top:24px}
 .deliverline{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.6}
 
@@ -208,7 +208,7 @@
 .bonusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bonuscard{padding:26px 24px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
 .bonuscard:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-.bonuscard h4{font-size:17px;font-weight:800;margin-bottom:8px;line-height:1.15;letter-spacing:-.01em}
+.bonuscard h4{font-size:17px;font-weight:600;margin-bottom:8px;line-height:1.15;letter-spacing:-.01em}
 .bonuscard p{font-size:13.5px;color:var(--muted);line-height:1.6}
 
 /* ---------- PROOF ---------- */
@@ -216,7 +216,7 @@
 .revgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
 .revcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px 26px}
 .revtop{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-.mono-tile{width:38px;height:38px;flex-shrink:0;background:var(--surface2);border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--muted)}
+.mono-tile{width:38px;height:38px;flex-shrink:0;background:var(--surface2);border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Geist',system-ui,sans-serif;font-size:15px;color:var(--muted)}
 .revmeta .rn{font-size:13px;color:var(--muted)}
 .revcard .stars{display:block;font-size:13px;margin-bottom:8px}
 .vtag{font-size:13px;color:var(--cyan);margin-bottom:14px}
@@ -228,7 +228,7 @@
 /* ---------- NOT FOR ---------- */
 .notforsec{padding:70px 0}
 .notfor{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:10px;padding:30px 34px}
-.notfor .nt{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:18px}
+.notfor .nt{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:18px}
 .notfor ul{list-style:none;display:flex;flex-direction:column;gap:12px}
 .notfor li{font-size:14.5px;color:var(--muted);line-height:1.6;padding-left:24px;position:relative}
 .notfor li::before{content:"\00d7";position:absolute;left:0;color:var(--faint);font-size:16px}
@@ -239,7 +239,7 @@
 .faq-item{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .faq-q{padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:600;transition:.2s;text-align:left;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;letter-spacing:-.01em}
 .faq-q:hover{background:var(--surface2)}
-.faq-ic{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:20px;flex-shrink:0;transition:transform .3s}
+.faq-ic{font-family:'Geist',system-ui,sans-serif;color:var(--cyan);font-size:20px;flex-shrink:0;transition:transform .3s}
 .faq-a{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s ease,visibility .35s;font-size:14.5px;color:var(--muted);line-height:1.7}
 .faq-a div{padding:0 26px 22px}
 .faq-a a{color:var(--cyan)}
@@ -251,7 +251,7 @@
 .close h2{font-size:clamp(30px,4.6vw,56px);margin:16px 0 0}
 .close .cp{font-size:17px;color:var(--muted);max-width:620px;margin:22px auto 10px;line-height:1.65}
 .close .crestate{font-size:14px;color:var(--muted);margin-bottom:26px}
-.close .crestate b{color:var(--ink);font-weight:500;font-family:'JetBrains Mono',monospace}
+.close .crestate b{color:var(--ink);font-weight:500;font-family:'Geist',system-ui,sans-serif}
 .freesec{padding-top:0}
 .freestrip{display:grid;grid-template-columns:1fr 1.9fr;gap:40px;align-items:center;text-align:left;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.025);padding:44px 48px}
 .freestrip img{max-width:170px;width:100%;height:auto;border-radius:6px;border:1px solid var(--line2);box-shadow:0 20px 44px -18px rgba(0,0,0,.8);margin-left:auto}
@@ -260,7 +260,7 @@
 .freestrip p{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:22px;max-width:560px}
 /* exit-ramp capture — the only form on the page, and it sits after every buy CTA */
 .freecap{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
-.freecap input[type=email]{flex:1 1 220px;min-width:0;background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:14px 16px;color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:15px;transition:.2s}
+.freecap input[type=email]{flex:1 1 220px;min-width:0;background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:14px 16px;color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:15px;transition:.2s}
 .freecap input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.12)}
 .freecap input[type=email]::placeholder{color:var(--faint)}
 .freecap .btn{flex:0 0 auto}
@@ -323,13 +323,13 @@
 .pl-badge{position:absolute;top:-11px;left:28px;font-size:14px;font-weight:600;
   color:#1a1205;background:var(--amber);padding:4px 11px;border-radius:999px}
 .pl-name{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:14px}
-.pl-price{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(36px,4.4vw,48px);line-height:1;color:var(--ink)}
+.pl-price{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,4.4vw,48px);line-height:1;color:var(--ink)}
 .plan-feat .pl-price{color:var(--amber)}
 .pl-price s{font-size:17px;font-weight:400;color:var(--faint);margin-left:12px}
 .pl-note{font-size:14px;color:var(--muted);margin:14px 0 20px;line-height:1.55;min-height:44px}
 .pl-list{list-style:none;display:grid;gap:10px;margin:0 0 26px;font-size:14px;color:var(--muted);line-height:1.5}
 .pl-list li{display:flex;gap:10px;align-items:flex-start}
-.pl-list li::before{content:"+";color:var(--cyan);font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0}
+.pl-list li::before{content:"+";color:var(--cyan);font-family:'Geist',system-ui,sans-serif;font-weight:600;flex-shrink:0}
 .plan-feat .pl-list li::before{color:var(--amber)}
 .plan .btn{width:100%;margin-top:auto;justify-content:center}
 @media(max-width:760px){.plans{grid-template-columns:1fr;gap:26px;margin-top:34px}.pl-note{min-height:0}}
@@ -344,14 +344,14 @@
 html:not(.js) .quiz{display:none}
 .quiz [hidden]{display:none!important}
 .qz-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px 30px;flex-wrap:wrap;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.qz-label{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.qz-label{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 .qz-label span{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:4px;letter-spacing:0}
 .qz-bar{list-style:none;display:flex;gap:5px;padding-top:8px}
 .qz-bar li{width:26px;height:4px;border-radius:2px;background:var(--line2);transition:background .3s}
 .qz-bar li.done{background:var(--cyan)}
 .qz-bar li.now{background:rgba(47,214,221,.45)}
 .qz-count{font-size:13px;color:var(--muted)}
-.qz-text{font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.015em;margin:8px 0 24px;font-stretch:110%}
+.qz-text{font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--ink);line-height:1.3;letter-spacing:-.015em;margin:8px 0 24px;}
 .qz-text:focus{outline:none}
 .qz-btns{display:flex;gap:12px;flex-wrap:wrap}
 .qz-btns .btn{border-radius:999px}
@@ -362,13 +362,13 @@ html:not(.js) .quiz{display:none}
 .qz-res picture{display:block;aspect-ratio:5/8;border-radius:4px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 22px 44px -18px rgba(0,0,0,.85)}
 .qz-res picture img{width:100%;height:100%;object-fit:cover}
 .qz-none{grid-template-columns:1fr}
-.qz-gap{font-size:14px;font-weight:700;color:var(--cyan)}
+.qz-gap{font-size:14px;font-weight:600;color:var(--cyan)}
 .qz-res[data-c=red] .qz-gap{color:var(--red-text)}
 .qz-res[data-c=gold] .qz-gap{color:var(--gold)}
 .qz-res .qz-text{margin:6px 0 10px}
 .qz-why{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:22px;max-width:560px}
 .qz-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.8}
-.qz-foot b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:600}
+.qz-foot b{font-family:'Geist',system-ui,sans-serif;color:var(--ink);font-weight:600}
 .qz-foot a{color:var(--cyan);font-weight:500;margin-right:14px}
 .quiz,.gap{scroll-margin-top:96px}
 .qz-again{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2);cursor:pointer}
@@ -489,73 +489,86 @@ html:not(.js) .quiz{display:none}
 @media(max-width:760px){
   .scrolly .plans .plan:first-child,.scrolly .plans .plan-feat{translate:0 calc((1 - var(--s,1)) * 50px);rotate:none}
 }
-/* ── Brand hero: the wordmark leads, over the feed image ── */
-.brand-hero{padding:120px 0 12px}
-.brand-hero .wrap{width:100%}
-.bh-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(7,9,12,.55),transparent 75%),radial-gradient(circle at 50% 30%,rgba(47,214,221,.09),transparent 45%)}
-.bh-orb{display:block;width:30px;height:30px;margin:0 auto 34px;border-radius:50%;
-  background:radial-gradient(circle at 40% 38%,#bff8fb 0%,#2fd6dd 42%,#1aa9b0 100%);
-  box-shadow:0 0 22px 6px rgba(47,214,221,.55),0 0 70px 24px rgba(47,214,221,.22);animation:bhBreathe 4.5s ease-in-out infinite}
-@keyframes bhBreathe{50%{box-shadow:0 0 28px 9px rgba(47,214,221,.7),0 0 100px 36px rgba(47,214,221,.28)}}
-.brand-hero .bh-mark{font-size:clamp(34px,7.6vw,104px);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:.015em;line-height:.98;color:#f4f6f8;
-  text-shadow:0 0 60px rgba(255,255,255,.08)}
-.bh-tag{font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.25vw,15px);letter-spacing:.42em;text-transform:uppercase;color:#9aa6b4;margin:22px 0 0;padding-left:.42em}
-.brand-hero .sub{text-wrap:balance;margin:28px auto 24px}
-.bh-line{position:absolute;left:50%;bottom:0;width:min(560px,70%);height:1px;transform:translateX(-50%);
-  background:linear-gradient(90deg,transparent,rgba(224,59,59,.85) 40%,rgba(243,165,46,.7) 60%,transparent);box-shadow:0 0 18px 1px rgba(224,59,59,.45)}
+/* ── Brand hero: it has the first screen to itself. The name, one sentence, two
+   buttons, and the planet below them. .crest is where the planet's edge sits. ── */
+.brand-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:108px 0 0}
+.brand-hero .wrap{width:100%;max-width:1160px;margin:auto}
+.crest{--iw:max(118vw,1180px);position:relative;flex:0 0 auto;height:clamp(170px,31vh,340px);height:clamp(170px,31svh,340px);margin-top:30px;pointer-events:none}
+/* the light coming up behind the planet */
+.crest::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(1100px,150vw);height:520px;transform:translate(-50%,-50%);opacity:calc(1 - var(--h,0) * 1.7);
+  background:radial-gradient(9% 9% at 50% 50%,rgba(240,254,255,.95),rgba(170,244,248,.55) 45%,transparent),radial-gradient(26% 22% at 50% 50%,rgba(96,214,240,.36),transparent),radial-gradient(50% 50% at 50% 50%,rgba(52,176,226,.16),transparent)}
+.bh-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:calc(1 - var(--h,0) * 1.4);
+  background:radial-gradient(60% 46% at 12% 30%,rgba(28,110,140,.20),transparent 70%),radial-gradient(56% 44% at 90% 38%,rgba(30,92,150,.18),transparent 70%)}
+.bh-sky canvas{display:block;width:100%;height:100%}
+.brand-hero .bh-mark{font-size:clamp(46px,min(15.6vw,14.5vh),136px);line-height:.94;letter-spacing:-.05em;text-transform:uppercase;padding-bottom:.04em;color:#f6f9fc;
+  background:linear-gradient(180deg,#fff 18%,#dbeaf4 52%,#9fc3d6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand-hero .sub{text-wrap:balance;max-width:26em;margin:clamp(16px,2.6vh,28px) auto 0;font-size:clamp(21px,1.75vw,25px);line-height:1.4;color:#d5dee8}
+.bh-hot{background:linear-gradient(90deg,#62ecf2,#a5d8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;white-space:nowrap}
+.brand-hero .g-ctas{flex-wrap:nowrap;gap:14px;margin-top:clamp(24px,4.4vh,44px)}
+/* the two buttons: one lit, one clear glass, always side by side */
+.pill{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border-radius:999px;color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-align:left;white-space:nowrap;
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,filter .3s}
+.pill svg{display:block;flex:0 0 auto}
+.pill::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pill-lit{color:#03171a;background:linear-gradient(180deg,#7df3f6 0%,#35d9e0 46%,#14a9b8 100%);box-shadow:0 14px 44px -10px rgba(47,214,221,.6),inset 0 -10px 20px -10px rgba(0,60,80,.45)}
+.pill-lit::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.pill-glass{padding:0 28px 0 9px;background:linear-gradient(180deg,rgba(150,190,220,.24),rgba(90,130,165,.13));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 14px 40px -14px rgba(0,0,0,.8)}
+.pill-glass::before{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.14) 50%,rgba(255,255,255,.34))}
+.pill-dot{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;border-radius:50%;color:#07131c;background:linear-gradient(180deg,#fff,#cfe0ec);box-shadow:0 4px 14px -4px rgba(0,0,0,.6)}
+.pill small{display:block;font-size:13px;font-weight:500;color:#b9c8d6;margin-bottom:1px}
+.pill:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:hover){.pill:hover{transform:translateY(-3px);filter:brightness(1.08)}.pill-lit:hover{box-shadow:0 20px 54px -10px rgba(47,214,221,.8),inset 0 -10px 20px -10px rgba(0,60,80,.45)}}
 @media(max-width:620px){
-  .brand-hero{padding:112px 0 20px}
-  .bh-orb{width:24px;height:24px;margin-bottom:26px}
-  .bh-tag{letter-spacing:.3em;padding-left:.3em;margin-top:16px}
-  .brand-hero .sub{margin:26px auto 22px}
+  .brand-hero{padding:92px 0 0}
+  .brand-hero .wrap{padding:0 18px}
+  .crest{--iw:205vw;margin-top:26px}
+  .crest::before{height:330px}
+  .brand-hero .sub{font-size:clamp(17px,4.9vw,21px);margin:18px auto 0}
+  .brand-hero .g-ctas{gap:clamp(7px,2.2vw,12px);margin-top:28px}
+  .brand-hero .pill{width:auto;min-height:clamp(50px,14.6vw,62px);padding:0 clamp(11px,3.1vw,20px);gap:clamp(6px,1.8vw,10px);font-size:clamp(12.5px,3.65vw,17px)}
+  .brand-hero .pill-glass{padding-left:clamp(5px,1.6vw,8px)}
+  .pill-dot{width:clamp(32px,10vw,44px);height:clamp(32px,10vw,44px)}
+  .pill small{font-size:.8em;margin-bottom:0}
 }
-@media(prefers-reduced-motion:reduce){.bh-orb{animation:none}}
-.scrolly .g-hero .bh-orb{--k:74}
-.scrolly .g-hero .bh-tag{--k:52;opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+@media(max-width:385px){.pill-lit svg{display:none}}
+@media(prefers-reduced-motion:reduce){.pill,.pill:hover{transition:none;transform:none}}
 
-/* see-through glass button: clear, but bright enough to read as a button */
-.btn-clear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.62);color:#fff;
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -12px rgba(0,0,0,.7)}
-.btn-clear:hover{background:rgba(255,255,255,.2);border-color:#fff;transform:translateY(-2px)}
-
-/* ── The planet you fly down to, and the guides passing in front of it ──
+/* ── The planet you fly down to ──
    calm.js draws the planet on .calm-stage, which stays put while .orbit scrolls
    past. Scrolling down flies you towards the surface, scrolling up pulls you back
-   out. .calm-run is a little extra scroll for the last of the flight, and the next
-   section rises over it. The planet's top edge sits --hz below the top of .belt-sec.
+   out. .calm-run is the extra scroll for the flight, and the guides rise over the
+   end of it. The planet's top edge sits at the top of .crest.
    With reduced motion it is drawn once and stays still (.calm-still). The picture
    in .globe is only for browsers without JavaScript or WebGL2 (.flat). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orbit{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
 .globe{position:absolute;z-index:-1;left:0;right:0;top:-900px;bottom:0;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent)}
-.globe img{position:absolute;display:block;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(900px + var(--hz) - var(--iw) * .0682);opacity:.86}
+.globe img{position:absolute;display:block;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(900px - var(--iw) * .0682);opacity:.86}
 .js .orbit:not(.flat) .globe{display:none}
 .calm,.calm-run{display:none}
 .calm-on .calm,.calm-still .calm{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
 .calm-stage{position:sticky;top:0;height:100vh;opacity:0;transition:opacity 1.2s;overflow:hidden}
 .calm-stage.on{opacity:1}
 .calm-stage canvas{display:block;width:100%;height:100%}
-.calm-still .calm-stage{position:absolute;inset:0;height:auto}
+.calm-still .calm-stage{position:absolute;inset:0;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 150px),transparent)}
 /* the air you pass through on the way down: calm.js writes --air, 0 to 1 and back */
 .calm-air{position:absolute;inset:-20% -10%;opacity:var(--air,0);background:radial-gradient(58% 46% at 50% 44%,rgba(120,236,242,.20),rgba(47,214,221,.10) 45%,transparent 100%)}
-/* quiet the screens behind the books */
-.belt-sec::before{content:"";position:absolute;z-index:-1;inset:100px 0 0;pointer-events:none;background:radial-gradient(50% 58% at 50% 44%,rgba(5,6,8,.6),transparent 100%)}
-.calm-on .calm-run{display:block;height:74vh}
-.calm-on.orbit{margin-bottom:-58vh}
-.calm-on .bh-line{display:none}
-/* the next section comes up over the end of the flight, so it has no backdrop of its own */
-body:has(.calm-on) .gaps{background:none;isolation:isolate;overflow-x:clip}
-body:has(.calm-on) .gaps::before{display:none}
-body:has(.calm-on) .gaps .lede-c{position:relative}
-body:has(.calm-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1;inset:-90px -12%;background:radial-gradient(closest-side,rgba(5,6,8,.86),rgba(5,6,8,.62) 55%,transparent)}
-.belt-sec{position:relative;padding:0 0 74px;text-align:center;--iw:max(118vw,1180px);--hz:52px;--w:208px;--gap:46px}
-.belt{position:relative;max-width:1400px;margin:0 auto;padding:calc(var(--hz) + 104px) 0 34px;overflow:hidden;overflow:clip;touch-action:pan-y;
-  -webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%)}
+.calm-on .calm-run{display:block;height:92vh}
+.calm-on.orbit{margin-bottom:-66vh}
+/* ── The guides: a section of their own, straight after the flight ── */
+.belt-sec{position:relative;isolation:isolate;min-height:min(100vh,940px);display:flex;flex-direction:column;justify-content:center;padding:96px 0 70px;text-align:center;--w:244px;--gap:50px}
+/* quiet what is left of the planet behind the words and the books */
+.belt-sec::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(56% 50% at 50% 46%,rgba(5,6,8,.8),rgba(5,6,8,.5) 55%,transparent)}
+.belt-sec h2{font-size:clamp(34px,5vw,66px)}
+.belt-sec .belt-p{color:#c3ccd7;font-size:18px;line-height:1.6;max-width:34em;margin:16px auto 0;padding:0 24px;text-wrap:balance}
+.belt{position:relative;width:100%;max-width:1500px;margin:14px auto 0;padding:44px 0 46px;overflow:hidden;overflow:clip;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 .belt-track{display:flex;align-items:flex-end;width:max-content;animation:belt 54s linear infinite;will-change:transform}
 @keyframes belt{to{transform:translate3d(-50%,0,0)}}
-.belt.held .belt-track{animation-play-state:paused}
+/* .wait: signal.js holds the row still until you can see it, so it opens on Books 1 to 3 */
+.belt.held .belt-track,.belt.wait .belt-track{animation-play-state:paused}
 .belt.flip .belt-item[aria-hidden]{order:-1}
 @media(hover:hover){.belt:hover .belt-track{animation-play-state:paused}}
 .belt-item{flex:0 0 var(--w);margin-right:var(--gap);display:flex;align-items:flex-end;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
@@ -570,26 +583,26 @@ body:has(.calm-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   transition:transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .4s}
 .rs-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(255,255,255,.07) 55%,rgba(0,0,0,.35));border-right:1px solid rgba(var(--c),.35)}
 .rs-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);pointer-events:none}
-.rs-brand{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(var(--c),.95)}
-.rs-title{font-family:'Archivo',system-ui,sans-serif;font-weight:900;font-stretch:100%;font-size:calc(var(--w) * .098);line-height:1.04;letter-spacing:-.005em;text-transform:uppercase;color:#f4f6f8;margin-top:8px}
+.rs-brand{font-family:'Geist',system-ui,sans-serif;font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(var(--c),.95)}
+.rs-title{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:calc(var(--w) * .098);line-height:1.04;letter-spacing:-.005em;text-transform:uppercase;color:#f4f6f8;margin-top:8px}
 .rs-desc{font-size:calc(var(--w) * .064);line-height:1.38;color:#a9b3bf}
 .rs-plus{font-size:calc(var(--w) * .064);line-height:1.3;font-weight:600;color:rgb(var(--c))}
 .rs-load{margin-top:auto;display:block}
-.rs-l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--c))}
+.rs-l{font-family:'Geist',system-ui,sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--c))}
 .rs-load i{position:relative;display:block;height:3px;margin-top:8px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
 .rs-load i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:2px;background:rgb(var(--c));box-shadow:0 0 10px rgba(var(--c),.8);animation:rsLoad 1.9s ease-in-out infinite}
 @keyframes rsLoad{from{transform:translateX(-100%)}to{transform:translateX(265%)}}
 .rs-soon:hover .rs-cover,.rs-soon:focus-visible .rs-cover{transform:translateY(-10px) scale(1.04);box-shadow:0 34px 40px -16px rgba(0,0,0,.85),0 0 26px rgba(var(--c),.45)}
-.rs-bell{position:relative;z-index:1;display:block;text-align:center;font-size:12.5px;font-weight:700;line-height:1;color:rgb(var(--c));border:1px solid rgba(var(--c),.5);border-radius:999px;padding:9px 6px;margin-top:4px;transition:.25s}
+.rs-bell{position:relative;z-index:1;display:block;text-align:center;font-size:12.5px;font-weight:600;line-height:1;color:rgb(var(--c));border:1px solid rgba(var(--c),.5);border-radius:999px;padding:9px 6px;margin-top:4px;transition:.25s}
 .rs-soon:hover .rs-bell,.rs-soon:focus-visible .rs-bell{background:rgb(var(--c));color:#06090c}
 @media(max-width:620px){
-  .belt-sec{--iw:205vw;--hz:26px;--w:132px;--gap:24px;padding-bottom:56px}
-  .belt{padding:calc(var(--hz) + 72px) 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+  .belt-sec{--w:172px;--gap:28px;min-height:min(92vh,760px);padding:70px 0 44px}
+  .belt-sec .belt-p{font-size:16.5px}
+  .belt{padding:30px 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   .belt-track{animation-duration:40s}
-  .g-ctas .btn-clear{padding-left:16px;padding-right:16px}
-  .rs-cover{padding:11px 9px 10px 15px;gap:6px}
+  .rs-cover{padding:14px 11px 13px 19px;gap:8px}
   .rs-cover::before{width:7px}
-  .rs-brand{font-size:6.5px}
+  .rs-brand{font-size:7.5px}
   .rs-desc{display:none}
   .rs-l{font-size:7.5px;letter-spacing:.1em}
   .rs-bell{font-size:11px;padding:7px 2px;margin-top:2px}
@@ -865,51 +878,50 @@ body:has(.calm-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
 <div class="orbit">
 <div class="calm" aria-hidden="true"><div class="calm-stage" data-atlas="screens-atlas.webp"><canvas></canvas><div class="calm-air"></div></div></div>
 <section class="g-hero brand-hero">
-  <div class="bh-glow" aria-hidden="true"></div>
+  <div class="bh-sky" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
-    <span class="bh-orb reveal in" aria-hidden="true"></span>
     <h1 class="bh-mark reveal in">Meta Neo Academy</h1>
-    <p class="bh-tag reveal in">Turn attention into income</p>
-    <p class="sub reveal in">Step-by-step guides for running a business with Social media &amp; AI. Pay once, no subscription.</p>
+    <p class="sub reveal in">Turn attention into income<br>with step-by-step guides on <span class="bh-hot">Social media &amp; AI</span>.</p>
     <div class="g-ctas reveal in">
-      <a href="ebooks.html" class="btn btn-cyan" data-cta="hero">See the guides</a>
-      <a href="free.html" class="btn btn-clear" data-cta="hero-free">Start with the free Social media guide</a>
+      <a href="ebooks.html" class="pill pill-lit" data-cta="hero"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.2C8.4 4 6.1 3.5 3 3.6v11.6c3.1-.1 5.4.4 7 1.6 1.6-1.2 3.9-1.7 7-1.6V3.6c-3.1-.1-5.4.4-7 1.6zM10 5.2v11.6"/></svg>See the guides</a>
+      <a href="free.html" class="pill pill-glass" data-cta="hero-free"><span class="pill-dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v8.5M5.2 8 9 11.8 12.8 8M3.5 15h11"/></svg></span><span><small>Start with the free</small>Social media guide</span></a>
+    </div>
+  </div>
+  <div class="crest" aria-hidden="true">
+  <div class="globe">
+      <img src="globe-feed-1500.webp" srcset="globe-feed-900.webp 900w, globe-feed-1500.webp 1500w, globe-feed-2200.webp 2200w"
+           sizes="(max-width:620px) 110vw, 128vw" alt="" width="2200" height="1130" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
+<div class="calm-run" aria-hidden="true"></div>
+</div>
 
-<!-- The guides pass in a straight row in front of the planet, in order: Books 1, 2 and 3,
-     then the ones still being made. The row holds every guide
-     twice so it can loop without a seam; the second copy is hidden from screen
-     readers and from the keyboard. -->
+<!-- The guides, in a straight row that moves on its own, in order: Books 1, 2 and 3, the AI
+     guide, then the ones still being made. The row holds every guide twice so it can loop
+     without a seam; the second copy is hidden from screen readers and from the keyboard. -->
 <section class="belt-sec" aria-labelledby="belt-h">
-  <div class="globe" aria-hidden="true">
-    <img src="globe-feed-1500.webp" srcset="globe-feed-900.webp 900w, globe-feed-1500.webp 1500w, globe-feed-2200.webp 2200w"
-         sizes="(max-width:620px) 110vw, 128vw" alt="" width="2200" height="1130" loading="lazy" decoding="async">
-  </div>
-  <h2 class="sr-only" id="belt-h">The guides</h2>
+  <h2 class="reveal" id="belt-h">The guides</h2>
+  <p class="belt-p reveal">Press a book to see what’s inside. The ones that say Loading aren’t out yet.</p>
   <div class="belt">
     <div class="belt-track">
-        <a href="book-game-strategy.html" class="belt-item rs-book" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="book-content-engine.html" class="belt-item rs-book" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="book.html" class="belt-item rs-book" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
-        <a href="book-ai-animation.html" class="belt-item rs-book" data-cta="hero-shelf-animation"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The AI Animation Method" width="480" height="784" loading="lazy" decoding="async"></picture></a>
+        <a href="book-game-strategy.html" class="belt-item rs-book" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="book-content-engine.html" class="belt-item rs-book" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="book.html" class="belt-item rs-book" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="book-ai-animation.html" class="belt-item rs-book" data-cta="hero-shelf-animation"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="The AI Animation Method" width="480" height="784" loading="lazy" decoding="async"></picture></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="ai" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="ads" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="web" data-cta="belt-soon-web" data-notify="How to build websites with AI"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Build your own site without a developer.</span><span class="rs-plus">Includes hands-on lessons</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
-        <a href="book-game-strategy.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="book-content-engine.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="book.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
-        <a href="book-ai-animation.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-animation"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The AI Animation Method" width="480" height="784" loading="lazy" decoding="async"></picture></a>
+        <a href="book-game-strategy.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="" data-alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="book-content-engine.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="" data-alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
+        <a href="book.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="" data-alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="book-ai-animation.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-animation"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:620px) 172px, 244px" alt="" data-alt="The AI Animation Method" width="480" height="784" loading="lazy" decoding="async"></picture></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="ai" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="ads" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="web" aria-hidden="true" tabindex="-1" data-cta="belt-soon-web" data-notify="How to build websites with AI"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Build your own site without a developer.</span><span class="rs-plus">Includes hands-on lessons</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
     </div>
   </div>
-  <span class="bh-line" aria-hidden="true"></span>
 </section>
-<div class="calm-run" aria-hidden="true"></div>
-</div>
 
 <!-- ══════════ THE THREE GUIDES ══════════ -->
 <section class="sec gaps" id="gaps">

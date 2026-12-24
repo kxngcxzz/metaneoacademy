@@ -339,13 +339,12 @@ def main():
 
 def hero_settings(chunk):
     """Make the hero's words editable in the theme editor (defaults = live copy)."""
-    m = re.search(r'<h1 class="bh-mark reveal in">(.*?)</h1>\s*<p class="bh-tag reveal in">(.*?)</p>\s*<p class="sub reveal in">(.*?)</p>', chunk, re.S)
-    mark, tag, sub = m.groups()
+    m = re.search(r'<h1 class="bh-mark reveal in">(.*?)</h1>\s*<p class="sub reveal in">(.*?) ?<span class="bh-hot">(.*?)</span>\.</p>', chunk, re.S)
+    mark, sub, hot = m.groups()
     chunk = chunk.replace(m.group(0),
         '<h1 class="bh-mark reveal in">{{ section.settings.wordmark }}</h1>\n'
-        '    <p class="bh-tag reveal in">{{ section.settings.tagline }}</p>\n'
-        '    <p class="sub reveal in">{{ section.settings.subheading }}</p>')
-    cta = re.search(r'(data-cta="hero"[^>]*>)(.*?)(</a>)', chunk)
+        '    <p class="sub reveal in">{{ section.settings.subheading | newline_to_br }} <span class="bh-hot">{{ section.settings.highlight }}</span>.</p>')
+    cta = re.search(r'(data-cta="hero"[^>]*>(?:<svg.*?</svg>)?)(.*?)(</a>)', chunk)
     price = "{% assign series = all_products['meta-neo-series'] %}<b>{% if series.id %}{{ series.price | money }}{% else %}£44.99{% endif %}</b>"
     if '£' in cta.group(2):   # a buy button: the price follows the label
         chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }} ' + price + cta.group(3))
@@ -353,8 +352,8 @@ def hero_settings(chunk):
         chunk = chunk.replace(cta.group(0), cta.group(1) + '{{ section.settings.cta_label }}' + cta.group(3))
     settings = [
         {'type': 'text', 'id': 'wordmark', 'label': 'Big name', 'default': html.unescape(mark)},
-        {'type': 'text', 'id': 'tagline', 'label': 'Line under the name', 'default': html.unescape(tag)},
-        {'type': 'textarea', 'id': 'subheading', 'label': 'Paragraph', 'default': html.unescape(sub)},
+        {'type': 'textarea', 'id': 'subheading', 'label': 'Sentence under the name', 'default': html.unescape(sub).replace('<br>', '\n')},
+        {'type': 'text', 'id': 'highlight', 'label': 'Last words, in colour', 'default': html.unescape(hot)},
         {'type': 'text', 'id': 'cta_label', 'label': 'Main button text', 'default': html.unescape(re.sub(r'<[^>]+>', '', cta.group(2)).split('£')[0].strip())},
     ]
     return chunk, settings

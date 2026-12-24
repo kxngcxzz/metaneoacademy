@@ -14,16 +14,19 @@
 html{scroll-behavior:smooth}
 body{
   background:var(--bg); color:var(--ink);
-  font-family:'Archivo',system-ui,sans-serif;
+  font-family:'Geist',system-ui,sans-serif;
   font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-.exp{font-stretch:125%}
-.mono{font-family:'JetBrains Mono',monospace}
+.mono{font-family:'Geist',system-ui,sans-serif}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 .narrow{max-width:920px}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em;font-stretch:120%}
+h1,h2,h3{font-weight:600;line-height:1.05;letter-spacing:-.035em}
+h3{letter-spacing:-.02em}
+b,strong{font-weight:600}
+h1,h2,h3{text-wrap:balance}
+button,input,select,textarea{font-family:inherit}
 .eyebrow{font-size:14px;color:var(--cyan);font-weight:600}
 .sec{position:relative;padding:110px 0}
 img{display:block;max-width:100%}
@@ -39,11 +42,11 @@ main,header.nav,footer.site{position:relative;z-index:2}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 
 /* buttons
-   Archivo, not the mono. Monospace on navigation and buttons is the default
+   The same face as everything else, never a mono. Monospace on navigation and buttons is the default
    look of every generated landing page; here it earns its place only on data,
    so a price inside a button keeps it (.btn b) and the label does not. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Archivo',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:-.005em;padding:15px 24px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.25s}
-.btn b{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.94em;letter-spacing:0;margin-left:-4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:-.005em;padding:15px 24px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:.25s}
+.btn b{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:.94em;letter-spacing:0;margin-left:-4px}
 .btn-amber{background:var(--amber);color:#1a1205}
 .btn-amber:hover{background:#ffb949;transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(243,165,46,.5)}
 .btn-cyan{background:var(--cyan);color:#04211f}
@@ -76,13 +79,13 @@ header.nav .wrap.nav-in{max-width:calc(var(--maxw) - 24px)}
 @media(prefers-reduced-transparency:reduce){
   .nav-in,header.nav.scrolled .nav-in{background:rgba(10,12,16,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(max-width:620px){header.nav{padding:10px 12px 0}.nav-in{height:58px;padding:0 6px 0 18px}header.nav .wrap.nav-in{padding:0 6px 0 18px}}
-.brand{display:flex;align-items:center;gap:11px;font-stretch:130%;font-weight:900;font-size:19px;letter-spacing:.16em}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:.16em}
 .brand .dot{width:9px;height:9px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px var(--cyan)}
 .nav-links{display:flex;gap:34px;align-items:center}
 /* :not(.btn) matters. Without it this rule out-specifies .btn-amber's own
    colour and paints the nav's buy button grey on amber, which measured
    1.25:1 against the 9.03:1 of every other amber button on the site. */
-.nav-links a:not(.btn){font-family:'Archivo',system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.01em;transition:.2s}
+.nav-links a:not(.btn){font-family:'Geist',system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:.01em;transition:.2s}
 .nav-links a:not(.btn):hover{color:var(--ink)}
 .nav-cta{padding:11px 18px;font-size:14px}
 /* ---------- MOBILE MENU ----------
@@ -90,7 +93,7 @@ header.nav .wrap.nav-in{max-width:calc(var(--maxw) - 24px)}
    .nav-links, so all ten pages get the same menu without ten copies of the
    markup. The <html class="js"> gate means a page with no JavaScript keeps
    the old inline links rather than showing a button that cannot open. */
-.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-11px;padding:0;background:none;border:0;cursor:pointer;color:var(--ink)}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-2px;padding:0;background:none;border:0;cursor:pointer;color:var(--ink)}
 .burger i{display:block;position:relative;width:22px;height:2px;background:currentColor;border-radius:2px}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px}
 .burger i::before{top:-7px}
@@ -110,16 +113,16 @@ header.nav .wrap.nav-in{max-width:calc(var(--maxw) - 24px)}
   transform:translateX(100%);transition:transform .38s cubic-bezier(.16,1,.3,1)}
 #mn-menu-wrap.open #mn-menu{transform:none}
 .mn-m-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px;padding:0 28px;border-bottom:1px solid var(--line)}
-.mn-m-x{width:44px;height:44px;margin-right:-11px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:26px;line-height:1}
+.mn-m-x{width:44px;height:44px;margin-right:-11px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:26px;line-height:1}
 .mn-m-links{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
 .mn-m-links a{display:flex;align-items:center;justify-content:space-between;gap:18px;height:76px;padding:0 28px;
-  border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:19px;letter-spacing:.055em;text-transform:uppercase;font-stretch:110%}
+  border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:19px;letter-spacing:.055em;text-transform:uppercase;}
 .mn-m-links a:active{background:var(--surface)}
-.mn-m-links a .mn-ch{color:var(--faint);font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:400;letter-spacing:0}
+.mn-m-links a .mn-ch{color:var(--faint);font-family:'Geist',system-ui,sans-serif;font-size:15px;font-weight:400;letter-spacing:0}
 .mn-m-foot{flex:0 0 auto;padding:22px 28px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .mn-m-foot .btn{width:100%}
 .mn-m-foot .btn+.btn{margin-top:10px}
-.mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'Archivo',system-ui,sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+.mn-m-note{display:block;margin-top:14px;text-align:center;font-family:'Geist',system-ui,sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
 body.mn-open{overflow:hidden}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mn-menu{background:var(--bg)}}
 @media(prefers-reduced-transparency:reduce){#mn-menu{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -130,18 +133,18 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
 .foot-top p{color:var(--muted);font-size:14px;margin-top:16px;max-width:360px}
 .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
 .foot-cols .ttl{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:14px}
-.foot-cols .lk{display:flex;flex-direction:column;gap:10px;font-family:'Archivo',system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
+.foot-cols .lk{display:flex;flex-direction:column;gap:10px;font-family:'Geist',system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
 .foot-cols .lk a:hover{color:var(--cyan)}
 .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .stars{color:var(--amber);letter-spacing:2px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-family:'Archivo',system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-family:'Geist',system-ui,sans-serif;font-size:13.5px;color:var(--muted)}
 
 /* form fields */
-.field input,.field select,.field textarea{background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:15px 16px;color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:15px;width:100%;transition:.2s}
+.field input,.field select,.field textarea{background:#05070a;border:1px solid var(--line2);border-radius:3px;padding:15px 16px;color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:15px;width:100%;transition:.2s}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.12)}
 .field textarea{resize:vertical;min-height:96px;line-height:1.6}
 .field label{font-size:14px;font-weight:600;color:var(--cyan);display:block;margin-bottom:8px}
-.success{font-family:'Archivo',system-ui,sans-serif;font-size:15.5px;color:var(--cyan);padding:18px 0;line-height:1.6}
+.success{font-family:'Geist',system-ui,sans-serif;font-size:15.5px;color:var(--cyan);padding:18px 0;line-height:1.6}
 
 @media(max-width:900px){
   /* With JS the links move into the panel, so the bar is just logo + burger
@@ -174,13 +177,13 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
 .prose{max-width:720px;margin:0 auto;font-size:17.5px;line-height:1.75;color:#c3cad6}
 .prose>*+*{margin-top:22px}
 .prose h2{font-size:clamp(25px,3.2vw,34px);color:var(--ink);margin-top:52px;line-height:1.15;letter-spacing:-.02em}
-.prose h3{font-size:19px;color:var(--ink);margin-top:34px;font-weight:700}
+.prose h3{font-size:19px;color:var(--ink);margin-top:34px;font-weight:600}
 .prose strong{color:var(--ink);font-weight:600}
 .prose a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(47,214,221,.4);text-underline-offset:3px}
 .prose a:hover{text-decoration-color:var(--cyan)}
 .prose ul,.prose ol{padding-left:0;list-style:none;display:grid;gap:12px}
 .prose li{position:relative;padding-left:26px}
-.prose li::before{content:"+";color:var(--cyan);font-family:'JetBrains Mono',monospace;font-weight:700;position:absolute;left:0;top:0}
+.prose li::before{content:"+";color:var(--cyan);font-family:'Geist',system-ui,sans-serif;font-weight:600;position:absolute;left:0;top:0}
 .prose ol{counter-reset:n}
 .prose ol li{counter-increment:n}
 .prose ol li::before{content:counter(n);font-size:13px;min-width:14px}
