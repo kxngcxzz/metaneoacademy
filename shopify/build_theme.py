@@ -36,7 +36,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'lesson-gs-ch01-3d', 'book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'lesson-gs-ch01-3d', 'book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas', 'share-ai-')   # images also served from Files
 
 
 def in_files(name):
@@ -373,7 +373,9 @@ def page_meta(metas):
             if m['og_title']: out.append("      assign m_og_title = %s" % json.dumps(html.unescape(m['og_title']), ensure_ascii=False))
             if m['og_description']: out.append("      assign m_og_desc = %s" % json.dumps(html.unescape(m['og_description']), ensure_ascii=False))
         if m['og_image'] and not m['og_image'].startswith('http'): out.append("      assign m_img = '%s'" % m['og_image'])
-    out += ['  endcase', '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif', '-%}',
+    out += ['  endcase', '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
+            # newer share pictures are in Content > Files, the first ones are theme assets
+            '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif', '-%}',
             '<title>{{ m_title }}</title>',
             '{%- if m_desc != blank %}<meta name="description" content="{{ m_desc | escape }}">{% endif %}',
             '<meta property="og:type" content="{% if template.name == \'article\' %}article{% else %}website{% endif %}">',
@@ -381,13 +383,13 @@ def page_meta(metas):
             '<meta property="og:site_name" content="Meta Neo Academy">',
             '<meta property="og:title" content="{{ m_og_title | escape }}">',
             '<meta property="og:description" content="{{ m_og_desc | default: m_desc | escape }}">',
-            '<meta property="og:image" content="https:{{ m_img | asset_url }}">',
+            '<meta property="og:image" content="https:{{ m_src }}">',
             '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
             '<meta property="og:image:alt" content="Meta Neo Academy">',
             '<meta name="twitter:card" content="summary_large_image">',
             '<meta name="twitter:title" content="{{ m_og_title | escape }}">',
             '<meta name="twitter:description" content="{{ m_og_desc | default: m_desc | escape }}">',
-            '<meta name="twitter:image" content="https:{{ m_img | asset_url }}">',
+            '<meta name="twitter:image" content="https:{{ m_src }}">',
             '<link rel="canonical" href="{{ canonical_url }}">']
     return '\n'.join(out) + '\n'
 
