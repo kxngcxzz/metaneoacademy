@@ -521,34 +521,38 @@ html:not(.js) .quiz{display:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px -12px rgba(0,0,0,.7)}
 .btn-clear:hover{background:rgba(255,255,255,.2);border-color:#fff;transform:translateY(-2px)}
 
-/* ── The planet of screens, and the guides passing in front of it ──
-   dive.js draws the planet on .dive-stage, which stays put while .orbit scrolls
-   past. .dive-run is the extra scroll in which you fly through the tunnel; the
-   next section then rises over the end of it. With reduced motion the planet is
-   drawn once and stays still (.dive-still). The picture in .globe is only for
-   browsers without JavaScript or WebGL2 (.flat). */
+/* ── The planet you fly down to, and the guides passing in front of it ──
+   calm.js draws the planet on .calm-stage, which stays put while .orbit scrolls
+   past. Scrolling down flies you towards the surface, scrolling up pulls you back
+   out. .calm-run is a little extra scroll for the last of the flight, and the next
+   section rises over it. The planet's top edge sits --hz below the top of .belt-sec.
+   With reduced motion it is drawn once and stays still (.calm-still). The picture
+   in .globe is only for browsers without JavaScript or WebGL2 (.flat). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orbit{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
-.belt-sec{position:relative;padding:0 0 74px;text-align:center;--iw:max(118vw,1180px);--hz:40px;--w:208px;--gap:46px}
 .globe{position:absolute;z-index:-1;left:0;right:0;top:-900px;bottom:0;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 210px),transparent)}
 .globe img{position:absolute;display:block;max-width:none;width:var(--iw);height:auto;left:calc(50% - var(--iw) / 2);top:calc(900px + var(--hz) - var(--iw) * .0682);opacity:.86}
 .js .orbit:not(.flat) .globe{display:none}
-.dive,.dive-run{display:none}
-.dive-on .dive,.dive-still .dive{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.dive-stage{position:sticky;top:0;height:100vh;opacity:0;transition:opacity 1s}
-.dive-still .dive-stage{position:absolute;inset:0;height:auto}
-.dive-stage.on{opacity:1}
-.dive-stage canvas{display:block;width:100%;height:100%}
-.dive-on .dive-run{display:block;height:100vh}
-@media (max-width:700px){.dive-on .dive-run{height:120vh}}
-.dive-on.orbit{margin-bottom:-62vh}
-.dive-on .bh-line{display:none}
-/* the tunnel fades under the heading that follows it */
-body:has(.dive-on) .gaps{background:none;isolation:isolate;overflow-x:clip}
-body:has(.dive-on) .gaps::before{display:none}
-body:has(.dive-on) .gaps .lede-c{position:relative}
-body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1;inset:-90px -12%;background:radial-gradient(closest-side,rgba(5,6,8,.86),rgba(5,6,8,.62) 55%,transparent)}
+.calm,.calm-run{display:none}
+.calm-on .calm,.calm-still .calm{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.calm-stage{position:sticky;top:0;height:100vh;opacity:0;transition:opacity 1.2s;overflow:hidden}
+.calm-stage.on{opacity:1}
+.calm-stage canvas{display:block;width:100%;height:100%}
+.calm-still .calm-stage{position:absolute;inset:0;height:auto}
+/* the air you pass through on the way down: calm.js writes --air, 0 to 1 and back */
+.calm-air{position:absolute;inset:-20% -10%;opacity:var(--air,0);background:radial-gradient(58% 46% at 50% 44%,rgba(120,236,242,.20),rgba(47,214,221,.10) 45%,transparent 100%)}
+/* quiet the screens behind the books */
+.belt-sec::before{content:"";position:absolute;z-index:-1;inset:100px 0 0;pointer-events:none;background:radial-gradient(50% 58% at 50% 44%,rgba(5,6,8,.6),transparent 100%)}
+.calm-on .calm-run{display:block;height:74vh}
+.calm-on.orbit{margin-bottom:-58vh}
+.calm-on .bh-line{display:none}
+/* the next section comes up over the end of the flight, so it has no backdrop of its own */
+body:has(.calm-on) .gaps{background:none;isolation:isolate;overflow-x:clip}
+body:has(.calm-on) .gaps::before{display:none}
+body:has(.calm-on) .gaps .lede-c{position:relative}
+body:has(.calm-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1;inset:-90px -12%;background:radial-gradient(closest-side,rgba(5,6,8,.86),rgba(5,6,8,.62) 55%,transparent)}
+.belt-sec{position:relative;padding:0 0 74px;text-align:center;--iw:max(118vw,1180px);--hz:52px;--w:208px;--gap:46px}
 .belt{position:relative;max-width:1400px;margin:0 auto;padding:calc(var(--hz) + 104px) 0 34px;overflow:hidden;overflow:clip;touch-action:pan-y;
   -webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 27%,#000 73%,transparent 99%)}
 .belt-track{display:flex;align-items:flex-end;width:max-content;animation:belt 46s linear infinite;will-change:transform}
@@ -583,8 +587,8 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
 .belt-foot{position:relative}
 .belt-foot .serieslink{padding:11px 24px;border-radius:999px;background:rgba(6,8,11,.78);border:1px solid rgba(243,165,46,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media(max-width:620px){
-  .belt-sec{--iw:205vw;--hz:34px;--w:132px;--gap:24px;padding-bottom:56px}
-  .belt{padding:calc(var(--hz) + 62px) 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+  .belt-sec{--iw:205vw;--hz:26px;--w:132px;--gap:24px;padding-bottom:56px}
+  .belt{padding:calc(var(--hz) + 72px) 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
   .belt-track{animation-duration:34s}
   .g-ctas .btn-clear{padding-left:16px;padding-right:16px}
   .rs-cover{padding:11px 9px 10px 15px;gap:6px}
@@ -863,7 +867,7 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
 
 <!-- ══════════ HERO ══════════ -->
 <div class="orbit">
-<div class="dive" aria-hidden="true"><div class="dive-stage" data-atlas="screens-atlas.webp"><canvas></canvas></div></div>
+<div class="calm" aria-hidden="true"><div class="calm-stage" data-atlas="screens-atlas.webp"><canvas></canvas><div class="calm-air"></div></div></div>
 <section class="g-hero brand-hero">
   <div class="bh-glow" aria-hidden="true"></div>
   <div class="wrap">
@@ -878,7 +882,8 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   </div>
 </section>
 
-<!-- The guides pass in a straight row in front of the planet. The row holds every guide
+<!-- The guides pass in a straight row in front of the planet, in order: Books 1, 2 and 3,
+     then the ones still being made. The row holds every guide
      twice so it can loop without a seam; the second copy is hidden from screen
      readers and from the keyboard. -->
 <section class="belt-sec" aria-labelledby="belt-h">
@@ -890,16 +895,16 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   <div class="belt">
     <div class="belt-track">
         <a href="book-game-strategy.html" class="belt-item rs-book" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="book-content-engine.html" class="belt-item rs-book" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="book.html" class="belt-item rs-book" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="web" data-cta="belt-soon-web" data-notify="How to build websites with AI"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Build your own site without a developer.</span><span class="rs-plus">Includes hands-on lessons</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="book-game-strategy.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-strategy"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="book-content-engine.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-engine"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture></a>
-        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="book.html" class="belt-item rs-book" aria-hidden="true" tabindex="-1" data-cta="hero-shelf-algorithm"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:620px) 132px, 208px" alt="" data-alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ai" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ai" data-notify="Build your own AI influencer"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Build your own AI influencer</b><span class="rs-desc">Make one and use it as the face of your business.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
+        <a href="mission.html" class="belt-item rs-soon" data-tone="ads" aria-hidden="true" tabindex="-1" data-cta="belt-soon-ads" data-notify="Ads Masterclass"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">Ads Masterclass</b><span class="rs-desc">How to run paid ads that bring in buyers.</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
         <a href="mission.html" class="belt-item rs-soon" data-tone="web" aria-hidden="true" tabindex="-1" data-cta="belt-soon-web" data-notify="How to build websites with AI"><span class="rs-cover"><span class="rs-brand">Meta Neo</span><b class="rs-title">How to build websites with AI</b><span class="rs-desc">Build your own site without a developer.</span><span class="rs-plus">Includes hands-on lessons</span><span class="rs-load"><span class="rs-l">Loading…</span><i aria-hidden="true"></i></span><span class="rs-bell">Get notified</span></span></a>
     </div>
   </div>
@@ -908,7 +913,7 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
   </div>
   <span class="bh-line" aria-hidden="true"></span>
 </section>
-<div class="dive-run" aria-hidden="true"></div>
+<div class="calm-run" aria-hidden="true"></div>
 </div>
 
 <!-- ══════════ THE THREE GUIDES ══════════ -->
@@ -1435,7 +1440,7 @@ body:has(.dive-on) .gaps .lede-c::before{content:"";position:absolute;z-index:-1
 
 <iframe name="mn-mc" style="display:none" title="newsletter" aria-hidden="true"></iframe>
 <script src="signal.js"></script>
-<script src="dive.js"></script>
+<script src="calm.js"></script>
 <script>
 /* ── Which one is mine? ──
    The 3 Gap Diagnostic's six questions in order. Q1-Q2 test Visibility, Q3-Q4

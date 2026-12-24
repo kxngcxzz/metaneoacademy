@@ -1,25 +1,23 @@
-/* Home page: the planet of screens you fly into as you scroll.
-   Every screen is drawn live, so it stays sharp however close you get. The
-   surface is one long sheet of screens: bent outwards it is the planet, bent
-   inwards it closes into a tunnel around you, and new rows keep arriving.
-   The pictures come from one sheet (data-atlas), 4 across and 6 down, each
-   squeezed into a square: 0-11 are tall phone screens (TikTok and Instagram),
-   12-17 square posts, 18-23 wide. They are used in grey and coloured here.
-   With reduced motion on, the planet is drawn once and stays still. Without
+/* Home page: a planet of screens you fly down to as you scroll, in
+   first person. Scrolling up pulls you back out the same way. Every screen is
+   drawn live, so it stays sharp however close you get. The pictures come from one
+   sheet (data-atlas), 4 across and 6 down: 0-11 tall, 12-17 square, 18-23 wide.
+   With reduced motion on, it is drawn once and stays still. Without
    WebGL2, .flat shows a picture of it instead. */
 (function(){
-function dive(){
-  var orbit=document.querySelector('.orbit'),stage=orbit&&orbit.querySelector('.dive-stage');
+function planet(){
+  var orbit=document.querySelector('.orbit'),stage=orbit&&orbit.querySelector('.calm-stage');
   if(!stage)return;
-  var cv=stage.querySelector('canvas'),belt=orbit.querySelector('.belt-sec');
+  var cv=stage.querySelector('canvas'),sec=orbit.querySelector('.belt-sec'),air=stage.querySelector('.calm-air');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:false,powerPreference:'high-performance'});
   if(!gl){orbit.classList.add('flat');return;}
-  orbit.classList.add(still?'dive-still':'dive-on');
+  orbit.classList.add(still?'calm-still':'calm-on');
 
-  /* N screens fill the tunnel's circumference; twice as many cover the planet */
-  var N=58,COLS=N*2,CELL=.168,DZ=.13,R=N*CELL/(2*Math.PI),PLANET=6.6;
-  var ROWS=innerWidth<700?150:190,FAR=ROWS*DZ*.86;
+  /* PLANET is how round it is. You start HIGH above it and fly down to LOW; the
+     nearer you get, the wider its edge opens. DROP is how quickly you come down. */
+  var N=66,COLS=N*2,CELL=.168,DZ=.13,PLANET=18,HIGH=1.95,LOW=.42,DROP=3.1,DIM=.66;
+  var ROWS=88,FAR=40;
 
   /* where a point of the sheet sits in space: x across it, z along it */
   var SURF=`
@@ -55,7 +53,7 @@ void main(){
   float river=1.-smoothstep(.25,.75,abs(x-px));
   float lit=max(step(lt,.15),step(lt,river*.85));
   float hw=CELL*mix(.30,.50,rs1);
-  if(big<.10){hw=CELL*mix(.75,1.15,rs1);lift+=.6;}
+  if(big<.10){hw=CELL*mix(.50,.60,rs1);lift+=.6;}
   hw*=mix(1.,1.3,uM);
   float shape=rnd(s),hh=hw*.5625,first=18.,many=6.;
   if(shape<.60){hh=hw*1.08;hw=hh*.5625;first=0.;many=12.;}
@@ -74,7 +72,7 @@ void main(){
   vec2 c=q*(vec2(hw,hh)+g);
   vec3 W=P+rt*c.x+up*c.y;
   float zmax=float(ROWS)*DZ;
-  float fade=mix(smoothstep(.0,mix(.13,.02,smoothstep(.06,.3,uM)),face),1.,deep)*smoothstep(.25,.95,P.z)*(1.-smoothstep(zmax*.72,zmax*.97,z));
+  float fade=mix(smoothstep(.0,mix(.13,.02,smoothstep(.06,.3,uM)),face),1.,deep)*smoothstep(.10,.42,P.z/uH)*(1.-smoothstep(zmax*.72,zmax*.97,z));
   if(uK>0.)fade*=1.-step(3.14159265,abs(a));
   fade*=1.-smoothstep(float(N)*CELL*.8,float(N)*CELL,abs(x))*step(uK,1./(float(N)*CELL/3.14159)*.98);
   /* each screen changes picture every so often, with a short flare */
@@ -90,23 +88,21 @@ void main(){
 }`;
   var FS=`#version 300 es
 precision highp float;precision highp sampler2DArray;
-uniform sampler2DArray uTex;uniform float uTexOn,uDim,uFoot;uniform vec2 uRes;
+uniform sampler2DArray uTex;uniform float uTexOn,uDim,uFoot,uSharp;uniform vec2 uRes;
 in vec2 vP;flat in vec2 vS;flat in vec4 vA;flat in float vPx;flat in float vFar;out vec4 o;
 void main(){
   float m=min(vS.x,vS.y),r=m*.09;vec2 e=abs(vP)-vS+r;
   float d=length(max(e,0.))+min(max(e.x,e.y),0.)-r,aa=max(fwidth(d),1e-5);
   float in_=clamp(.5-d/aa,0.,1.);
   vec2 uv=vP/vS*.5+.5;uv.y=1.-uv.y;
-  /* close up, the picture breaks into the dots of a real display */
-  float led=smoothstep(3.,5.,vPx/170.);vec2 gd=floor(vS/max(vS.x,vS.y)*170.+.5);
-  vec2 cell=(floor(uv*gd)+.5)/gd;
-  float L=mix(texture(uTex,vec3(uv,vA.y)).r,texture(uTex,vec3(cell,vA.y)).r,led);
-  vec2 f=fract(uv*gd)-.5;L*=mix(1.,1.25*(1.-smoothstep(.3,.55,length(f))),led);
+  float L=texture(uTex,vec3(uv,vA.y)).r;
   L=mix(.22+.25*uv.y,L,uTexOn);
   vec3 on=mix(vec3(.004,.05,.075),vec3(.03,.66,.80),smoothstep(0.,.72,L));on=mix(on,vec3(.80,.99,1.),smoothstep(.62,1.,L)*.8);
   vec3 off=mix(vec3(.010,.017,.026),vec3(.27,.40,.50),L*L*.9+L*.1);
   vec3 c=mix(off,on,vA.x);
   c+=vec3(.12,.5,.56)*vA.w*(.25+.5*L);
+  /* the ones right under you are quieter than the ones ahead */
+  c*=mix(1.,.55,smoothstep(110.,380.,vPx/uSharp));
   float w=max(m*.03,aa*.75);
   float line=in_*(1.-smoothstep(w,w+aa,-d));
   c=mix(c,mix(vec3(.14,.34,.42),vec3(.45,.96,1.),vA.x),line*mix(.75,1.,vA.x));
@@ -116,22 +112,6 @@ void main(){
   float k=vA.z*uDim*mix(1.,smoothstep(0.,.3,gl_FragCoord.y/uRes.y),uFoot);
   o=vec4(col*k,in_*k);
 }`;
-  var BV=`#version 300 es
-void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`;
-  /* the light at the tunnel's end */
-  var BF=`#version 300 es
-precision highp float;uniform vec2 uRes;uniform vec2 uCore;uniform float uF,uEye,uM,uDim,uFoot,uDip,uHaze;out vec4 o;
-void main(){
-  vec2 p=gl_FragCoord.xy-uRes*.5;p.y-=uEye*uRes.y*.5;
-  float q=length(p/uF-uCore);
-  /* a soft glow behind the edge while the sides are rising */
-  float haze=exp(-length(p/uF*vec2(.8,1.25)+vec2(0.,1.25*uDip))*5.)*.30*uHaze;
-  float core=(exp(-q*12.)*.7+exp(-q*3.4)*.26)*uM;
-  vec3 c=vec3(.09,.70,.84)*(core+haze)+vec3(.7,1.,1.)*exp(-q*34.)*.55*uM;
-  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
-  o=vec4(max(c,0.)*uDim*mix(1.,smoothstep(0.,.3,gl_FragCoord.y/uRes.y),uFoot),0.);
-}`;
-
   /* the light along the edge of the surface: a ribbon that follows whatever
      shape the edge has, down over the planet, up round the sides, and at last a
      ring at the far end of the tunnel */
@@ -191,13 +171,13 @@ void main(){
     var p=gl.createProgram();
     [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(a){var s=gl.createShader(a[0]);gl.shaderSource(s,a[1]);gl.compileShader(s);gl.attachShader(p,s);p.log=(p.log||'')+(gl.getShaderInfoLog(s)||'');});
     gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw new Error('dive: '+p.log+gl.getProgramInfoLog(p));
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw new Error('calm: '+p.log+gl.getProgramInfoLog(p));
     var u={};for(var i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)||0;i<n;i++){var nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm);}
     return{p:p,u:u};
   }
-  var A,B,L,tex,texOn=0,pic=null;
+  var A,L,tex,texOn=0,pic=null;
   function init(){
-    A=prog(VS,FS);B=prog(BV,BF);L=prog(LV,LF);gl.bindVertexArray(gl.createVertexArray());
+    A=prog(VS,FS);L=prog(LV,LF);gl.bindVertexArray(gl.createVertexArray());
     tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,tex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.R8,1,1,24,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(24));
     gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -226,34 +206,34 @@ void main(){
   var w=1,h=1,top0=0,crest=0,len=1,q=1,cut=1,was=0,s=-1,t0=performance.now(),last=0,raf=0,seen=true,dirty=true,slow=0,n=0;
   function size(){
     w=stage.clientWidth;h=stage.clientHeight||innerHeight;
-    var o=orbit.getBoundingClientRect(),b=belt.getBoundingClientRect();
-    top0=o.top+scrollY;crest=b.top-o.top+parseFloat(getComputedStyle(belt).getPropertyValue('--hz'));
+    var o=orbit.getBoundingClientRect(),b=sec.getBoundingClientRect();
+    top0=o.top+scrollY;crest=b.top-o.top+parseFloat(getComputedStyle(sec).getPropertyValue('--hz'));
     len=Math.max(1,o.height-h);fit();
   }
   /* sharp on every screen, but never more than about 4.5 million pixels */
-  function fit(){q=Math.min(devicePixelRatio||1,2,Math.sqrt(4.5e6/(w*h)))*cut;cv.width=Math.round(w*q);cv.height=Math.round(h*q);dirty=true;}
+  function fit(){q=Math.min(devicePixelRatio||1,2,Math.sqrt(4.5e6/(w*h)))*cut;var W=Math.round(w*q),H=Math.round(h*q);dirty=true;
+    /* a new size wipes the picture, so draw it again before the gap can be seen */
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;if(s>=0)draw(still?t0:performance.now());}}
   function mix(a,b,t){return a+(b-a)*t;}
   function ease(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 
+  var glide=0,gone=t0;
   function draw(now){
-    var y=s*h,t=(now-t0)/1000,m=ease(.1,1.05,s);
-    var k=mix(-1/PLANET,1/R,m),kz=mix(1/PLANET,0,Math.min(1,m*2.2));
-    var cam=mix(1.15,R,m)-.38*Math.sin(Math.PI*Math.min(1,m*1.25))*(1-m);
-    var f=Math.max(w*.47,(still?innerHeight:h)*.52),dip=Math.acos(1/(1+kz*cam));   /* how far the planet's edge sits below eye level */
-    var eye=mix(crest-y-f*Math.tan(dip),h*.5,ease(.0,.85,s));
-    var trav=s*4.2+Math.max(0,s-.7)*Math.max(0,s-.7)*4+t*.16;
-    var dim=1-ease(.78,1.0,(s*h)/len)*.72;
-    /* the tunnel bends a little, and its far end carries the light with it */
-    var cx=m*Math.sin(trav*.05+.6)*.26,cy=m*Math.cos(trav*.037)*.12;
+    var y=s*h,t=(now-t0)/1000,m=0,k=-1/PLANET,kz=1/PLANET,cx=0,cy=0;
+    /* fall quickly at first, then level out just above the surface */
+    var cam=LOW+(HIGH-LOW)*Math.exp(-s*DROP),down=(HIGH-cam)/(HIGH-LOW);
+    var f=Math.max(w*.47,Math.min(w*.6,innerHeight*.52))*(1+.95*down),dip=Math.acos(1/(1+kz*cam));
+    /* the edge climbs out of the top of the screen and the ground fills the view */
+    var eye=crest-y*.9-f*Math.tan(dip);
+    /* going forward while going down is what makes it feel like flying in */
+    glide+=Math.min(.1,Math.max(0,(now-gone)/1000))*.04*cam;gone=now;   /* a slow drift, slower near the ground */
+    var trav=(HIGH-cam)*1.9+s*1.5+glide,p=y/len,dim=DIM*(1-ease(.62,1.02,p)*.8),foot=ease(.45,.8,p);
+    if(air)air.style.setProperty('--air',(ease(.12,.5,s)*(1-ease(.55,1.15,s))).toFixed(3));
     gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);
-    var ey=1-2*eye/h,foot=still?1:ease(.5,.85,(s*h)/len);   /* foot: the bottom fades out only near the end */
-    gl.useProgram(B.p);
-    gl.uniform2f(B.u.uRes,cv.width,cv.height);gl.uniform1f(B.u.uF,f*q);gl.uniform1f(B.u.uEye,ey);
-    gl.uniform1f(B.u.uM,ease(.5,1,m));gl.uniform1f(B.u.uDim,dim);gl.uniform1f(B.u.uFoot,foot);gl.uniform1f(B.u.uDip,Math.tan(dip));gl.uniform1f(B.u.uHaze,ease(-.07,.05,k)*(1-ease(.55,.9,m)));gl.uniform2f(B.u.uCore,cx,cy);
-    gl.drawArrays(gl.TRIANGLES,0,3);
+    var ey=1-2*eye/h;
     gl.useProgram(A.p);var u=A.u;
     gl.uniform2f(u.uRes,cv.width,cv.height);gl.uniform1f(u.uF,f*q);gl.uniform1f(u.uEye,ey);gl.uniform1f(u.uK,k);gl.uniform1f(u.uKz,kz);
-    gl.uniform1f(u.uH,cam);gl.uniform2f(u.uCore,cx,cy);gl.uniform1f(u.uTrav,trav);gl.uniform1f(u.uT,t);gl.uniform1f(u.uM,m);gl.uniform1f(u.uTexOn,texOn);gl.uniform1f(u.uDim,dim);
+    gl.uniform1f(u.uH,cam);gl.uniform2f(u.uCore,cx,cy);gl.uniform1f(u.uTrav,trav);gl.uniform1f(u.uT,t);gl.uniform1f(u.uM,m);gl.uniform1f(u.uTexOn,texOn);gl.uniform1f(u.uSharp,q);gl.uniform1f(u.uDim,dim);
     gl.uniform1f(u.uFoot,foot);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,COLS*ROWS);
     gl.useProgram(L.p);var v=L.u;                 /* the light goes over the screens, like an atmosphere */
@@ -286,7 +266,7 @@ void main(){
   function resized(){size();go();}
   function go(){if(!raf&&seen&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(step);}}
 
-  try{init();}catch(e){orbit.classList.remove('dive-on','dive-still');orbit.classList.add('flat');if(window.console)console.warn(e);return;}
+  try{init();}catch(e){if(window.console)console.warn(e);orbit.classList.remove('calm-on','calm-still');orbit.classList.add('flat');return;}
   size();
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();seen=false;});
   cv.addEventListener('webglcontextrestored',function(){init();seen=dirty=true;go();});
@@ -296,7 +276,7 @@ void main(){
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting&&!gl.isContextLost();go();}).observe(stage);
   go();requestAnimationFrame(function(){stage.classList.add('on');});
 }
-dive();
+planet();
 /* Shopify's theme editor swaps the section's HTML when you edit it */
-document.addEventListener('shopify:section:load',function(e){if(e.target.querySelector('.dive-stage'))dive();});
+document.addEventListener('shopify:section:load',function(e){if(e.target.querySelector('.calm-stage'))planet();});
 })();
