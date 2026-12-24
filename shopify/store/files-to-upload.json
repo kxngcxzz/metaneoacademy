@@ -1,6 +1,10 @@
 {
   "files_to_upload": [
     "3-gap-diagnostic.pdf",
+    "HERE.pdf",
+    "book3d-ai-animation-240.webp",
+    "book3d-ai-animation-480.webp",
+    "book3d-ai-animation-760.webp",
     "book3d-algorithm-240.webp",
     "book3d-algorithm-480.webp",
     "book3d-algorithm-760.webp",
@@ -41,6 +45,7 @@
     "reel-chip.mp4",
     "reel-chip.webp",
     "screens-atlas.webp",
+    "share-ai-animation.jpg",
     "social-media-monetisation-2026.pdf"
   ]
 }

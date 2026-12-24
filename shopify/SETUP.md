@@ -39,7 +39,7 @@ Selling in dollars needs Shopify Payments turned on (step 10).
 against £59.97) and the three guides (£19.99 each), marked as not needing shipping.
 Do this before the domain moves: the cover images are read from metaneoacademy.com at import.
 
-Then give the three guides their own page design. Open each product, and in **Theme template**
+Then give the guides their own page design. Open each product, and in **Theme template**
 on the right choose:
 
 | Product | Theme template |
@@ -47,6 +47,7 @@ on the right choose:
 | The Algorithm Decoded | `algorithm` |
 | The Social Media Game Strategy | `game-strategy` |
 | The Content Engine Playbook | `content-engine` |
+| The AI Animation Method | `ai-animation` |
 
 The Series keeps the default template. (Templates only appear once the theme is published, or
 set them right after step 9.)
@@ -56,6 +57,7 @@ The store uses the **Pendora Downloads** app (Apps → Pendora Downloads). Use o
 or buyers can get two emails. Attach:
 
 - each guide: its PDF
+- The AI Animation Method: three files, the PDF (the copy with clickable contents), the AI Animation Starter Pack zip and the AI Animation Maker skill
 - the Series: the three guide PDFs, Social Media Monetisation 2026, and the Creator Bonus Pack files
 
 The store says buyers get a download link on the order confirmation page and by email, so check
@@ -64,7 +66,7 @@ The site does not promise free updates to guides (removed December 2026).
 
 ## 6. The guides collection
 **Products → Collections → Create collection**: title `Guides`, type **Automated**, condition
-"Product tag is equal to guide" **or** "bundle" (or add the four products by hand).
+"Product tag is equal to guide" **or** "bundle" (or add the five products by hand).
 Check the URL handle is `guides`, then choose Theme template **guides**. This is the library page
 (the old ebooks.html), at `/collections/guides`.
 

@@ -172,6 +172,14 @@ html.js .in-name{display:none}
 .rl-t{display:block;margin-top:16px;font-weight:700;font-size:16px;line-height:1.35;color:var(--ink);text-align:center;text-wrap:balance}
 .rl-g{display:block;margin-top:4px;font-size:13.5px;color:var(--muted);text-align:center}
 .reels .outlink{margin-top:44px}
+/* under the reels: the guide that shows how they are made */
+.mkr{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;max-width:780px;margin:56px auto 0;padding:30px 36px;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(135deg,rgba(98,184,244,.08),rgba(233,186,72,.05))}
+.mkr h3{font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.15;margin-bottom:10px}
+.mkr p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.mkr-row{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.mkr-row b{color:var(--ink)}
+.mkr img{display:block;width:100%;height:auto}
+@media(max-width:620px){.mkr{grid-template-columns:1fr;gap:20px;padding:26px 22px;text-align:center}.mkr-pic{width:120px;margin:0 auto}.mkr-row{justify-content:center}}
 .lesson.tall .lesson-box{width:min(100%,calc((100vh - 190px) * .5625 + 22px));width:min(100%,calc((100dvh - 190px) * .5625 + 22px));min-width:min(100%,240px);margin:0 auto}
 .lesson.tall .iphone-screen{aspect-ratio:9/16}
 .lesson.tall .iphone .island{left:50%;top:12px;width:78px;height:22px;margin:0 0 0 -39px}
@@ -285,6 +293,7 @@ html.js .in-name{display:none}
 .mlist li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
 .mlist .mt{font-size:16px;font-weight:700;color:var(--ink)}
 .mlist .ms{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.mlist .ms a{color:var(--cyan)}
 .mlist .ms b{font-weight:600;color:var(--cyan)}
 .mlist li.soon .mt{color:var(--muted)}
 .mlist li.soon .ms b{color:var(--faint)}
