@@ -65,7 +65,7 @@ both with a test order. The privacy policy names Pendora; change it there if the
 The site does not promise free updates to guides (removed December 2026).
 
 ## 6. The guides collection
-**Products → Collections → Create collection**: title `Guides`, type **Automated**, condition
+**Products → Collections → Create collection**: title `Databases`, type **Automated**, condition
 "Product tag is equal to guide" **or** "bundle" (or add the five products by hand).
 Check the URL handle is `guides`, then choose Theme template **guides**. This is the library page
 (the old ebooks.html), at `/collections/guides`.
@@ -78,8 +78,8 @@ must match:
 | --- | --- | --- |
 | Mission | `mission` | `mission` |
 | Legal | `legal` | `legal` |
-| Free guide | `free-guide` | `free-guide` |
-| Your free guide | `free-guide-download` | `free-guide-download` |
+| Free database | `free-guide` | `free-guide` |
+| Your free database | `free-guide-download` | `free-guide-download` |
 
 The page text comes from the theme, so the content box can stay empty.
 **Read the Legal page before launch.** I swapped Whop for Shopify as the payment processor and

@@ -548,7 +548,7 @@ document.addEventListener('submit',e=>{
       '<form novalidate><label for="ntf-email">Your email address</label><input type="email" id="ntf-email" name="EMAIL" placeholder="your@email.com" autocomplete="email" required aria-describedby="ntf-e">'+
       '<button class="btn btn-cyan" type="submit">Get notified</button><p class="ntf-e" id="ntf-e" role="alert" hidden></p>'+
       '<p class="ntf-n">You’ll join our email list. Unsubscribe any time.</p></form>'+
-      '<a class="btn btn-ghost ntf-free" href="free.html" hidden>Read the free guide while you wait</a></div>';
+      '<a class="btn btn-ghost ntf-free" href="free.html" hidden>Read the free database while you wait</a></div>';
     document.body.appendChild(dlg);
     $('.ntf-x').addEventListener('click',function(){dlg.close();});
     dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});

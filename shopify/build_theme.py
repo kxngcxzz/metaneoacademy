@@ -45,11 +45,11 @@ ASSET_RE = r'[\w.-]+\.(?:webp|png|jpe?g|svg|gif|mp4|pdf)'
 
 # key -> (source page, template file, section name, label)
 PAGES = {
-    'library':  ('ebooks.html', 'collection.guides', 'main-library', 'Guides library'),
+    'library':  ('ebooks.html', 'collection.guides', 'main-library', 'All databases'),
     'mission':  ('mission.html', 'page.mission', 'main-mission', 'Mission'),
     'legal':    ('policies.html', 'page.legal', 'main-legal', 'Legal'),
-    'free':     ('free.html', 'page.free-guide', 'main-free-guide', 'Free guide'),
-    'download': ('thank-you.html', 'page.free-guide-download', 'main-free-download', 'Free guide download'),
+    'free':     ('free.html', 'page.free-guide', 'main-free-guide', 'Free database'),
+    'download': ('thank-you.html', 'page.free-guide-download', 'main-free-download', 'Free database download'),
     'notfound': ('404.html', '404', 'main-404', '404'),
     'algorithm': ('book.html', 'product.algorithm', 'main-book-algorithm', 'Book: Algorithm'),
     'strategy': ('book-game-strategy.html', 'product.game-strategy', 'main-book-strategy', 'Book: Game Strategy'),
@@ -61,8 +61,8 @@ TEXT = [
     ('Secure checkout on Whop', 'Secure checkout by Shopify'),
     ('Secure checkout via Whop', 'Secure checkout by Shopify'),
     ('Why do I pay through Whop?', 'How do checkout and delivery work?'),
-    ('Whop handles the payment, the VAT and the file delivery, and keeps your guides in one library so you can download them again on any device. This site never sees your card details. The reviews on this page are from verified buyers on Whop.',
-     'Checkout is run by Shopify, so this site never sees your card details. As soon as your payment goes through, your download link appears on the order confirmation page and is sent to your email. The reviews on this page are from verified buyers on Whop, where the guides were first sold.'),
+    ('Whop handles the payment, the VAT and the file delivery, and keeps your databases in one library so you can download them again on any device. This site never sees your card details. The reviews on this page are from verified buyers on Whop.',
+     'Checkout is run by Shopify, so this site never sees your card details. As soon as your payment goes through, your download link appears on the order confirmation page and is sent to your email. The reviews on this page are from verified buyers on Whop, where the databases were first sold.'),
     ('open your Whop orders or message', 'email hello@metaneoacademy.com or message'),
     ('target="_blank" rel="noopener">your Whop orders</a>', '>email us</a>'),
     ('open <a href="mailto:', '<a href="mailto:'),
@@ -82,7 +82,7 @@ TEXT = [
 ANIMATION = 'The AI Animation Method'
 ONLY_HERE = [
     ('On sale soon, when our new shop opens. Leave your email and we’ll tell you.', 'Secure checkout by Shopify. Instant download.'),
-    ('First guide on sale soon, more loading', 'One guide on sale, more loading'),
+    ('First one on sale soon, more loading', 'One on sale, more loading'),
     ('How to make videos without filming. On sale soon.', 'How to make videos without filming.'),
     ('is £39.99, on sale soon.', 'is £39.99.'),
     ('<b>£39.99</b> · On sale soon', '<b>£39.99</b> · One-time payment'),
@@ -95,7 +95,7 @@ def sell_animation(s):
     def buy(m):
         cls, cta = m.group(1), m.group(2)
         return ('<a href="{%% render \'buy-url\', handle: \'%s\' %%}" class="%s" data-sku="animation" data-cta="%s">%s</a>'
-                % (H['animation'], cls, cta, 'Buy now' if 'ani-btn' in cls else 'Buy the guide'))
+                % (H['animation'], cls, cta, 'Buy now' if 'ani-btn' in cls else 'Buy the database'))
     s = re.sub(r'<button type="button" class="([^"]*)" data-notify="%s" data-cta="([^"]*)">Get notified</button>' % ANIMATION, buy, s)
     for a, c in ONLY_HERE:
         if a in s:
@@ -278,8 +278,8 @@ def main():
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
     names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'mission', 'honest', 'free', 'close']
-    labels = ['Hero', 'Subjects', 'The social media guides', 'Look inside', 'The Series', 'The AI guides', 'Reels', 'Reviews', "Don't buy these if", 'FAQ',
-              'Why Meta Neo exists', 'Why pay', 'Free guide', 'Close']
+    labels = ['Hero', 'Subjects', 'Social media databases', 'Look inside', 'The Series', 'AI databases', 'Reels', 'Reviews', "Don't buy these if", 'FAQ',
+              'Why Meta Neo exists', 'Why pay', 'Free database', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
     for i, (n, label, chunk) in enumerate(zip(names, labels, chunks)):

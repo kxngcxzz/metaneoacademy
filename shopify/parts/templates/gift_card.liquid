@@ -13,7 +13,7 @@
   <h1>{{ gift_card.balance | money }} gift card</h1>
   <p>Code: <b>{{ gift_card.code | format_code }}</b></p>
   {%- if gift_card.expired %}<p>This gift card has expired.</p>{% endif -%}
-  <a href="{{ shop.url }}" class="btn btn-amber">Shop the guides</a>
+  <a href="{{ shop.url }}" class="btn btn-amber">Shop the databases</a>
 </div></main>
 </body>
 </html>
