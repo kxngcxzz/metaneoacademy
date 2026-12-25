@@ -390,9 +390,8 @@ html.js .in-name{display:none}
 .gc-note{margin-top:24px;text-align:center;color:var(--muted);font-size:15.5px;line-height:1.6}
 .gc-note a{color:var(--cyan);font-weight:600;white-space:nowrap}
 .gc-more{font-size:22px;margin:44px 0 18px}
-.gc-three{grid-template-columns:repeat(3,1fr)}
-@media(max-width:1080px){.gc-grid{grid-template-columns:repeat(2,1fr)}.gc-three{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.gc-three{grid-template-columns:repeat(2,1fr)}.gc-three>:nth-child(3){grid-column:1/-1}}
+.gc-two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1080px){.gc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){
   .gc-grid{gap:10px}
   .gc{--w:104px;padding:0 13px 14px;border-radius:15px}
