@@ -532,8 +532,8 @@ html:not(.js) .quiz{display:none}
    in .globe is only for browsers without JavaScript or WebGL2 (.flat). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .orbit{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
-.globe{position:absolute;z-index:-1;inset:0;display:grid;place-items:center;pointer-events:none}
-.globe img{display:block;max-width:none;width:min(1080px,126vw);height:auto;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent);mask-image:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent)}
+.globe{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.globe img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;width:min(1080px,126vw,118vh);height:auto;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent);mask-image:radial-gradient(50% 50% at 50% 50%,#000 72%,transparent)}
 .js .orbit:not(.flat) .globe{display:none}
 .calm,.calm-run{display:none}
 .calm-on .calm,.calm-still .calm{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
