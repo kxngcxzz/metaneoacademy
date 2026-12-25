@@ -9,16 +9,16 @@
         {%- endfor -%}
       {%- else -%}
 
-      <a href="{{ routes.collections_url }}/guides#social">Social media guides</a>
-      <a href="{{ routes.collections_url }}/guides#ai">AI guides</a>
-      <a href="/pages/free-guide"{% if page_key == 'free' %} aria-current="page"{% endif %}>Free guide</a>
+      <a href="{{ routes.collections_url }}/guides#social">Social media</a>
+      <a href="{{ routes.collections_url }}/guides#ai">AI</a>
+      <a href="/pages/free-guide"{% if page_key == 'free' %} aria-current="page"{% endif %}>Free database</a>
       <a href="/blogs/articles"{% if page_key == 'blog' or page_key == 'article' %} aria-current="page"{% endif %}>Articles</a>
       <a href="/pages/mission"{% if page_key == 'mission' %} aria-current="page"{% endif %}>Mission</a>
       {%- endif -%}
       {%- if template.name == 'product' and product.handle != 'meta-neo-series' and product.available %}
       <a href="{% render 'buy-url', handle: product.handle %}" class="btn btn-cyan nav-cta" data-checkout="{{ product.price | divided_by: 100.0 }}">Buy for <b>{{ product.price | money }}</b></a>
       {%- else %}
-      <a href="{{ routes.collections_url }}/guides" class="btn btn-cyan nav-cta" data-cta="nav">All guides</a>
+      <a href="{{ routes.collections_url }}/guides" class="btn btn-cyan nav-cta" data-cta="nav">All databases</a>
       {%- endif %}
     </nav>
     {%- render 'currency-switch', id: 'cur-switch-header' %}
@@ -34,7 +34,7 @@
   "name": "Header",
   "class": "header-wrap",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the built-in menu: Social media guides, AI guides, Free guide, Articles, Mission." }
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Leave empty to use the built-in menu: Social media, AI, Free database, Articles, Mission." }
   ],
   "enabled_on": { "groups": ["header"] }
 }

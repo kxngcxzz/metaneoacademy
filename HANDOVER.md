@@ -198,3 +198,10 @@ the site's main button. A new guide goes in three places: the `#gc-grid` cards a
 `ebooks.html`, the matching section on `index.html`, and the list on `mission.html`. The moving row of books
 under the hero is separate (`.belt-track` in `index.html`). Drawn "Loading…" covers are `.rs-cover` in
 `features.css` and scale from `--w`.
+
+**The products are called databases (25 December 2026).** The owner's choice, aimed at entrepreneurs who want
+to start building. Write "database", one word. Every product is a PDF, so say PDF near the point of sale; the
+FAQ "What is a Meta Neo database?" and the licence section of `policies.html` define the word. The word "guide"
+stays in: the customer review, "Viral Carousel Guide" (a bonus file's name), the covers and PDFs, page addresses
+(`/collections/guides`, `/pages/free-guide`), the Shopify product tag `guide`, and analytics event names.
+"Book 1, 2, 3" is now "Part 1, 2, 3", as on the covers.

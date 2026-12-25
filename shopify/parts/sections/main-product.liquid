@@ -11,7 +11,7 @@
       {%- endif -%}
     </div>
     <div class="gen-info">
-      <span class="eyebrow">{{ product.type | default: 'Guide' }}</span>
+      <span class="eyebrow">{{ product.type | default: 'Database' }}</span>
       <h1>{{ product.title }}</h1>
       {%- if product.available %}
       <div class="gen-price"><span class="now">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</div>
