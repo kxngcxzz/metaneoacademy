@@ -205,3 +205,8 @@ FAQ "What is a Meta Neo database?" and the licence section of `policies.html` de
 stays in: the customer review, "Viral Carousel Guide" (a bonus file's name), the covers and PDFs, page addresses
 (`/collections/guides`, `/pages/free-guide`), the Shopify product tag `guide`, and analytics event names.
 "Book 1, 2, 3" is now "Part 1, 2, 3", as on the covers.
+
+**The lessons on the mission page (25 December 2026).** Seven upright phones in a row that moves on its own
+(`.belt` in `features.css`, shared with the books on the home page). Write each phone once: `signal.js` adds the
+second set. The clips that play in the phones are the silent 12-second `reel-*-peek.mp4` files (432 by 768).
+Browsers block sound until someone presses, so the full video with sound opens on a press.

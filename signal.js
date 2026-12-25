@@ -489,8 +489,20 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.in-play,.lesson .iphone')) e.preventDefault();});
 })();
 
+/* ---- a moving row written once in the page: this adds the second set that lets it
+   go round. The copies are hidden from screen readers and the Tab key. ---- */
+(function(){
+  var belt=document.querySelector('.belt.rolls');
+  if(!belt||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var track=belt.querySelector('.belt-track');
+  [].slice.call(track.children).forEach(function(a){
+    var b=a.cloneNode(true); b.setAttribute('aria-hidden','true'); b.tabIndex=-1; track.appendChild(b);
+  });
+  belt.classList.remove('rolls');
+})();
+
 /* ---- reels: a short silent preview plays under the mouse. On a touch screen it
-   plays for the reel in view. Nothing loads before that, and never when someone
+   plays for the reel in view, and in a moving row every reel in view plays. Nothing loads before that, and never when someone
    has asked for less motion or is saving data. ---- */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('[data-preview]')); if(!cards.length) return;
@@ -509,15 +521,24 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(v.readyState>2) v.classList.add('on');
   }
   function stop(a){a._want=false; if(a._peek){a._peek.classList.remove('on');a._peek.pause();}}
-  if(matchMedia('(hover:hover)').matches) cards.forEach(function(a){
+  var hover=matchMedia('(hover:hover)').matches, belt=document.querySelector('.belt'), dlg=document.getElementById('lesson');
+  function moving(a){return !!a.closest('.belt');}
+  /* In a moving row: play what is in view, unless the row is paused or a full video is open. */
+  function sync(a){a._in&&!belt.classList.contains('still')&&!(dlg&&dlg.open)?play(a):stop(a);}
+  function syncAll(){cards.filter(moving).forEach(sync);}
+  if(hover) cards.forEach(function(a){
+    if(moving(a)) return;
     a.addEventListener('mouseenter',function(){play(a);}); a.addEventListener('mouseleave',function(){stop(a);});
     a.addEventListener('focus',function(){play(a);}); a.addEventListener('blur',function(){stop(a);});
     a.addEventListener('click',function(){stop(a);});
   });
-  else if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target);});},{threshold:.85});
-    cards.forEach(function(a){io.observe(a);});
-  }
+  if(!('IntersectionObserver' in window)) return;
+  var one=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target);});},{threshold:.85});
+  var row=new IntersectionObserver(function(es){es.forEach(function(e){e.target._in=e.isIntersecting;sync(e.target);});},{threshold:.4});
+  cards.forEach(function(a){moving(a)?row.observe(a):hover||one.observe(a);});
+  if(dlg&&cards.some(moving)){new MutationObserver(syncAll).observe(dlg,{attributes:true,attributeFilter:['open']});}
+  var btn=document.querySelector('.belt-stop');
+  if(btn) btn.addEventListener('click',function(){btn.textContent=belt.classList.toggle('still')?'Play':'Pause';syncAll();});
 })();
 
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */

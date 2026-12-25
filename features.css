@@ -330,6 +330,40 @@ html.js .in-name{display:none}
 .ntf [hidden]{display:none}
 @media(max-width:620px){.ntf-box{padding:30px 22px 24px}.ntf h2{font-size:23px}.mlist li.soon .ms{display:flex;align-items:center;gap:.3em;width:100%}.nbtn{padding:11px 16px}.mlist .nbtn{margin-left:auto}}
 
+/* ---- a row that moves on its own: the books on the home page, the lessons on the
+   mission page. signal.js adds dragging. ---- */
+.belt{position:relative;width:100%;max-width:1500px;margin:14px auto 0;padding:44px 0 46px;overflow:hidden;overflow:clip;touch-action:pan-y;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.belt-track{display:flex;align-items:flex-end;width:max-content;animation:belt 54s linear infinite;will-change:transform}
+@keyframes belt{to{transform:translate3d(-50%,0,0)}}
+/* .wait: signal.js holds the row still until you can see it, so it opens on Books 1 to 3 */
+.belt.held .belt-track,.belt.wait .belt-track{animation-play-state:paused}
+.belt.flip .belt-item[aria-hidden]{order:-1}
+@media(hover:hover){.belt:hover .belt-track{animation-play-state:paused}}
+.belt-item{flex:0 0 var(--w);margin-right:var(--gap);display:flex;align-items:flex-end;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.belt-item:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:6px}
+@media(max-width:620px){
+  .belt{padding:30px 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .belt-track{animation-duration:40s}
+}
+@media(prefers-reduced-motion:reduce){
+  .belt{overflow-x:auto;touch-action:auto}
+  .belt-track{animation:none;padding:0 26%}
+  .belt-item[aria-hidden]{display:none}
+}
+/* .rolls: one set, swiped by hand. signal.js adds the second set and takes the class
+   away. It stays without JavaScript, or when someone has asked for less motion. */
+.belt.rolls{overflow-x:auto;touch-action:auto}
+.belt.rolls .belt-track{animation:none;padding:0 26px}
+.belt.still .belt-track,body:has(dialog[open]) .belt-track{animation-play-state:paused}
+.rl-belt{--w:270px;--gap:24px;max-width:1700px;margin-top:22px;padding:14px 0 8px}
+.rl-belt .belt-track{align-items:flex-start}
+.rl-belt .rl-card{display:block;margin-top:0}
+.belt-stop{display:block;margin:20px auto 0;padding:9px 18px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.04);color:var(--ink);font:500 13.5px/1.2 'Geist',system-ui,sans-serif;cursor:pointer}
+.belt-stop:hover{border-color:var(--cyan)}
+.belt.rolls+.belt-stop{display:none}
+@media(max-width:620px){.rl-belt{--w:min(62vw,250px);--gap:16px}}
+
 /* ---- drawn covers for guides that aren't out yet (home page and The Guides).
    Everything scales from --w, the width of the cover. */
 .gc,.gap-soon{--w:150px}

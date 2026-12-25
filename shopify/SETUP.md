@@ -18,7 +18,8 @@ names exactly (the theme finds them by name):
 - `lesson-ce-ch01.mp4`, `lesson-ce-ch02.mp4`, `lesson-ce-ch03.mp4`
 - `lesson-gs-ch01-3d.mp4`, `lesson-gs-ch03.mp4`
 - `reel-camera.mp4`, `reel-automation.mp4`, `reel-agent.mp4`, `reel-chip.mp4`
-- the four silent previews: `reel-camera-peek.mp4`, `reel-automation-peek.mp4`, `reel-agent-peek.mp4`, `reel-chip-peek.mp4`
+- the seven silent previews: `reel-camera-peek.mp4`, `reel-automation-peek.mp4`, `reel-agent-peek.mp4`, `reel-chip-peek.mp4`,
+  `reel-players-peek.mp4`, `reel-engine-peek.mp4`, `reel-after-post-peek.mp4`
 - the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `lesson-gs-ch01-3d-poster.webp`
 - `social-media-monetisation-2026.pdf`, `3-gap-diagnostic.pdf` (the free guide and its diagnostic)
 
