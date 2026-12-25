@@ -353,7 +353,7 @@ html.js .in-name{display:none}
 }
 /* .rolls: one set, swiped by hand. signal.js adds the second set and takes the class
    away. It stays without JavaScript, or when someone has asked for less motion. */
-.belt.rolls{overflow-x:auto;touch-action:auto}
+.belt.rolls{overflow-x:auto;touch-action:auto;-webkit-mask-image:none;mask-image:none}
 .belt.rolls .belt-track{animation:none;padding:0 26px}
 .belt.still .belt-track,body:has(dialog[open]) .belt-track{animation-play-state:paused}
 .rl-belt{--w:270px;--gap:24px;max-width:1700px;margin-top:22px;padding:14px 0 8px}
