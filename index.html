@@ -518,7 +518,8 @@ html:not(.js) .quiz{display:none}
 @media(min-width:900px){
   .brand-hero{padding-top:clamp(84px,10.6vh,112px);padding-top:clamp(84px,10.6svh,112px)}
   .brand-hero .wrap{max-width:1320px}
-  .brand-hero .bh-mark{font-size:clamp(64px,min(8.1vw,17vh),148px);font-size:clamp(64px,min(8.1vw,17svh),148px);white-space:nowrap}
+  .brand-hero .bh-mark{font-size:clamp(64px,min(8.1vw,17vh),148px);font-size:clamp(64px,min(8.1vw,17svh),148px);white-space:nowrap;
+    margin-left:calc(50% - 50vw + 28px);margin-right:calc(50% - 50vw + 28px)} /* as wide as the window: the letters are only painted inside this box */
   .brand-hero .sub{margin-top:clamp(10px,1.8vh,20px)}
   .brand-hero .g-ctas{margin-top:clamp(20px,3.3vh,34px)}
 }
