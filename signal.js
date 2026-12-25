@@ -466,7 +466,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     current=a.getAttribute('data-title');
     title.textContent=current;
     kind=a.hasAttribute('data-reel')?'reel':'lesson';
-    dlg.classList.toggle('tall',kind==='reel');
+    dlg.classList.toggle('tall',kind==='reel'||a.hasAttribute('data-tall'));
     if(feet[1]){feet[0].hidden=kind==='reel';feet[1].hidden=kind!=='reel';}
     /* The footer names and sells the guide this lesson comes from. */
     var g=dlg.querySelector('.lesson-guide'), buy=dlg.querySelector('.lesson-foot a');
