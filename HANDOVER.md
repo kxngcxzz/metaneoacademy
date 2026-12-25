@@ -216,5 +216,7 @@ square, then wide. While the hero is open the page has `.em-on`: the databases s
 
 **The lessons on the mission page (25 December 2026).** Seven upright phones in a row that moves on its own
 (`.belt` in `features.css`, shared with the books on the home page). Write each phone once: `signal.js` adds the
-second set. The clips that play in the phones are the silent 12-second `reel-*-peek.mp4` files (432 by 768).
+second set. The clips that play in the phones are the silent `*-peek.mp4` files (432 by 768, 10 to 12 seconds).
+The 7 players, Build the engine and What happens after you post are the owner's voiced versions, `voiced-*`: wide
+videos, copied without re-encoding, with an upright `-card.webp` and `-peek.mp4` cut from the same footage for the phones.
 Browsers block sound until someone presses, so the full video with sound opens on a press.
