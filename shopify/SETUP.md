@@ -14,13 +14,14 @@ trial; pick a plan before you take real orders.
 **Content → Files → Upload files**, and upload these from the website folder, keeping their
 names exactly (the theme finds them by name):
 
-- `lesson-alg-ch01.mp4`, `lesson-alg-ch03.mp4`, `lesson-alg-ch10.mp4`
-- `lesson-ce-ch01.mp4`, `lesson-ce-ch02.mp4`, `lesson-ce-ch03.mp4`
-- `lesson-gs-ch01-3d.mp4`, `lesson-gs-ch03.mp4`
+- `voiced-players.mp4`, `voiced-engine.mp4`, `voiced-after-post.mp4` (the three lessons with a voiceover)
+- `lesson-alg-ch03.mp4`, `lesson-alg-ch10.mp4`
+- `lesson-ce-ch01.mp4`, `lesson-ce-ch03.mp4`
+- `lesson-gs-ch03.mp4`
 - `reel-camera.mp4`, `reel-automation.mp4`, `reel-agent.mp4`, `reel-chip.mp4`
 - the seven silent previews: `reel-camera-peek.mp4`, `reel-automation-peek.mp4`, `reel-agent-peek.mp4`, `reel-chip-peek.mp4`,
-  `reel-players-peek.mp4`, `reel-engine-peek.mp4`, `reel-after-post-peek.mp4`
-- the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `lesson-gs-ch01-3d-poster.webp`
+  `voiced-players-peek.mp4`, `voiced-engine-peek.mp4`, `voiced-after-post-peek.mp4`
+- the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `voiced-*.webp`
 - `social-media-monetisation-2026.pdf`, `3-gap-diagnostic.pdf` (the free guide and its diagnostic)
 
 The paid guide PDFs do **not** go here. Files in this area are public.
