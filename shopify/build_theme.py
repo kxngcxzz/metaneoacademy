@@ -36,7 +36,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'lesson-gs-ch01-3d', 'book3d-', 'globe-feed-', 'hero-feed-', 'screens-atlas', 'share-ai-')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'lesson-gs-ch01-3d', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-')   # images also served from Files
 
 
 def in_files(name):
@@ -185,7 +185,7 @@ def convert(s):
                 parts.append(' '.join(bits))
             return '%s="%s"' % (name, ', '.join(parts))
         return '%s="%s"' % (name, map_url(val))
-    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-preview|data-poster|data-atlas|poster|content)="([^"]*)"', attr, s)
+    s = re.sub(r'\b(src|srcset|href|data-href|data-video|data-preview|data-poster|data-atlas|data-atlas-s|poster|content)="([^"]*)"', attr, s)
 
     # a checkout link opens in the same tab
     def same_tab(m):
@@ -270,7 +270,7 @@ def main():
     assert n == 1, 'analytics block not found in signal.js'
     assert 'whop.com' not in js and 'policies.html' not in js and 'thank-you.html' not in js, 'signal.js still points at the old site'
     write('assets/signal.js', js)
-    write('assets/calm.js', read('calm.js'))
+    write('assets/galaxy.js', read('galaxy.js'))
 
     # ---------- home: one section per block ----------
     css, lds, body, tail, src = parts_of('index.html')
@@ -286,7 +286,7 @@ def main():
         chunk = convert(chunk)
         if n == 'hero':
             chunk, settings = hero_settings(chunk)
-            chunk += "\n<script src=\"{{ 'calm.js' | asset_url }}\" defer></script>"
+            chunk += "\n<script src=\"{{ 'galaxy.js' | asset_url }}\" defer></script>"
         else:
             settings = None
         if i == 0: chunk = convert(lds) + '\n' + chunk                 # ItemList / FAQ JSON-LD

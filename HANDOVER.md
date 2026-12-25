@@ -206,6 +206,14 @@ stays in: the customer review, "Viral Carousel Guide" (a bonus file's name), the
 (`/collections/guides`, `/pages/free-guide`), the Shopify product tag `guide`, and analytics event names.
 "Book 1, 2, 3" is now "Part 1, 2, 3", as on the covers.
 
+**The galaxy on the home page (25 December 2026).** `galaxy.js` replaced the planet (`calm.js`, still in the git
+history). It draws a spiral galaxy made of screens, live, with no video. How it looks is the `set` line near the top
+of the file: those numbers are the owner's own choice, so ask before changing them. The screens show 80 pictures from
+one sheet, `galaxy-screens.webp` (`galaxy-screens-s.webp` on phones): 8 across and 10 down, rows 1 to 5 tall, then
+square, then wide. While the hero is open the page has `.em-on`: the databases section is pinned (`.em` in
+`index.html`) and the books fly out of the middle as you scroll. With reduced motion it is one still picture, and
+`galaxy-still-*.webp` is for browsers without WebGL2.
+
 **The lessons on the mission page (25 December 2026).** Seven upright phones in a row that moves on its own
 (`.belt` in `features.css`, shared with the books on the home page). Write each phone once: `signal.js` adds the
 second set. The clips that play in the phones are the silent 12-second `reel-*-peek.mp4` files (432 by 768).
