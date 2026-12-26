@@ -274,24 +274,6 @@ html.js .in-name{display:none}
 @media(max-width:1000px){.in-orbit:not(.in-mini){--w:250px;--cy:200px;--h:520px}}
 @media(max-width:760px){.in-orbit:not(.in-mini){--w:min(60vw,290px);--rx:45vw;--ry:52px;--cy:calc(var(--w) * .66);--h:calc(var(--w) * 1.46 + 96px)}.in-nav button{width:36px;height:40px}}
 
-/* ---------- WHY META NEO EXISTS ----------
-   The mission, then what the academy covers and the honest state of each:
-   only what is written is called available. Home page teaser and mission.html. */
-.mission{padding:90px 0 20px}
-.mission .eyebrow{display:block}
-.mission h2{font-size:clamp(28px,4vw,48px);margin:16px 0 22px;letter-spacing:-.02em}
-.mission .mp{font-size:17px;color:#ccd3de;line-height:1.7;max-width:680px}
-.mission .mp+.mp{margin-top:14px}
-.mlist{list-style:none;margin-top:38px;border-top:1px solid var(--line)}
-.mlist li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
-.mlist .mt{font-size:16px;font-weight:600;color:var(--ink)}
-.mlist .ms{font-size:13.5px;color:var(--muted);white-space:nowrap}
-.mlist .ms a{color:var(--cyan)}
-.mlist .ms b{font-weight:600;color:var(--cyan)}
-.mlist li.soon .mt{color:var(--muted)}
-.mlist li.soon .ms b{color:var(--faint)}
-@media(max-width:620px){.mission{padding:64px 0 10px}.mission .mp{font-size:16px}.mlist .ms{white-space:normal}}
-
 /* ── The free guide's email form and label, on the home page and The Guides page ── */
 .gf-tag{background:var(--cyan);color:#04211f;font-size:12px;font-weight:600;line-height:1;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
 .gf-form{position:relative;padding:24px 22px 20px;border:1px solid rgba(47,214,221,.28);border-radius:12px;background:rgba(5,7,10,.6)}
@@ -325,7 +307,7 @@ html.js .in-name{display:none}
 .ntf-e a{color:var(--cyan);text-decoration:underline}
 .ntf-n{font-size:13px;line-height:1.5;color:var(--muted);margin-top:14px;text-align:center}
 .ntf [hidden]{display:none}
-@media(max-width:620px){.ntf-box{padding:30px 22px 24px}.ntf h2{font-size:23px}.mlist li.soon .ms{display:flex;align-items:center;gap:.3em;width:100%}.nbtn{padding:11px 16px}.mlist .nbtn{margin-left:auto}}
+@media(max-width:620px){.ntf-box{padding:30px 22px 24px}.ntf h2{font-size:23px}.nbtn{padding:11px 16px}}
 
 /* ---- a row that moves on its own: the books on the home page, the lessons on the
    mission page. signal.js adds dragging. ---- */
@@ -434,8 +416,6 @@ html.js .in-name{display:none}
 }
 
 /* ---- mission: one short list per subject ---- */
-.mk{font-size:19px;color:var(--cyan);margin-top:40px}
-.mk + .mlist{margin-top:12px}
 
 /* ---- the big round buttons, one lit and one clear glass (home page and The Databases) ---- */
 .pill{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border-radius:999px;color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-align:left;white-space:nowrap;

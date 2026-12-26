@@ -18,7 +18,7 @@
 {{ 'store.css' | asset_url | stylesheet_tag }}
 </head>
 <body class="tpl-{{ page_key }}">
-{% unless page_key == 'home' or page_key == 'library' or page_key == 'animation' or page_key == 'strategy' or page_key == 'engine' or page_key == 'algorithm' or page_key == 'free' %}<canvas id="signal-bg" aria-hidden="true"></canvas>{% endunless %}
+{% unless page_key == 'home' or page_key == 'library' or page_key == 'animation' or page_key == 'strategy' or page_key == 'engine' or page_key == 'algorithm' or page_key == 'free' or page_key == 'mission' %}<canvas id="signal-bg" aria-hidden="true"></canvas>{% endunless %}
 <div class="bg-vig"></div>
 {% sections 'header-group' %}
 <main id="top">

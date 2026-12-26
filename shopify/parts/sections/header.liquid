@@ -1,5 +1,5 @@
 {%- capture page_key -%}{%- render 'page-key' -%}{%- endcapture -%}
-<header class="nav{% if page_key == 'mission' or page_key == 'legal' %} scrolled{% endif %}" id="nav">
+<header class="nav{% if page_key == 'legal' %} scrolled{% endif %}" id="nav">
   <div class="wrap nav-in">
     <a href="{{ routes.root_url }}" class="brand"><picture><source srcset="{{ 'logo.webp' | asset_url }}" type="image/webp"><img src="{{ 'logo-364.png' | asset_url }}" alt="Meta Neo Academy" width="364" height="96" style="height:44px;width:auto;display:block;"></picture></a>
     <nav class="nav-links">
