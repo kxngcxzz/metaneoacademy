@@ -28,85 +28,190 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
 <style>
-/* HERO */
-.eb-hero{padding:150px 0 70px;text-align:center;position:relative}
-.eb-hero .eyebrow{display:block;margin-bottom:22px}
-.eb-hero h1{font-size:clamp(36px,6.2vw,78px);font-weight:600;line-height:.95}
-.eb-hero h1 .glow{color:var(--cyan);text-shadow:0 0 44px rgba(47,214,221,.4);display:block;font-size:.42em;font-weight:600;letter-spacing:.04em;margin-top:14px}
-.eb-hero .sub{color:var(--muted);font-size:18px;max-width:580px;margin:26px auto 34px}
-.eb-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* HERO: the words are in open sky, with the galaxy underneath. --gw is how wide the picture is
+   drawn, --gh how tall, --mid how far down it the bright middle sits. The middle always lands
+   104px above the end of this section, so the list of databases rises out of the galaxy. */
+.eb-hero{position:relative;isolation:isolate;text-align:center;--gw:max(1100px,min(100vw,2200px));--gh:calc(var(--gw) * .5);--mid:.528;--ext:430px;
+  padding:clamp(112px,15.5vh,148px) 0 calc(126px + var(--gw) * .106)}
+.eb-hero h1{font-size:clamp(35px,5.7vw,76px);font-weight:600;line-height:1;letter-spacing:-.045em;padding-bottom:.08em;color:#f6f9fc;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 22%,#dbeaf4 60%,#a9cbdc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eb-hero .sub{color:#d5dee8;font-size:clamp(16.5px,1.35vw,19px);line-height:1.6;max-width:40em;margin:18px auto 30px;text-wrap:balance}
+.eb-ctas{display:flex;gap:14px;justify-content:center}
+.eb-ctas .pill{padding:0 30px;min-height:60px;text-align:center}
+.eb-hero .trustrow{margin-top:22px}
+.eb-sky{position:absolute;inset:0 0 calc(var(--ext) * -1);z-index:-1;overflow:hidden;pointer-events:none}
+.eb-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 8% 22%,rgba(40,70,160,.15),transparent 70%),radial-gradient(56% 38% at 92% 26%,rgba(120,50,130,.12),transparent 70%)}
+.eb-stars{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--ext));-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 74px - var(--gw) * .24),transparent calc(100% - 74px - var(--gw) * .1));mask-image:linear-gradient(180deg,#000 calc(100% - 74px - var(--gw) * .24),transparent calc(100% - 74px - var(--gw) * .1))}
+.eb-land{position:absolute;left:50%;width:var(--gw);height:var(--gh);margin-left:calc(var(--gw) / -2);top:calc(100% - var(--ext) - 104px - var(--gh) * var(--mid));transform-origin:50% calc(var(--mid) * 100%)}
+.eb-land img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 60%,transparent 97%)}
+/* the light in the middle, slowly breathing */
+.eb-land i{position:absolute;left:50%;top:calc(var(--mid) * 100%);width:46%;height:46%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,205,130,.42),rgba(255,176,84,.13) 45%,transparent);mix-blend-mode:screen;animation:ebGlow 8s ease-in-out infinite alternate}
+@keyframes ebGlow{from{opacity:.25}to{opacity:.95}}
+.eb-sparks{position:absolute;left:0;top:calc(var(--mid) * 100%);width:100%;height:76%;translate:0 -50%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 62%,transparent 94%)}
+@media(min-width:2200px){.eb-land{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+@media(max-width:700px){
+  .eb-hero{--gw:max(520px,138vw);--gh:calc(var(--gw) * 1.182);--mid:.516;--ext:330px;padding:108px 0 calc(124px + var(--gw) * .118)}
+  .eb-hero .sub{margin:14px auto 24px}
+  .eb-ctas{gap:9px}
+  .eb-ctas .pill{flex:0 1 auto;min-height:54px;padding:0 clamp(13px,4.4vw,22px);font-size:clamp(13px,3.75vw,16px)}
+  .eb-land img{-webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 34%,#000 60%,transparent 97%);mask-image:linear-gradient(180deg,transparent 20%,#000 34%,#000 60%,transparent 97%)} /* no far-off galaxy behind the words */
+  .eb-land i{width:70%;height:34%}
+  .eb-sparks{height:60%}
+}
+@media(max-width:385px){.eb-hero .chip{font-size:12px;padding:8px 12px;gap:6px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.eb-land i{animation:none;opacity:.6}}
+
 /* ---------- CATALOGUE ----------
    The three subjects the academy covers. Only a stocked subject is a link;
    the others state their status rather than opening an empty shelf. */
-.catsec-head{border-top:1px solid var(--line);padding-top:34px;margin-bottom:34px}
-#social,#library{scroll-margin-top:96px}
+.catsec-head{border-top:1px solid var(--line);padding-top:44px;margin-bottom:34px}
+#social{scroll-margin-top:112px}#free-guide{scroll-margin-top:140px}#library,#ai,#bonus{scroll-margin-top:84px}
 #series{scroll-margin-top:40px}
-.catsec-head p{color:var(--muted);font-size:17px;line-height:1.65;max-width:640px;margin:16px 0 0}
-.catsec-head .eb-quiz{display:inline-block;margin-top:14px}
-.catsec-head h2{font-size:clamp(26px,3.6vw,40px);margin-top:12px;letter-spacing:-.02em}
+.catsec-head p{color:var(--muted);font-size:17px;line-height:1.65;max-width:640px;margin:12px 0 0}
+.catsec-head h2{font-size:clamp(30px,4.2vw,54px);letter-spacing:-.04em;line-height:1.02}
+.eb-quiz{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;color:var(--cyan);transition:.2s}
+.eb-quiz:hover{opacity:.72}
+#library{z-index:1;padding:0 0 40px}
+/* the galaxy dims behind the heading and the buttons that sit on it */
+#library::before{content:"";position:absolute;z-index:-1;inset:-64px 0 auto;height:420px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,6,8,.74) 70px,rgba(5,6,8,.84) 150px,rgba(5,6,8,.94))}
+#library .gc-tabs{background:rgba(8,10,14,.82)}
+#books{padding:46px 0 36px}
+#ai{padding:20px 0 90px}
+#bonus{padding:54px 0 70px}
+#library .gc{background-color:#080a0e}
+@media(max-width:760px){#library{padding-bottom:26px}#books{padding:34px 0 26px}#ai{padding:10px 0 60px}#bonus{padding:46px 0 50px}}
 
-/* BOOKS */
-.book-block{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px;transition:.35s}
-.book-block:hover{border-color:var(--line2)}
-.book-block.rev .book-vis{order:2}
-.book-vis{background:linear-gradient(150deg,var(--surface2),var(--surface));padding:48px 32px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.book-vis .glowmark{position:absolute;top:-30%;right:-10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(47,214,221,.1),transparent 70%);pointer-events:none}
-.book-vis picture{display:block;width:100%;max-width:280px;margin:0 auto 22px;position:relative}
-.book-vis img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 26px 56px -20px rgba(0,0,0,.8);border:1px solid var(--line2)}
-.bv-num{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px;position:relative}
-.bv-title{font-size:26px;font-weight:600;line-height:1.05;margin-bottom:6px;position:relative}
-.bv-sub{font-size:14px;font-weight:600;color:var(--muted);position:relative}
-.ani-btn{padding:9px 16px;font-size:12px}
-.ani-when{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:14px;position:relative}
-.ani-note{font-size:14.5px;color:var(--muted);line-height:1.65;margin-top:22px}
-.ani-link{display:inline-block;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--cyan)}
-.free-block{border-color:rgba(47,214,221,.34)}
-.free-block:hover{border-color:rgba(47,214,221,.55)}
-.free-block .book-vis picture{max-width:230px}
-.free-block .gf-form{margin-top:24px}
-.fb-num{display:flex;align-items:center;gap:10px}
-.bv-price-row{display:flex;align-items:center;gap:14px;margin-top:22px;position:relative}
-.bv-price{font-family:'Geist',system-ui,sans-serif;font-size:22px;font-weight:600}
-.book-content{padding:44px 40px;background:var(--bg2)}
-.bc-tag{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:16px}
-.bc-hook{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:26px}
-.ch-list{list-style:none;display:flex;flex-direction:column}
-.ch-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.ch-item:last-child{border-bottom:none}
-.ch-n{font-family:'Geist',system-ui,sans-serif;font-size:11px;color:var(--cyan-dim);flex-shrink:0;margin-top:3px}
-.ch-text strong{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
-.ch-text span{font-size:13.5px;color:var(--muted);line-height:1.5}
-.ch-quote{margin-top:24px;padding:18px 22px;background:rgba(47,214,221,.04);border-left:2px solid var(--cyan);border-radius:0 4px 4px 0}
-.ch-quote p{font-size:15px;color:var(--ink);line-height:1.6;font-style:italic}
-.ch-quote cite{font-size:12.5px;color:var(--cyan);display:block;margin-top:10px;font-style:normal}
+/* ONE DATABASE, ONE CARD: the cover, what it does and the price, then the pages inside.
+   What it teaches is folded away along the bottom. --t is the cover's own colour. */
+.db{--t:47,214,221;--p:46px;position:relative;isolation:isolate;display:grid;grid-template-columns:224px minmax(0,1fr) minmax(0,392px);grid-template-rows:1fr auto auto 1fr auto;column-gap:46px;
+  grid-template-areas:"cover . side" "cover head side" "cover text side" "cover . side" "more more more";
+  padding:42px var(--p) 0;margin-bottom:18px;border:1px solid var(--line);border-radius:24px;overflow:hidden;overflow:clip;
+  background:radial-gradient(420px 380px at 150px 210px,rgba(var(--t),.17),transparent 72%),linear-gradient(170deg,#0d1015,#08090d);transition:border-color .3s}
+.db:hover{border-color:rgba(var(--t),.38)}
+.db[data-tone=gs]{--t:224,59,59}.db[data-tone=ce]{--t:217,154,43}.db[data-tone=ani]{--t:98,150,255}
+.db-cover{grid-area:cover;align-self:center}
+.db-cover picture{display:block;width:100%;position:relative}
+.db-cover img{display:block;width:100%;height:auto}
+.db-head{grid-area:head}
+.db-num{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:15px;font-weight:600;color:rgb(var(--t));margin-bottom:11px}
+.db[data-tone=gs] .db-num{color:#ff7a74}.db[data-tone=ani] .db-num{color:#8fb0ff}.db[data-tone=ce] .db-num{color:#e8b452}
+.db h3{font-size:clamp(25px,2.5vw,33px);font-weight:600;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.db-sub{margin-top:9px;font-size:15px;line-height:1.45;color:#c3ccd7}
+.db-text{grid-area:text}
+.db-hook{margin-top:16px;font-size:16px;line-height:1.6;color:var(--muted)}
+.db-hook b{color:var(--ink);font-weight:600}
+.db-quote{margin:18px 0 0;padding-left:16px;border-left:2px solid rgba(var(--t),.75)}
+.db-quote blockquote{font-size:15.5px;line-height:1.55;color:var(--ink)}
+.db-quote figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
+.db-note{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.db-buy{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:24px}
+.bv-price{font-size:25px;font-weight:600;letter-spacing:-.02em}
+.db-link{font-size:15px;font-weight:600;color:var(--ink);padding:10px 0;transition:.2s;white-space:nowrap}
+.db-link:hover{color:var(--cyan)}
+.ani-when{margin-top:12px;font-size:14px;line-height:1.55;color:var(--muted)}
+.db-side{grid-area:side;align-self:center;min-width:0}
+.db-lab{text-align:center;font-size:15px;font-weight:600;color:var(--ink)}
+.db-side .bk-note{text-align:center;font-size:14px;line-height:1.5;color:var(--muted);max-width:25em;margin:5px auto 0;text-wrap:balance}
+.db-form .gf-form{background:rgba(5,7,10,.72);border-radius:18px;padding:28px 26px 24px}
+.db-form .gf-form label{font-size:17px}
+/* two of the reels made with the method */
+.db-reels{display:grid;grid-template-columns:repeat(2,minmax(0,168px));justify-content:center;gap:22px;margin-top:18px}
+.db-reels .rl-card:nth-child(even){margin-top:0}
+.db-reels .rl-pic{border-width:5px;border-radius:26px}
+.db-reels .rl-pic::before{width:44px;height:12px;margin-left:-22px;top:7px}
+.db-reels .rl-t{font-size:14px;margin-top:12px}
+.db-reels .in-badge{bottom:10px;font-size:12px;padding:6px 11px 6px 7px;gap:6px}
+/* the fold */
+.db-more{grid-area:more;margin:34px calc(var(--p) * -1) 0;border-top:1px solid var(--line);background:rgba(255,255,255,.014)}
+.db-more summary{display:flex;align-items:center;gap:12px;padding:19px var(--p);font-size:16px;font-weight:600;cursor:pointer;list-style:none;transition:background-color .2s}
+.db-more summary::-webkit-details-marker{display:none}
+.db-more summary:hover{background:rgba(255,255,255,.03)}
+.db-more summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px;border-radius:0 0 22px 22px}
+.db-more small{font-size:14px;font-weight:500;color:var(--muted)}
+.db-more i{position:relative;margin-left:auto;width:34px;height:34px;flex:0 0 auto;border:1px solid var(--line2);border-radius:50%;transition:rotate .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.db-more i::before,.db-more i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;border-radius:1px;background:var(--ink)}
+.db-more i::after{rotate:90deg}
+.db-more[open] i{rotate:45deg;border-color:rgba(var(--t),.6)}
+.db-more ol{list-style:none;counter-reset:c;columns:3;column-gap:42px;padding:4px var(--p) 32px}
+.db-more li{counter-increment:c;display:flex;gap:14px;break-inside:avoid;padding:11px 0;font-size:15px;line-height:1.45;font-weight:500;border-bottom:1px solid var(--line)}
+.db-more li::before{content:counter(c);flex:0 0 1.3em;color:rgb(var(--t));font-size:13.5px;line-height:1.6;font-variant-numeric:tabular-nums}
+@supports (interpolate-size:allow-keywords){
+  .db-more{interpolate-size:allow-keywords}
+  .db-more::details-content{height:0;overflow:hidden;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}
+  .db-more[open]::details-content{height:auto}
+}
+@media(max-width:1120px){
+  .db{--p:36px;grid-template-columns:210px minmax(0,1fr);column-gap:36px;grid-template-rows:1fr auto auto 1fr auto auto;grid-template-areas:"cover ." "cover head" "cover text" "cover ." "side side" "more more"}
+  .db-side{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+  .db-form{padding-top:0;border-top:0;width:100%;max-width:520px;justify-self:center}
+  .db-side .in-panel{max-width:520px;margin:0 auto}
+  .db-more ol{columns:2}
+}
+@media(max-width:700px){
+  .db{--p:20px;grid-template-columns:116px minmax(0,1fr);column-gap:18px;grid-template-rows:auto auto auto auto;grid-template-areas:"cover head" "text text" "side side" "more more";padding-top:22px;border-radius:20px;
+    background:radial-gradient(260px 240px at 70px 110px,rgba(var(--t),.19),transparent 72%),linear-gradient(170deg,#0d1015,#08090d)}
+  .db-head{align-self:center}
+  .db h3{font-size:clamp(21px,6.1vw,26px)}
+  .db-num{font-size:14px;margin-bottom:8px}
+  .db-sub{font-size:14px;margin-top:7px}
+  .db-hook{margin-top:18px}
+  .db-buy{gap:10px 16px}
+  .db-buy .btn{flex:1 1 auto}
+  .db-side{margin-top:24px;padding-top:22px}
+  .db-form{padding-top:0;margin-top:22px}
+  .db-form .gf-form{padding:22px 18px 18px}
+  .db-reels{gap:14px}
+  .db-more{margin-top:24px}
+  .db-more ol{columns:1;padding-bottom:20px}
+  .db-more li:last-child{border-bottom:0}
+}
 
-/* BUNDLE */
-.bundle{background:rgba(10,12,16,.5)}
-.bundle-inner{border:1px solid rgba(243,165,46,.25);background:linear-gradient(135deg,rgba(243,165,46,.05),rgba(47,214,221,.04));border-radius:12px;overflow:hidden;position:relative}
-.bundle-inner::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan));background-size:200% 100%;animation:shimmer 3.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.bundle-body{padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
-.bundle-body .btag{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:14px}
-.bundle-body h2{font-size:clamp(30px,4vw,52px);font-weight:600;line-height:1;margin-bottom:16px}
-.bundle-body .bdesc{font-size:16px;color:var(--muted);line-height:1.65}
-.bcovers{display:flex;justify-content:center;align-items:flex-end;margin-bottom:8px}
+/* LOADING NEXT: the cover beside the words */
+.gc-grid.gc-two{gap:18px}
+.gc-two .gc{--w:128px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:26px;padding:24px 26px;border-radius:20px}
+.gc-two .gc-pic{grid-row:1 / -1;height:auto;margin:0;background:none;border-radius:0;overflow:visible}
+.gc-two .gc-t{font-size:22px}
+.gc-two .gc-foot{align-self:end}
+@media(max-width:860px){.gc-grid.gc-two{grid-template-columns:1fr}}
+@media(max-width:620px){.gc-two .gc{--w:104px;column-gap:18px;padding:18px}.gc-two .gc-t{font-size:18px}.gc-two .gc-foot{flex-direction:row;align-items:center}}
+
+/* THE SERIES. The card is in features.css; these are the three books beside it. */
+.bcovers{display:flex;justify-content:center;align-items:flex-end;max-width:470px;margin:0 auto}
 .bcovers picture{display:block;width:33%;flex:0 0 auto}
-.bcovers img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 26px 54px -20px rgba(0,0,0,.8);border:1px solid var(--line2)}
-.bcovers picture:nth-child(1){transform:rotate(-7deg) translateX(16%);z-index:1}
-.bcovers picture:nth-child(2){transform:translateY(-12px);z-index:3;width:36%}
-.bcovers picture:nth-child(3){transform:rotate(7deg) translateX(-16%);z-index:1}
-.bprow{display:flex;align-items:flex-end;gap:14px;margin-bottom:10px}
-.bwas{font-family:'Geist',system-ui,sans-serif;font-size:16px;color:var(--faint);text-decoration:line-through}
-.bnow{font-family:'Geist',system-ui,sans-serif;font-size:54px;font-weight:600;color:var(--amber);line-height:1}
-.bsave{display:inline-block;font-size:12.5px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px;margin-bottom:18px}
-.bincludes{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.bincludes li{font-size:14px;color:var(--muted);display:flex;gap:10px}
-.bincludes li::before{content:"\2713";color:var(--cyan)}
+/* Scroll choreography. --p is written by signal.js as the trio crosses the
+   viewport: 0 on the way in, 1 once it is settled. The three covers start
+   overlapped and flat, then fan open and lift. Only transform and opacity are
+   animated, so this stays on the compositor. The fallback values below are the
+   finished state, so with JavaScript off the fan is simply already open. */
+.bcovers{--p:1}
+.bcovers picture{
+  transform-origin:50% 100%;
+  will-change:transform;
+  opacity:calc(.35 + .65 * var(--p));
+}
+.bcovers picture:nth-child(1){
+  z-index:1;
+  transform:translateX(calc(30% - 14% * var(--p)))
+            translateY(calc(16px - 16px * var(--p)))
+            rotate(calc(-2deg - 5deg * var(--p)));
+}
+.bcovers picture:nth-child(2){
+  z-index:3;width:36%;
+  transform:translateY(calc(10px - 22px * var(--p)))
+            scale(calc(.94 + .06 * var(--p)));
+}
+.bcovers picture:nth-child(3){
+  z-index:1;
+  transform:translateX(calc(-30% + 14% * var(--p)))
+            translateY(calc(16px - 16px * var(--p)))
+            rotate(calc(2deg + 5deg * var(--p)));
+}
+@media(prefers-reduced-motion:reduce){.bcovers picture{transition:none!important;will-change:auto}.bcovers{--p:1!important}}
 
 /* FAQ */
 .faq h2{font-size:clamp(28px,4vw,46px);font-weight:600;margin-bottom:38px}
 .faq-list{display:flex;flex-direction:column;gap:10px}
-.faq-item{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
 .faq-q{padding:22px 26px;cursor:pointer;text-align:left;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16px;font-weight:600;transition:.2s}
 .faq-q:hover{background:var(--surface2)}
 .faq-ic{font-family:'Geist',system-ui,sans-serif;color:var(--cyan);font-size:20px;flex-shrink:0;transition:transform .3s}
@@ -115,53 +220,40 @@
 .faq-item.open .faq-ic{transform:rotate(45deg)}
 .faq-item.open .faq-a{visibility:visible}
 .faq-a a{color:var(--cyan)}
-@media(prefers-reduced-motion:reduce){.faq-a,.faq-ic{transition:none}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.bundle-inner::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.faq-a,.faq-ic{transition:none}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
-/* BONUS PACK */
+/* BONUS PACK: the picture beside the words */
+#bonus h2{font-size:clamp(28px,4vw,50px);letter-spacing:-.04em;margin-bottom:10px}
+.bonus-p{color:var(--muted);font-size:17px;line-height:1.65;margin-bottom:30px}
 .bonusgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.bonuscard{padding:26px 24px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
+.bonuscard{display:grid;grid-template-columns:76px 1fr;column-gap:16px;align-content:center;padding:20px 22px 20px 16px;border:1px solid var(--line);background:var(--surface);border-radius:18px;transition:.3s}
+.bonuscard .bicon{width:76px;height:76px;margin:0;grid-row:1 / span 2;align-self:center}
 .bonuscard:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-.bonuscard h3{font-size:17px;font-weight:600;margin-bottom:8px;line-height:1.15}
-.bonuscard p{font-size:13.5px;color:var(--muted);line-height:1.6}
-@media(max-width:880px){.bonusgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.bonusgrid{grid-template-columns:1fr}}
+.bonuscard h3{font-size:17px;font-weight:600;margin-bottom:5px;line-height:1.2;align-self:end}
+.bonuscard p{font-size:14.5px;color:var(--muted);line-height:1.5}
+@media(max-width:1000px){.bonusgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.bonusgrid{grid-template-columns:1fr;gap:10px}}
 
-@media(max-width:880px){
-  .book-block{grid-template-columns:1fr}
-  .book-block.rev .book-vis{order:0}
-  .bundle-body{grid-template-columns:1fr;padding:34px 24px;gap:36px}
-  .bcovers{order:-1}
-}
-
-/* ---------- NEW: backdrop, trust line, real pages, motion ----------
-   The shared pieces live in features.css; these rules only fit them to this
-   page's layout. */
-.eb-hero{isolation:isolate}
-.eb-hero .trustrow{margin-top:20px}
-.eb-quiz{display:inline-block;margin-top:14px;font-size:14.5px;font-weight:500;color:var(--cyan);transition:.2s}
-.eb-quiz:hover{opacity:.72}
-/* hero leaves the same way as the home page's */
+/* MOTION: written by signal.js as you scroll. --h is 0 at the top and 1 once most of the hero
+   has gone, --s is 0 to 1 as a cover comes into place. */
 .scrolly .eb-hero .wrap>*{translate:0 calc(var(--h,0) * var(--k,0) * 1px);transition:none}
-.scrolly .eb-hero .eyebrow,.scrolly .eb-hero h1,.scrolly .eb-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
-.scrolly .eb-hero .eyebrow{--k:96}
-.scrolly .eb-hero h1{--k:90}
-.scrolly .eb-hero .sub{--k:76}
-.scrolly .eb-hero .scrolly .eb-hero .eb-ctas{--k:50}
-.scrolly .eb-hero .trustrow,.scrolly .eb-hero .eb-quiz{--k:40}
+.scrolly .eb-hero h1,.scrolly .eb-hero .sub{opacity:clamp(0,calc(1.15 - var(--h,0) * 1.35),1)}
+.scrolly .eb-hero h1{--k:70}
+.scrolly .eb-hero .sub{--k:56}
+.scrolly .eb-hero .eb-ctas{--k:40}
+.scrolly .eb-hero .trustrow{--k:30}
+.scrolly .eb-land{scale:calc(1 + var(--h,0) * .16)}
 /* each cover stands up out of a tilt as its card arrives */
-.book-vis[data-stage]{perspective:1100px}
-.scrolly .book-vis[data-stage] picture{transform-origin:50% 100%;
-  rotate:x calc((1 - var(--s,1)) * 38deg);
-  translate:0 calc((1 - var(--s,1)) * 46px);
-  scale:calc(.9 + .1 * var(--s,1))}
-/* real pages, three to a card */
-.bk-inside{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-.bk-inside .bc-tag{margin-bottom:6px}
-.bk-inside .bk-note{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:6px}
-.in-mini{padding:18px 0 4px}
+.db-cover[data-stage]{perspective:1100px}
+.scrolly .db-cover[data-stage] picture{transform-origin:50% 100%;
+  rotate:x calc((1 - var(--s,1)) * 34deg);
+  translate:0 calc((1 - var(--s,1)) * 40px);
+  scale:calc(.92 + .08 * var(--s,1))}
+/* the pages inside, three to a card */
+.in-mini{padding:12px 0 2px}
 .in-mini .in-page{width:33%;margin:0 -9px}
-.in-mini .in-page figcaption{font-size:11.5px;margin-top:10px;line-height:1.35}
-.in-mini .in-badge{bottom:10px;font-size:11.5px;padding:6px 11px 6px 7px;gap:6px}
+.in-mini .in-page figcaption{font-size:12.5px;margin-top:10px;line-height:1.35}
+.in-mini .in-badge{bottom:10px;font-size:12px;padding:6px 11px 6px 7px;gap:6px}
 .in-mini .in-badge i{width:18px;height:18px}
 .in-mini .in-badge i::after{left:7px;top:5px;border-width:4px 0 4px 6px}
 .scrolly .in-mini.in-panel::before{height:170px;top:46%}
@@ -170,7 +262,7 @@
   /* keep all three in view on a phone instead of the home page's swipe row */
   .in-mini .in-pages{overflow:visible;justify-content:center;gap:0;padding:0}
   .in-mini .in-page:nth-child(n){width:33%;margin:0 -3px}
-  .in-mini .in-badge{font-size:0;gap:0;padding:5px}
+  .in-mini:not(.in-orbit) .in-badge{font-size:0;gap:0;padding:5px}
 }
 </style>
 <link rel="stylesheet" href="features.css" />
@@ -230,18 +322,24 @@
 
 <main>
 <section class="eb-hero">
-  <div class="g-hero-bg" aria-hidden="true">
-    <picture>
-      <source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp">
-      <img src="hero-feed-1672.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-    </picture>
+  <!-- The place the home page flies you down to, kept still: a picture of the galaxy, with stars and
+       a few moving sparks drawn over it by the script below. -->
+  <div class="eb-sky" aria-hidden="true">
+    <canvas class="eb-stars"></canvas>
+    <div class="eb-land">
+      <picture>
+        <source media="(max-width:700px)" srcset="galaxy-land-p-700.webp 700w, galaxy-land-p-1000.webp 1000w" sizes="140vw" type="image/webp" width="1000" height="1182">
+        <img src="galaxy-land-2000.webp" srcset="galaxy-land-1200.webp 1200w, galaxy-land-2000.webp 2000w" sizes="(max-width:1100px) 1100px, 100vw" alt="" width="2000" height="1000" fetchpriority="high" decoding="async">
+      </picture>
+      <i></i><canvas class="eb-sparks"></canvas>
+    </div>
   </div>
   <div class="wrap">
     <h1 class="reveal in">Social media &amp; AI databases<br>for entrepreneurs</h1>
     <p class="sub reveal in">Each one is a step-by-step PDF in plain English, made to help you start building. Buy the one you need today, and come back when you’re ready for the next.</p>
     <div class="eb-ctas reveal in">
-      <a href="#social" class="btn btn-cyan" data-cta="ebooks-hero-social">Social media databases</a>
-      <a href="#ai" class="btn btn-ghost" data-cta="ebooks-hero-ai">AI databases</a>
+      <a href="#social" class="pill pill-lit" data-cta="ebooks-hero-social">Social media databases</a>
+      <a href="#ai" class="pill pill-glass" data-cta="ebooks-hero-ai">AI databases</a>
     </div>
     <div class="trustrow reveal in">
       <a href="https://whop.com/metaneo" target="_blank" rel="noopener" class="chip"><span class="stars">★★★★★</span> 5.0 on Whop · 3 verified reviews</a>
@@ -249,9 +347,51 @@
     </div>
   </div>
 </section>
+<script>
+/* The top of the page. Stars are painted once. The sparks go round the middle of the galaxy
+   the same way the home page turns; they stop when the top is out of sight, and are not drawn at all
+   for anyone who has asked for less motion. */
+(function(){
+  var root=document.documentElement,sky=document.querySelector('.eb-sky'),land=sky&&sky.querySelector('.eb-land');if(!land)return;
+  root.classList.add('in-space');
+  var a=sky.querySelector('.eb-stars'),b=land.querySelector('.eb-sparks'),q=Math.min(window.devicePixelRatio||1,2),was='';
+  function stars(){
+    var w=a.clientWidth,h=a.clientHeight,k=w+'x'+h;if(!w||k===was)return;was=k;
+    a.width=w*q;a.height=h*q;var x=a.getContext('2d'),r=23,n=Math.round(w*h/2300);x.scale(q,q);
+    function rnd(){r=(r*16807)%2147483647;return r/2147483647;}
+    for(var i=0;i<n;i++){
+      var X=rnd()*w,Y=rnd()*h,z=rnd(),c=rnd(),d=z>.985?1.3:z>.86?.8:.5,ink=c>.93?'255,196,140':c>.88?'255,150,176':c>.6?'160,214,255':'232,240,252';
+      if(Math.abs(X-w/2)<500&&Y>120&&z>.5)continue;          /* only faint ones behind the words */
+      x.fillStyle='rgba('+ink+','+(.16+.6*z*z).toFixed(2)+')';x.beginPath();x.arc(X,Y,d,0,7);x.fill();
+      if(z>.992){var g=x.createRadialGradient(X,Y,0,X,Y,9);g.addColorStop(0,'rgba('+ink+',.35)');g.addColorStop(1,'rgba('+ink+',0)');
+        x.fillStyle=g;x.fillRect(X-9,Y-9,18,18);x.fillStyle='rgba('+ink+',.34)';x.fillRect(X-7,Y-.35,14,.7);x.fillRect(X-.35,Y-7,.7,14);}
+    }
+  }
+  stars();if('ResizeObserver' in window)new ResizeObserver(stars).observe(a);
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=b.getContext('2d'),W=0,H=0,raf=0,last=0,t=0,seen=false,dots=[];
+  var glow=['255,226,170','150,236,244','150,176,255'].map(function(c){
+    var m=document.createElement('canvas');m.width=m.height=32;var y=m.getContext('2d'),g=y.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba('+c+',.9)');g.addColorStop(.5,'rgba('+c+',.22)');g.addColorStop(1,'rgba('+c+',0)');y.fillStyle=g;y.fillRect(0,0,32,32);return m;});
+  for(var i=0;i<120;i++){var u=Math.random();dots.push({a:Math.random()*6.283,r:.05+.42*Math.pow(u,.8),s:.4+.6*Math.random(),k:Math.random()*9});}
+  function size(){var p=Math.min(q,1.5);W=b.clientWidth;H=b.clientHeight;b.width=W*p;b.height=H*p;x.setTransform(p,0,0,p,0,0);}
+  function draw(now){
+    raf=0;if(!seen)return;raf=requestAnimationFrame(draw);
+    if(now-last<30)return;t+=Math.min(.06,(now-last)/1000);last=now;
+    x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i],f=d.a+t*.042/(d.r+.10),z=Math.sin(f),near=1/(1-.42*z),X=W*.5+Math.cos(f)*d.r*W*near*.92,Y=H*.5+z*d.r*W*.30*near;
+      var g=glow[d.r<.16?0:d.r<.34?1:2],e=(3.2+5.2*d.s)*near*Math.min(1.25,W/1500+.35);
+      x.globalAlpha=(.35+.5*d.s)*(.7+.3*Math.sin(t*1.7+d.k));x.drawImage(g,X-e/2,Y-e/2,e,e);
+    }
+  }
+  size();if('ResizeObserver' in window)new ResizeObserver(size).observe(b);
+  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(draw);}}).observe(land);
+})();
+</script>
 
 <!-- ══════════ THE CATALOGUE ══════════ -->
-<section class="sec" id="library" style="padding-top:10px">
+<section class="sec" id="library">
   <div class="wrap">
     <div class="gc-head reveal">
       <h2>All the databases</h2>
@@ -305,7 +445,7 @@
   </div>
 </section>
 
-<section class="sec" id="books" style="padding-top:40px">
+<section class="sec" id="books">
   <div class="wrap">
     <div class="catsec-head reveal rise" id="social">
       <h2>The social media databases</h2>
@@ -315,13 +455,17 @@
 
     <!-- THE FREE GUIDE: first in the list, with an email form where the others have a
          price and a buy button. Same list as free.html. -->
-    <div class="book-block free-block rev reveal rise" data-rise="70" id="free-guide">
-      <div class="book-vis" data-stage="cover">
-        <div class="glowmark" style="background:radial-gradient(circle,rgba(47,214,221,.16),transparent 70%)"></div>
-        <picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w, book3d-monetisation-760.webp 760w" sizes="(max-width:880px) 320px, 230px" alt="Social Media Monetisation 2026 free database cover" width="480" height="739" loading="lazy" decoding="async"></picture>
-        <div class="bv-num fb-num"><span class="gf-tag">Free</span>Start here</div>
-        <h3 class="bv-title">Social Media<br>Monetisation 2026</h3>
-        <p class="bv-sub">22 pages, with the 3 Gap Diagnostic</p>
+    <article class="db reveal rise" data-rise="70" data-tone="free" id="free-guide">
+      <div class="db-cover" data-stage="cover"><picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w, book3d-monetisation-760.webp 760w" sizes="(max-width:700px) 120px, 230px" alt="Social Media Monetisation 2026 free database cover" width="480" height="739" loading="lazy" decoding="async"></picture></div>
+      <div class="db-head">
+        <p class="db-num"><span class="gf-tag">Free</span>Start here</p>
+        <h3>Social Media Monetisation 2026</h3>
+        <p class="db-sub">22 pages, with the 3 Gap Diagnostic</p>
+      </div>
+      <div class="db-text">
+        <p class="db-hook"><b>The problem it fixes:</b> you want to make money from social media, but you don’t know where to start. This database explains in plain English how the platforms work, where the money comes from, and what to do in your first week.</p>
+      </div>
+      <div class="db-side db-form">
         <form class="gf-form" data-capture data-cta="ebooks-free" action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
           <label for="gf-email">Enter your email to get it</label>
           <input type="email" id="gf-email" name="EMAIL" placeholder="your@email.com" required autocomplete="email">
@@ -330,184 +474,188 @@
           <p class="gf-note">No card needed. Unsubscribe any time.</p>
         </form>
       </div>
-      <div class="book-content">
-        <p class="bc-tag">What you’ll learn</p>
-        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you want to make money from social media, but you don’t know where to start. This database explains in plain English how the platforms work, where the money comes from, and what to do in your first week.</p>
-        <ul class="ch-list">
-          <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>Social Media in Plain English</strong></div></li>
-          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>Social Media Isn’t “Social” Any More. It’s Media</strong></div></li>
-          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>Going Viral Is a Trap</strong></div></li>
-          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>Fish Where the Fish Are</strong></div></li>
-          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Treat Platforms Like Islands</strong></div></li>
-          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>Creators Don’t Keep the Money</strong></div></li>
-          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Turning Followers Into Buyers</strong></div></li>
-          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>Find Your Gap: A 2-Minute Check</strong></div></li>
-          <li class="ch-item"><span class="ch-n">9</span><div class="ch-text"><strong>Your First 7 Days: The Action Plan</strong></div></li>
-        </ul>
-      </div>
-    </div>
+      <details class="db-more">
+        <summary><span>What you’ll learn</span><small>9 topics</small><i aria-hidden="true"></i></summary>
+        <ol>
+          <li>Social Media in Plain English</li>
+          <li>Social Media Isn’t “Social” Any More. It’s Media</li>
+          <li>Going Viral Is a Trap</li>
+          <li>Fish Where the Fish Are</li>
+          <li>Treat Platforms Like Islands</li>
+          <li>Creators Don’t Keep the Money</li>
+          <li>Turning Followers Into Buyers</li>
+          <li>Find Your Gap: A 2-Minute Check</li>
+          <li>Your First 7 Days: The Action Plan</li>
+        </ol>
+      </details>
+    </article>
 
     <!-- BOOK 1 -->
-    <div class="book-block reveal rise" data-rise="70">
-      <div class="book-vis" data-stage="cover">
-        <div class="glowmark" style="background:radial-gradient(circle,rgba(224,59,59,.1),transparent 70%)"></div>
-        <picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Social Media Game Strategy ebook cover" width="480" height="763" loading="lazy" decoding="async"></picture>
-        <div class="bv-num">Part 1</div>
-        <h3 class="bv-title">The Social Media<br>Game Strategy</h3>
-        <p class="bv-sub">21 pages</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-social-media-game-strategy/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="strategy" data-cta="ebooks-strategy" style="padding:9px 16px;font-size:12px">Buy now</a></div>
+    <article class="db reveal rise" data-rise="70" data-tone="gs">
+      <div class="db-cover" data-stage="cover"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:700px) 120px, 230px" alt="The Social Media Game Strategy ebook cover" width="480" height="763" loading="lazy" decoding="async"></picture></div>
+      <div class="db-head">
+        <p class="db-num">Part 1</p>
+        <h3>The Social Media Game Strategy</h3>
+        <p class="db-sub">21 pages</p>
       </div>
-      <div class="book-content">
-        <p class="bc-tag">What you’ll learn</p>
-        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you’re getting views, but not from people who would ever buy. This database explains who is watching on social media, what each type of person wants, and how to reach the ones who become customers.</p>
-        <ul class="ch-list">
-          <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>7 players</strong></div></li>
-          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>What every player wants</strong></div></li>
-          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>The two games</strong></div></li>
-          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>Winning awareness</strong></div></li>
-          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Winning conversion</strong></div></li>
-          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>One topic, two games</strong></div></li>
-          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Where winning ideas come from</strong></div></li>
-          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>Does this work for my business? (6 business types)</strong></div></li>
-          <li class="ch-item"><span class="ch-n">9</span><div class="ch-text"><strong>Game plan worksheet</strong></div></li>
-          <li class="ch-item"><span class="ch-n">10</span><div class="ch-text"><strong>Checklists</strong></div></li>
-        </ul>
-        <div class="ch-quote"><p>"Social media is one giant game of attention, and like every game, it has players, and every player wants something."</p><cite>From The Social Media Game Strategy</cite></div>
-        <div class="bk-inside">
-          <p class="bc-tag">Look inside</p>
-          <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF.</p>
-          <div class="in-panel in-mini" data-c="red" data-stage="in">
-            <div class="in-pages">
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-players.mp4" data-poster="voiced-players-poster.webp" data-title="The 7 players" data-guide="The Social Media Game Strategy" data-sku="strategy" data-href="https://whop.com/metaneo/the-social-media-game-strategy/" aria-label="Play the lesson: The 7 players (0:41)"><img src="inside-gs-4-360.webp" srcset="inside-gs-4-360.webp 360w, inside-gs-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Social Media Game Strategy: The 7 players" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.4 · The 7 players</figcaption></figure>
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-gs-ch03.mp4" data-poster="lesson-gs-ch03-poster.webp" data-title="Two games, pick one" data-guide="The Social Media Game Strategy" data-sku="strategy" data-href="https://whop.com/metaneo/the-social-media-game-strategy/" aria-label="Play the lesson: Two games, pick one (0:48)"><img src="inside-gs-8-360.webp" srcset="inside-gs-8-360.webp 360w, inside-gs-8-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 8 of The Social Media Game Strategy: Two games, pick one" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></button><figcaption>p.8 · Two games, pick one</figcaption></figure>
-          <figure class="in-page"><img src="inside-gs-19-360.webp" srcset="inside-gs-19-360.webp 360w, inside-gs-19-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 19 of The Social Media Game Strategy: Your game plan" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.19 · Your game plan</figcaption></figure>
-            </div>
+      <div class="db-text">
+        <p class="db-hook"><b>The problem it fixes:</b> you’re getting views, but not from people who would ever buy. This database explains who is watching on social media, what each type of person wants, and how to reach the ones who become customers.</p>
+        <figure class="db-quote"><blockquote>"Social media is one giant game of attention, and like every game, it has players, and every player wants something."</blockquote><figcaption>From The Social Media Game Strategy</figcaption></figure>
+        <div class="db-buy"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-social-media-game-strategy/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="strategy" data-cta="ebooks-strategy">Buy now</a><a href="book-game-strategy.html" class="db-link" data-cta="ebooks-strategy-page">See inside →</a></div>
+      </div>
+      <div class="db-side">
+        <p class="db-lab">Look inside</p>
+        <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
+        <div class="in-panel in-mini" data-c="red" data-stage="in">
+          <div class="in-pages">
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-players.mp4" data-poster="voiced-players-poster.webp" data-title="The 7 players" data-guide="The Social Media Game Strategy" data-sku="strategy" data-href="https://whop.com/metaneo/the-social-media-game-strategy/" aria-label="Play the lesson: The 7 players (0:41)"><img src="inside-gs-4-360.webp" srcset="inside-gs-4-360.webp 360w, inside-gs-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Social Media Game Strategy: The 7 players" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.4 · The 7 players</figcaption></figure>
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-gs-ch03.mp4" data-poster="lesson-gs-ch03-poster.webp" data-title="Two games, pick one" data-guide="The Social Media Game Strategy" data-sku="strategy" data-href="https://whop.com/metaneo/the-social-media-game-strategy/" aria-label="Play the lesson: Two games, pick one (0:48)"><img src="inside-gs-8-360.webp" srcset="inside-gs-8-360.webp 360w, inside-gs-8-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 8 of The Social Media Game Strategy: Two games, pick one" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></button><figcaption>p.8 · Two games, pick one</figcaption></figure>
+            <figure class="in-page"><img src="inside-gs-19-360.webp" srcset="inside-gs-19-360.webp 360w, inside-gs-19-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 19 of The Social Media Game Strategy: Your game plan" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.19 · Your game plan</figcaption></figure>
           </div>
         </div>
       </div>
-    </div>
+      <details class="db-more">
+        <summary><span>What you’ll learn</span><small>10 topics</small><i aria-hidden="true"></i></summary>
+        <ol>
+          <li>7 players</li>
+          <li>What every player wants</li>
+          <li>The two games</li>
+          <li>Winning awareness</li>
+          <li>Winning conversion</li>
+          <li>One topic, two games</li>
+          <li>Where winning ideas come from</li>
+          <li>Does this work for my business? (6 business types)</li>
+          <li>Game plan worksheet</li>
+          <li>Checklists</li>
+        </ol>
+      </details>
+    </article>
 
     <!-- BOOK 2 -->
-    <div class="book-block rev reveal rise" data-rise="70">
-      <div class="book-vis" data-stage="cover">
-        <div class="glowmark" style="background:radial-gradient(circle,rgba(217,154,43,.12),transparent 70%)"></div>
-        <picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Content Engine Playbook ebook cover" width="480" height="763" loading="lazy" decoding="async"></picture>
-        <div class="bv-num">Part 2</div>
-        <h3 class="bv-title">The Content Engine<br>Playbook</h3>
-        <p class="bv-sub">21 pages</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="engine" data-cta="ebooks-engine" style="padding:9px 16px;font-size:12px">Buy now</a></div>
+    <article class="db reveal rise" data-rise="70" data-tone="ce">
+      <div class="db-cover" data-stage="cover"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:700px) 120px, 230px" alt="The Content Engine Playbook ebook cover" width="480" height="763" loading="lazy" decoding="async"></picture></div>
+      <div class="db-head">
+        <p class="db-num">Part 2</p>
+        <h3>The Content Engine Playbook</h3>
+        <p class="db-sub">21 pages</p>
       </div>
-      <div class="book-content">
-        <p class="bc-tag">What you’ll learn</p>
-        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you post a lot, but it never turns into leads or sales. This database shows you how to pick one platform and set up a routine that gets people to message you and buy.</p>
-        <ul class="ch-list">
-                    <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>Where to play: the 4-step filter</strong></div></li>
-          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>Filter 1: lay out every option</strong></div></li>
-          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>Filter 2: each platform&rsquo;s hero content type</strong></div></li>
-          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>Filter 3: where your buyers actually are</strong></div></li>
-          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Filter 4: the tiebreaker</strong></div></li>
-          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>Your platform decision (worksheet)</strong></div></li>
-          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Build the engine: research, remix, accordion, consistency, comments, capture, sell</strong></div></li>
-          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>One video, all the way to money</strong></div></li>
-          <li class="ch-item"><span class="ch-n">9</span><div class="ch-text"><strong>Your first 30 days</strong></div></li>
-        </ul>
-        <div class="ch-quote"><p>"A weak fisherman in a pond full of fish will eat better than an expert fisherman in an empty one."</p><cite>From The Content Engine Playbook</cite></div>
-        <div class="bk-inside">
-          <p class="bc-tag">Look inside</p>
-          <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
-          <div class="in-panel in-mini" data-c="gold" data-stage="in">
-            <div class="in-pages">
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch01.mp4" data-poster="lesson-ce-ch01-poster.webp" data-title="The 4-step filter" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The 4-step filter (0:44)"><img src="inside-ce-4-360.webp" srcset="inside-ce-4-360.webp 360w, inside-ce-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Content Engine Playbook: The 4-step filter" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:44</span></button><figcaption>p.4 · The 4-step filter</figcaption></figure>
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-engine.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: Build the engine (0:41)"><img src="inside-ce-12-360.webp" srcset="inside-ce-12-360.webp 360w, inside-ce-12-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 12 of The Content Engine Playbook: Now the real work starts" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.12 · Now the real work starts</figcaption></figure>
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch03.mp4" data-poster="lesson-ce-ch03-poster.webp" data-title="The accordion" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The accordion (0:41)"><img src="inside-ce-14-360.webp" srcset="inside-ce-14-360.webp 360w, inside-ce-14-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 14 of The Content Engine Playbook: The accordion, quality then quantity then quality" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.14 · The accordion</figcaption></figure>
-            </div>
+      <div class="db-text">
+        <p class="db-hook"><b>The problem it fixes:</b> you post a lot, but it never turns into leads or sales. This database shows you how to pick one platform and set up a routine that gets people to message you and buy.</p>
+        <figure class="db-quote"><blockquote>"A weak fisherman in a pond full of fish will eat better than an expert fisherman in an empty one."</blockquote><figcaption>From The Content Engine Playbook</figcaption></figure>
+        <div class="db-buy"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="engine" data-cta="ebooks-engine">Buy now</a><a href="book-content-engine.html" class="db-link" data-cta="ebooks-engine-page">See inside →</a></div>
+      </div>
+      <div class="db-side">
+        <p class="db-lab">Look inside</p>
+        <p class="bk-note">Three of the 21 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
+        <div class="in-panel in-mini" data-c="gold" data-stage="in">
+          <div class="in-pages">
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch01.mp4" data-poster="lesson-ce-ch01-poster.webp" data-title="The 4-step filter" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The 4-step filter (0:44)"><img src="inside-ce-4-360.webp" srcset="inside-ce-4-360.webp 360w, inside-ce-4-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 4 of The Content Engine Playbook: The 4-step filter" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:44</span></button><figcaption>p.4 · The 4-step filter</figcaption></figure>
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-engine.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: Build the engine (0:41)"><img src="inside-ce-12-360.webp" srcset="inside-ce-12-360.webp 360w, inside-ce-12-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 12 of The Content Engine Playbook: Now the real work starts" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.12 · Now the real work starts</figcaption></figure>
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch03.mp4" data-poster="lesson-ce-ch03-poster.webp" data-title="The accordion" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The accordion (0:41)"><img src="inside-ce-14-360.webp" srcset="inside-ce-14-360.webp 360w, inside-ce-14-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 14 of The Content Engine Playbook: The accordion, quality then quantity then quality" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.14 · The accordion</figcaption></figure>
           </div>
         </div>
       </div>
-    </div>
+      <details class="db-more">
+        <summary><span>What you’ll learn</span><small>9 topics</small><i aria-hidden="true"></i></summary>
+        <ol>
+          <li>Where to play: the 4-step filter</li>
+          <li>Filter 1: lay out every option</li>
+          <li>Filter 2: each platform&rsquo;s hero content type</li>
+          <li>Filter 3: where your buyers actually are</li>
+          <li>Filter 4: the tiebreaker</li>
+          <li>Your platform decision (worksheet)</li>
+          <li>Build the engine: research, remix, accordion, consistency, comments, capture, sell</li>
+          <li>One video, all the way to money</li>
+          <li>Your first 30 days</li>
+        </ol>
+      </details>
+    </article>
 
     <!-- BOOK 3 -->
-    <div class="book-block reveal rise" data-rise="70">
-      <div class="book-vis" data-stage="cover">
-        <div class="glowmark"></div>
-        <picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Algorithm Decoded ebook cover" width="480" height="801" loading="lazy" decoding="async"></picture>
-        <div class="bv-num">Part 3</div>
-        <h3 class="bv-title">The Algorithm Decoded</h3>
-        <p class="bv-sub">22 pages</p>
-        <div class="bv-price-row"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber-line" data-sku="algorithm" data-cta="ebooks-algorithm" style="padding:9px 16px;font-size:12px">Buy now</a></div>
+    <article class="db reveal rise" data-rise="70" data-tone="alg">
+      <div class="db-cover" data-stage="cover"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:700px) 120px, 230px" alt="The Algorithm Decoded ebook cover" width="480" height="801" loading="lazy" decoding="async"></picture></div>
+      <div class="db-head">
+        <p class="db-num">Part 3</p>
+        <h3>The Algorithm Decoded</h3>
+        <p class="db-sub">22 pages</p>
       </div>
-      <div class="book-content">
-        <p class="bc-tag">What you’ll learn</p>
-        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you post good stuff, but barely anyone sees it. This database explains, in plain English, how the app decides who sees your posts and how to get shown to more people.</p>
-        <ul class="ch-list">
-                    <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>Real results from a Pilates studio</strong></div></li>
-          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>The matchmaker</strong></div></li>
-          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>Digital fingerprint</strong></div></li>
-          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>The 200-person test</strong></div></li>
-          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Boost, retry or stop (why you&rsquo;re stuck at 200 views)</strong></div></li>
-          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>2-step hack</strong></div></li>
-          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Fit score</strong></div></li>
-          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>The 3 numbers</strong></div></li>
-          <li class="ch-item"><span class="ch-n">9</span><div class="ch-text"><strong>4 Horsemen</strong></div></li>
-          <li class="ch-item"><span class="ch-n">10</span><div class="ch-text"><strong>5 ways to get comments</strong></div></li>
-          <li class="ch-item"><span class="ch-n">11</span><div class="ch-text"><strong>Cake and icing</strong></div></li>
-          <li class="ch-item"><span class="ch-n">12</span><div class="ch-text"><strong>Steal from what&rsquo;s already working</strong></div></li>
-          <li class="ch-item"><span class="ch-n">13</span><div class="ch-text"><strong>Pre-post checklist</strong></div></li>
-          <li class="ch-item"><span class="ch-n">14</span><div class="ch-text"><strong>10-video tracker</strong></div></li>
-        </ul>
-        <div class="ch-quote"><p>"It’s not random. It’s a machine with one job, and it does that job the same way every single time."</p><cite>From The Algorithm Decoded</cite></div>
-        <div class="bk-inside">
-          <p class="bc-tag">Look inside</p>
-          <p class="bk-note">Three of the 22 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
-          <div class="in-panel in-mini" data-c="cyan" data-stage="in">
-            <div class="in-pages">
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-after-post.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: What happens after you post (0:38)"><img src="inside-alg-6-360.webp" srcset="inside-alg-6-360.webp 360w, inside-alg-6-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 6 of The Algorithm Decoded: What happens after you post" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.6 · What happens after you post</figcaption></figure>
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch03.mp4" data-poster="lesson-alg-ch03-poster.webp" data-title="The 200-person test" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: The 200-person test (0:45)"><img src="inside-alg-8-360.webp" srcset="inside-alg-8-360.webp 360w, inside-alg-8-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 8 of The Algorithm Decoded: The 200-person test" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:45</span></button><figcaption>p.8 · The 200-person test</figcaption></figure>
-          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch10.mp4" data-poster="lesson-alg-ch10-poster.webp" data-title="Focus on the cake" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: Focus on the cake (0:38)"><img src="inside-alg-18-360.webp" srcset="inside-alg-18-360.webp 360w, inside-alg-18-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 18 of The Algorithm Decoded: Focus on the cake" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.18 · Focus on the cake</figcaption></figure>
-            </div>
+      <div class="db-text">
+        <p class="db-hook"><b>The problem it fixes:</b> you post good stuff, but barely anyone sees it. This database explains, in plain English, how the app decides who sees your posts and how to get shown to more people.</p>
+        <figure class="db-quote"><blockquote>"It’s not random. It’s a machine with one job, and it does that job the same way every single time."</blockquote><figcaption>From The Algorithm Decoded</figcaption></figure>
+        <div class="db-buy"><span class="bv-price">£19.99</span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="algorithm" data-cta="ebooks-algorithm">Buy now</a><a href="book.html" class="db-link" data-cta="ebooks-algorithm-page">See inside →</a></div>
+      </div>
+      <div class="db-side">
+        <p class="db-lab">Look inside</p>
+        <p class="bk-note">Three of the 22 pages, exactly as they are in the PDF. Press <b>Watch</b> on a page for its short animated lesson.</p>
+        <div class="in-panel in-mini" data-c="cyan" data-stage="in">
+          <div class="in-pages">
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-after-post.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: What happens after you post (0:38)"><img src="inside-alg-6-360.webp" srcset="inside-alg-6-360.webp 360w, inside-alg-6-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 6 of The Algorithm Decoded: What happens after you post" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.6 · What happens after you post</figcaption></figure>
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch03.mp4" data-poster="lesson-alg-ch03-poster.webp" data-title="The 200-person test" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: The 200-person test (0:45)"><img src="inside-alg-8-360.webp" srcset="inside-alg-8-360.webp 360w, inside-alg-8-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 8 of The Algorithm Decoded: The 200-person test" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:45</span></button><figcaption>p.8 · The 200-person test</figcaption></figure>
+            <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch10.mp4" data-poster="lesson-alg-ch10-poster.webp" data-title="Focus on the cake" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: Focus on the cake (0:38)"><img src="inside-alg-18-360.webp" srcset="inside-alg-18-360.webp 360w, inside-alg-18-720.webp 720w" sizes="(max-width:760px) 31vw, 170px" alt="Page 18 of The Algorithm Decoded: Focus on the cake" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.18 · Focus on the cake</figcaption></figure>
           </div>
         </div>
       </div>
-    </div>
+      <details class="db-more">
+        <summary><span>What you’ll learn</span><small>14 topics</small><i aria-hidden="true"></i></summary>
+        <ol>
+          <li>Real results from a Pilates studio</li>
+          <li>The matchmaker</li>
+          <li>Digital fingerprint</li>
+          <li>The 200-person test</li>
+          <li>Boost, retry or stop (why you&rsquo;re stuck at 200 views)</li>
+          <li>2-step hack</li>
+          <li>Fit score</li>
+          <li>The 3 numbers</li>
+          <li>4 Horsemen</li>
+          <li>5 ways to get comments</li>
+          <li>Cake and icing</li>
+          <li>Steal from what&rsquo;s already working</li>
+          <li>Pre-post checklist</li>
+          <li>10-video tracker</li>
+        </ol>
+      </details>
+    </article>
   </div>
 </section>
 
-<section class="sec bundle" id="series">
+<section class="sec series px-lib" id="series">
+  <div class="px-sky" aria-hidden="true"><img src="galaxy-still-1500.webp" srcset="galaxy-still-800.webp 800w, galaxy-still-1500.webp 1500w" sizes="(max-width:860px) 1000px, 1500px" alt="" width="1500" height="844" loading="lazy" decoding="async"></div>
   <div class="wrap">
-    <div class="bundle-inner reveal">
-      <div class="bundle-body">
-        <div>
-          <div class="btag">The Meta Neo Series</div>
-          <h2>Get all three databases together</h2>
-          <p class="bdesc">Game Strategy covers who is watching and what they want. Content Engine covers how to post and how to sell. Algorithm Decoded covers how the app decides who sees you.</p>
-          <div class="bcovers" style="margin-top:30px">
+    <div class="px-head reveal">
+      <p class="btag">The Meta Neo Series</p>
+      <h2>Get all three databases together</h2>
+      <p class="bdesc">Game Strategy covers who is watching and what they want. Content Engine covers how to post and how to sell. Algorithm Decoded covers how the app decides who sees you.</p>
+          <div class="bcovers">
             <picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture>
             <picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture>
             <picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture>
           </div>
-        </div>
-        <div>
-          <div class="bprow"><span class="bnow">£44.99</span></div>
-          <span class="bsave">Three databases, the free database and the Bonus Pack</span>
-          <ul class="bincludes">
-            <li>The Social Media Game Strategy (£19.99 on its own)</li>
-            <li>The Content Engine Playbook (£19.99 on its own)</li>
-            <li>The Algorithm Decoded (£19.99 on its own)</li>
-            <li>Social Media Monetisation 2026, the free database</li>
-            <li>The Creator Bonus Pack, six extra files (see below)</li>
-            <li>One-time payment, read on any device</li>
-          </ul>
-          <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber" style="width:100%">Get the Series for <b>£44.99</b></a>
-        </div>
-      </div>
+    </div>
+    <div class="reveal d1">
+          <div class="plan plan-feat">
+            <p class="pl-badge">Best value</p>
+            <div class="pl-head">
+              <h3 class="pl-name">The Series</h3>
+              <p class="pl-sub">All three, plus the Bonus Pack.</p>
+              <div class="pl-cost"><p class="pl-price">£44.99</p><p class="pl-per"><s>£59.97</s>one time</p></div>
+            </div>
+            <ul class="pl-list">
+              <li class="pl-top"><span class="pl-ic" data-i="teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 4h5v16H9zM14.6 5.4l3.6-1 3.4 14.4-3.6 1z"/></svg></span><span><b>All three databases</b><small>Game Strategy, Content Engine and Algorithm Decoded, £19.99 each on their own</small></span></li>
+              <li><span class="pl-ic" data-i="pink" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 11.5h15V20h-15zM3 7.5h18v4H3zM12 7.5V20M12 7.5C8.8 7.5 7.4 6.3 7.4 5S9.7 2.8 12 7.5C14.3 2.8 16.6 3.7 16.6 5S15.2 7.5 12 7.5z"/></svg></span><span><b>The Creator Bonus Pack</b><small><a href="#bonus" data-cta="library-bonus">Six extra files</a> you only get with the Series</small></span></li>
+              <li><span class="pl-ic" data-i="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.6v13.6c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.9zM12 6.5V20"/></svg></span><span><b>Social Media Monetisation 2026</b><small>The free database, also free to everyone</small></span></li>
+              <li><span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9.7L12.3 8v8"/></svg></span><span><b>One-time payment</b><small>No subscription. Read on any device</small></span></li>
+            </ul>
+            <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="pl-btn" data-sku="series" data-cta="library-series"><span>Get the Series for £44.99</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+            <p class="pl-note">Bought separately, the three databases cost £59.97. You save £14.98 and get the Bonus Pack too.</p>
+          </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="bonus" style="padding-top:30px">
+<section class="sec" id="bonus">
   <div class="wrap">
-    <h2 class="reveal rise" style="font-size:clamp(28px,4vw,52px);font-weight:600;margin-bottom:14px">The Creator Bonus Pack</h2>
-    <p class="reveal rise" style="color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px">Six extra files you only get with the Series.</p>
+    <h2 class="reveal rise">The Creator Bonus Pack</h2>
+    <p class="bonus-p reveal rise">Six extra files you only get with the Series.</p>
     <div class="bonusgrid">
       <div class="bonuscard reveal rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-ideas-192.webp 192w, bonus-ideas-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-ideas-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><h3>50 Content Ideas From 1 Topic</h3><p>Turn one topic into fifty different post ideas.</p></div>
       <div class="bonuscard reveal d1 rise" data-rise="90"><picture class="bicon" aria-hidden="true"><source srcset="bonus-hooks-192.webp 192w, bonus-hooks-384.webp 384w" sizes="(max-width:560px) 72px, 96px" type="image/webp"><img src="bonus-hooks-192.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></picture><h3>100 Ways To Go Viral</h3><p>A hundred opening lines for Reels, carousels and captions, with blanks for you to fill in.</p></div>
@@ -520,39 +668,46 @@
 </section>
 
 <!-- THE AI GUIDES: sold on their own, not part of the Series -->
-<section class="sec" id="ai" style="padding-top:30px">
+<section class="sec" id="ai">
   <div class="wrap">
     <div class="catsec-head reveal rise">
       <h2>The AI databases</h2>
       <p>How to use AI to build your videos, your website and the face of your brand.</p>
     </div>
-    <div class="book-block reveal rise" data-rise="70">
-      <div class="book-vis" data-stage="cover">
-        <div class="glowmark" style="background:radial-gradient(circle,rgba(98,184,244,.13),transparent 70%)"></div>
-        <picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:880px) 320px, 280px" alt="The AI Animation Method ebook cover" width="480" height="784" loading="lazy" decoding="async"></picture>
-        <div class="bv-num">New</div>
-        <h3 class="bv-title">The AI Animation<br>Method</h3>
-        <p class="bv-sub">71 pages, seven video projects and a skill for Claude</p>
-        <div class="bv-price-row"><span class="bv-price">£39.99</span><button type="button" class="btn btn-amber-line ani-btn" data-notify="The AI Animation Method" data-cta="ebooks-animation">Get notified</button></div>
+    <article class="db reveal rise" data-rise="70" data-tone="ani">
+      <div class="db-cover" data-stage="cover"><picture class="b3d" data-tone="ani"><img src="book3d-ai-animation-480.webp" srcset="book3d-ai-animation-240.webp 240w, book3d-ai-animation-480.webp 480w, book3d-ai-animation-760.webp 760w" sizes="(max-width:700px) 120px, 230px" alt="The AI Animation Method ebook cover" width="480" height="784" loading="lazy" decoding="async"></picture></div>
+      <div class="db-head">
+        <p class="db-num">New</p>
+        <h3>The AI Animation Method</h3>
+        <p class="db-sub">71 pages, seven video projects and a skill for Claude</p>
+      </div>
+      <div class="db-text">
+        <p class="db-hook"><b>The problem it fixes:</b> you know videos would help your business, but you don’t want to film yourself or learn an editing app. This database shows you how to make them by typing to an AI.</p>
+        <p class="db-note">It also covers ads, a video a day on autopilot, making videos for clients and a pack of prompts to copy. You need a computer and an AI plan. We use Claude, at about £20 a month.</p>
+        <div class="db-buy"><span class="bv-price">£39.99</span><button type="button" class="btn btn-amber ani-btn" data-notify="The AI Animation Method" data-cta="ebooks-animation">Get notified</button><a href="book-ai-animation.html" class="db-link" data-cta="ebooks-animation-page">See everything you get →</a></div>
         <p class="ani-when">On sale soon, when our new shop opens. Leave your email and we’ll tell you.</p>
       </div>
-      <div class="book-content">
-        <p class="bc-tag">What you’ll learn</p>
-        <p class="bc-hook"><strong style="color:var(--ink)">The problem it fixes:</strong> you know videos would help your business, but you don’t want to film yourself or learn an editing app. This database shows you how to make them by typing to an AI.</p>
-        <ul class="ch-list">
-          <li class="ch-item"><span class="ch-n">1</span><div class="ch-text"><strong>Pick a topic worth explaining</strong></div></li>
-          <li class="ch-item"><span class="ch-n">2</span><div class="ch-text"><strong>Write the script</strong></div></li>
-          <li class="ch-item"><span class="ch-n">3</span><div class="ch-text"><strong>Choose the look from a reference</strong></div></li>
-          <li class="ch-item"><span class="ch-n">4</span><div class="ch-text"><strong>Make the images, only if you need them</strong></div></li>
-          <li class="ch-item"><span class="ch-n">5</span><div class="ch-text"><strong>Build the scene with AI</strong></div></li>
-          <li class="ch-item"><span class="ch-n">6</span><div class="ch-text"><strong>Put it on the beat</strong></div></li>
-          <li class="ch-item"><span class="ch-n">7</span><div class="ch-text"><strong>Voice and sound</strong></div></li>
-          <li class="ch-item"><span class="ch-n">8</span><div class="ch-text"><strong>Check it, then post it</strong></div></li>
-        </ul>
-        <p class="ani-note">It also covers ads, a video a day on autopilot, making videos for clients and a pack of prompts to copy. You need a computer and an AI plan. We use Claude, at about £20 a month.</p>
-        <a href="book-ai-animation.html" class="ani-link" data-cta="ebooks-animation-page">See everything you get →</a>
+      <div class="db-side">
+        <p class="db-lab">Made this way</p>
+        <div class="db-reels">
+          <button type="button" class="in-play rl-card" data-reel data-video="reel-camera.mp4" data-preview="reel-camera-peek.mp4" data-poster="reel-camera.webp" data-title="You don’t need a £2,000 camera" aria-label="Play the reel: You don’t need a £2,000 camera (0:40)"><span class="rl-pic"><img src="reel-camera.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:40</span></span><span class="rl-t">You don’t need a £2,000 camera</span></button>
+          <button type="button" class="in-play rl-card" data-reel data-video="reel-automation.mp4" data-preview="reel-automation-peek.mp4" data-poster="reel-automation.webp" data-title="How AI automation works" aria-label="Play the reel: How AI automation works (0:48)"><span class="rl-pic"><img src="reel-automation.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:48</span></span><span class="rl-t">How AI automation works</span></button>
+        </div>
       </div>
-    </div>
+      <details class="db-more">
+        <summary><span>What you’ll learn</span><small>8 steps</small><i aria-hidden="true"></i></summary>
+        <ol>
+          <li>Pick a topic worth explaining</li>
+          <li>Write the script</li>
+          <li>Choose the look from a reference</li>
+          <li>Make the images, only if you need them</li>
+          <li>Build the scene with AI</li>
+          <li>Put it on the beat</li>
+          <li>Voice and sound</li>
+          <li>Check it, then post it</li>
+        </ol>
+      </details>
+    </article>
     <h3 class="gc-more reveal">Loading next</h3>
     <div class="gc-grid gc-two reveal">
         <button type="button" class="gc rs-soon" data-tone="ai" data-topic="ai" data-notify="Build your own AI influencer">
@@ -600,6 +755,7 @@
     <div class="lesson-top"><p class="lesson-title" id="lesson-title"></p><button type="button" class="lesson-x" aria-label="Close the video">&times;</button></div>
     <div class="iphone"><div class="iphone-screen"><span class="island" aria-hidden="true"></span><video controls controlslist="nodownload" playsinline preload="none"></video></div></div>
     <div class="lesson-foot"><span>From <span class="lesson-guide">The Algorithm Decoded</span> · <b>£19.99</b></span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="algorithm" data-cta="lesson">Get the database</a></div>
+    <div class="lesson-foot reel-foot" hidden><span>More on <b>@_metaneo_</b></span><a href="book-ai-animation.html" class="btn btn-amber" data-cta="reel-animation">See the database</a></div>
   </div>
 </dialog>
 </main>
