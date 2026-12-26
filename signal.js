@@ -732,3 +732,24 @@ document.addEventListener('click',function(e){
   });
   belt.addEventListener('focusout',function(){belt.classList.remove('held','flip');});
 })();
+
+/* ---- mission page: the words light up as they are read ----
+   Every word becomes a span, and the ones already passed get .on. Without this script, or
+   with reduced motion, the whole paragraph is simply lit. */
+(function(){
+  var p=document.querySelector('.mi-say');
+  if(!p||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var words=p.textContent.split(' '),was=-1,wait=false;
+  p.textContent='';
+  words.forEach(function(w,i){var s=document.createElement('span');s.textContent=w;p.append(i?' ':'',s);});
+  var all=p.children;
+  function draw(){
+    wait=false;
+    var r=p.getBoundingClientRect(),h=innerHeight,n=Math.round((h*.8-r.top)/(r.height+h*.22)*all.length);
+    n=Math.max(0,Math.min(all.length,n));if(n===was)return;was=n;
+    for(var i=0;i<all.length;i++)all[i].classList.toggle('on',i<n);
+  }
+  function ask(){if(!wait){wait=true;requestAnimationFrame(draw);}}
+  p.classList.add('go');draw();
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask,{passive:true});
+})();

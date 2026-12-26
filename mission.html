@@ -27,17 +27,102 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
-<style>
-.hl{color:var(--cyan);display:block}
-.mpage.mission{padding:130px 0 40px}
-.mpage h1{font-size:clamp(34px,5.4vw,64px);font-weight:600;line-height:.98;margin:16px 0 26px;letter-spacing:-.02em}
-.msec,.msec.mission{padding:70px 0 10px}
-.msec h2{font-size:clamp(24px,3.2vw,36px);margin:14px 0 14px;letter-spacing:-.015em}
-.msec .mp{font-size:16.5px;color:#ccd3de;line-height:1.7;max-width:640px}
-.mcta{display:flex;gap:14px;flex-wrap:wrap;margin:40px 0 80px}
-@media(max-width:540px){.mpage.mission{padding-top:110px}.msec,.msec.mission{padding-top:56px}}
-</style>
 <link rel="stylesheet" href="features.css" />
+<style>
+/* THE TOP: words on the left, and a staircase of phones climbing to the light on the right.
+   --gw and --gh are the picture's size. They follow the window's height too, so the whole
+   staircase, first step to sunrise, is on screen before anyone scrolls. */
+.eb-hero.mi-hero{--top:112px;--gw:clamp(1000px,min(100vw,(100svh - 150px) * 2.23),2200px);--gh:calc(var(--gw) * .5625);display:flex;align-items:center;min-height:calc(var(--gh) * .797 + var(--top) + 38px);padding:96px 0 40px;text-align:left}
+.mi-hero .wrap{width:100%}
+.eb-hero.mi-hero h1{max-width:9.2em;font-size:clamp(38px,min(5.2vw,9.4vh),76px)}
+.eb-hero.mi-hero .sub{margin:18px 0 32px;font-size:clamp(18px,1.7vw,23px)}
+.mi-hero .eb-ctas{justify-content:flex-start}
+.mi-ghost{background:rgba(140,175,205,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mi-ghost::before{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.12) 50%,rgba(255,255,255,.3))}
+.mi-sky{position:absolute;inset:0 0 calc(var(--gh) * -.16);z-index:-1;overflow:hidden;pointer-events:none;--low:linear-gradient(180deg,#000 calc(100% - var(--gh) * .3),transparent calc(100% - 16px));-webkit-mask-image:var(--low);mask-image:var(--low)}
+.mi-land{position:absolute;right:max(0px,(100vw - 2200px) / 2);top:calc(var(--top) - var(--gh) * .085);width:var(--gw);height:var(--gh);overflow:hidden;transform-origin:88% 9%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent)}
+.mi-land img{display:block;width:100%;height:100%}
+@media(min-width:2201px){.mi-sky{mask-image:var(--low),linear-gradient(90deg,#000 calc(50% + 880px),transparent calc(50% + 1100px));mask-composite:intersect}}
+/* the sunrise, slowly breathing */
+.mi-sun{position:absolute;left:88%;top:8.5%;width:34%;height:44%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,196,104,.4),rgba(255,170,70,.12) 45%,transparent);mix-blend-mode:screen;animation:miSun 8s ease-in-out infinite alternate}
+@keyframes miSun{from{opacity:.15}to{opacity:.9}}
+/* the steps light up from the first one when the page opens: a shade lifts off the picture */
+.mi-dark{position:absolute;left:0;right:0;top:0;height:250%;background:linear-gradient(0deg,transparent 40%,rgba(4,6,11,.86) 60%);transform:translateY(-60%);animation:miLit 2.8s cubic-bezier(.45,.05,.4,1) .25s backwards}
+@keyframes miLit{from{transform:none}to{transform:translateY(-60%)}}
+/* then a light keeps climbing. Colour-dodge only lifts what already glows, so it runs along the edges of the steps */
+.mi-climb{position:absolute;left:48%;right:0;top:0;height:28%;background:radial-gradient(closest-side,rgba(240,228,205,.46),transparent);mix-blend-mode:color-dodge;opacity:0;animation:miClimb 6.5s cubic-bezier(.3,.1,.5,1) 3.4s infinite}
+@keyframes miClimb{0%{transform:translate(-12%,190%);opacity:0}12%{opacity:1}62%{opacity:.85}80%,100%{transform:translate(18%,-45%);opacity:0}}
+/* scrolling climbs towards the light */
+.scrolly .mi-land{scale:calc(1 + var(--h,0) * .42)}
+
+/* WHY: the words light up as they are read */
+.mi-why,.mi-learn,.mi-watch,.mi-end{position:relative;z-index:1}
+.mi-why{padding:clamp(76px,12vh,130px) 0 clamp(84px,14vh,150px)}
+.mi-why .wrap{max-width:1040px}
+.mi-why h2{font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--cyan);margin-bottom:20px}
+.mi-say{font-size:clamp(23px,3.35vw,42px);font-weight:500;line-height:1.32;letter-spacing:-.028em;color:#eef3f8}
+.mi-say.go span{color:#566375;transition:color .4s}
+.mi-say.go span.on{color:#eef3f8}
+
+/* WHAT TO LEARN: three cards that rise like the steps, then two more */
+.mi-learn{padding:0 0 100px}
+.mi-learn h2,.mi-watch h2{font-size:clamp(30px,4.2vw,54px);line-height:1.04;letter-spacing:-.04em}
+.mi-steps,.mi-also{list-style:none;display:grid;gap:18px}
+.mi-steps{grid-template-columns:repeat(3,1fr);margin-top:-14px}
+.mi-also{grid-template-columns:repeat(2,1fr);margin-top:18px}
+.mi-card{position:relative;display:flex;flex-direction:column;padding:26px;border-radius:26px;--c:47,214,221;background:linear-gradient(180deg,rgba(var(--c),.13),rgba(var(--c),.02) 46%),rgba(13,17,25,.86);box-shadow:inset 0 0 0 1px rgba(170,200,235,.13),inset 0 1.5px 0 rgba(var(--c),.75),0 -18px 50px -26px rgba(var(--c),.55)}
+.mi-steps .mi-card:nth-child(1){margin-top:112px}
+.mi-steps .mi-card:nth-child(2){margin-top:56px;--c:150,118,255}
+.mi-steps .mi-card:nth-child(3){--c:250,176,72}
+.mi-also .mi-card{--c:150,180,215;box-shadow:inset 0 0 0 1px rgba(170,200,235,.13)}
+.mi-n{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:19px;font-weight:600;color:#fff;background:rgba(var(--c),.16);box-shadow:inset 0 0 0 1.5px rgb(var(--c)),0 0 22px -4px rgba(var(--c),.8)}
+.mi-card h3{margin:20px 0 9px;font-size:clamp(20px,1.9vw,24px);line-height:1.15;letter-spacing:-.025em}
+.mi-card p{font-size:16px;line-height:1.55;color:#bcc7d4}
+.mi-card p strong{color:#fff;font-weight:600}
+.mi-in{list-style:none;margin-top:auto;padding-top:22px}
+.mi-in li{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 0;border-top:1px solid rgba(170,200,235,.13)}
+.mi-in li:last-child{padding-bottom:0}
+.mi-in img{flex:0 0 auto;width:34px;height:auto}
+@media(min-width:761px){.mi-one .mi-in img{width:88px;margin:6px 6px 0 0}.mi-also .mi-one .mi-in img{width:104px}}
+.mi-in span{flex:1 1 auto;min-width:0}
+.mi-in a,.mi-t{display:block;font-size:15.5px;font-weight:600;line-height:1.3;color:var(--ink)}
+.mi-in a::after{content:"→";margin-left:.4em;color:var(--cyan)}
+.mi-in a:hover{color:var(--cyan)}
+.mi-in small{display:block;margin-top:3px;font-size:13.5px;color:#93a0b1}
+.mi-in small b{font-weight:600;color:var(--cyan)}
+.mi-in .soon small b{color:#aeb9c7}
+.mi-in .nbtn{flex:0 0 auto;margin-left:auto}
+
+.mi-watch{padding:0 0 70px}
+.mi-watch p{max-width:39em;margin-top:16px;font-size:17px;line-height:1.6;color:#c3ceda}
+.mi-end{padding:0 0 92px}
+.mi-end .an-next{margin-top:0}
+@media(max-width:1060px){.mi-card{padding:22px}.mi-in .soon{flex-wrap:wrap}.mi-steps .mi-card:nth-child(1){margin-top:84px}.mi-steps .mi-card:nth-child(2){margin-top:42px}}
+/* tablets and phones: the words, then the tall picture under them */
+@media(max-width:900px){
+  .eb-hero.mi-hero{--gw:min(100vw,620px);--gh:calc(var(--gw) * 1.7778);display:block;min-height:0;padding:112px 0 calc(var(--gh) * .47 + 44px);text-align:center}
+  .eb-hero.mi-hero h1{max-width:11em;margin:0 auto;font-size:clamp(36px,9.6vw,60px)}
+  .eb-hero.mi-hero .sub{margin:14px auto 24px}
+  .mi-hero .eb-ctas{justify-content:center}
+  .mi-sky{bottom:calc(var(--gh) * -.14)}
+  .mi-land{right:auto;left:50%;margin-left:calc(var(--gw) / -2);top:auto;bottom:0;transform-origin:66% 39%;-webkit-mask-image:linear-gradient(180deg,transparent 14%,#000 32%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent 14%,#000 32%,#000 86%,transparent)}
+  .mi-sun{left:66%;top:39%;width:70%;height:30%}
+  .mi-climb{left:4%;right:4%;top:auto;bottom:10%;height:20%}
+  @keyframes miClimb{0%{transform:none;opacity:0}12%{opacity:1}62%{opacity:.85}80%,100%{transform:translate(18%,-215%);opacity:0}}
+}
+@media(min-width:621px) and (max-width:900px){.mi-land picture{display:block;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+@media(max-width:760px){
+  .mi-learn{padding-bottom:76px}
+  .mi-steps,.mi-also{grid-template-columns:1fr;gap:14px}
+  .mi-steps{margin-top:26px}
+  .mi-also{margin-top:14px}
+  .mi-steps .mi-card:nth-child(n){margin-top:0}
+  .mi-in .soon{flex-wrap:nowrap}
+  .mi-watch{padding-bottom:52px}
+  .mi-end{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){.mi-sun,.mi-dark{animation:none}.mi-climb{display:none}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,10 +135,9 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
-<header class="nav scrolled" id="nav">
+<header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
     <nav class="nav-links">
@@ -69,22 +153,90 @@
 </header>
 
 <main>
-<section class="mpage mission">
-  <div class="wrap narrow">
-    <span class="eyebrow reveal in">Why Meta Neo exists</span>
-    <h1 class="reveal in">Running a business online has a new meta.<span class="hl">These databases teach it.</span></h1>
-    <p class="mp reveal in">I made Meta Neo Academy to help entrepreneurs understand how to run a business online in 2026 and 2027. A lot of people want to start but can’t make the first step, because they don’t understand the new meta of business, now that so much of it runs on social media platforms and AI.</p>
-    <p class="mp reveal in">It starts with how the platforms work, because they decide who sees you. Then you learn how to create content that gets you seen by the right people.</p>
-    <p class="mp reveal in"><strong>Learn both of those before you run ads.</strong> An ad pays to put your content in front of more people. If you don’t know how the platforms work, or how to make something people stop and watch, you can spend a lot of money on a post they scroll past. When you’ve already seen what works without ads, you know what to put money behind.</p>
-    <p class="mp reveal in">It’s also important to own your own products instead of relying on brand deals, and to know how to use AI to help you with your business.</p>
-    <p class="mp reveal in">These databases are the tools to start building with, whether you want to show your face or stay faceless. Each one is a step-by-step PDF in plain English.</p>
+<section class="eb-hero mi-hero">
+  <div class="mi-sky" aria-hidden="true">
+    <div class="mi-land">
+      <picture>
+        <source media="(max-width:900px)" srcset="steps-p-700.webp 700w, steps-p-1000.webp 1000w" sizes="min(100vw,620px)" type="image/webp" width="1000" height="1778">
+        <img src="steps-2000.webp" srcset="steps-1200.webp 1200w, steps-2000.webp 2048w" sizes="max(1000px,min(100vw,2200px))" alt="" width="2048" height="1152" fetchpriority="high" decoding="async">
+      </picture>
+      <i class="mi-sun"></i><i class="mi-dark"></i><i class="mi-climb"></i>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1 class="reveal in">Running a business online has a new meta.</h1>
+    <p class="sub reveal in">These databases teach it.</p>
+    <div class="eb-ctas reveal in">
+      <a href="ebooks.html" class="pill pill-lit" data-cta="mission">See the databases</a>
+      <a href="free.html" class="pill mi-ghost" data-cta="mission-free">Get the free one</a>
+    </div>
   </div>
 </section>
 
-<section class="msec">
+<section class="mi-why">
   <div class="wrap">
-    <h2 class="reveal rise">Watch the faceless lessons</h2>
-    <p class="mp reveal rise">Nobody appears on camera in any of these, and each one is under a minute. Press one to watch.</p>
+    <h2>Why Meta Neo exists</h2>
+    <p class="mi-say">I made Meta Neo Academy to help entrepreneurs understand how to run a business online in 2026 and 2027. A lot of people want to start but can’t make the first step, because they don’t understand the new meta of business, now that so much of it runs on social media platforms and AI.</p>
+  </div>
+</section>
+
+<section class="mi-learn" id="steps">
+  <div class="wrap">
+    <h2 class="reveal">What to learn, in order</h2>
+    <ol class="mi-steps">
+      <li class="mi-card reveal">
+        <span class="mi-n" aria-hidden="true">1</span>
+        <h3>How the platforms work</h3>
+        <p>It starts here, because they decide who sees you.</p>
+        <ul class="mi-in">
+          <li><img src="book3d-game-strategy-240.webp" alt="" width="240" height="370" loading="lazy" decoding="async"><span><a href="book-game-strategy.html">The Social Media Game Strategy</a><small>PDF · <b>On sale</b></small></span></li>
+          <li><img src="book3d-algorithm-240.webp" alt="" width="240" height="370" loading="lazy" decoding="async"><span><a href="book.html">The Algorithm Decoded</a><small>PDF · <b>On sale</b></small></span></li>
+        </ul>
+      </li>
+      <li class="mi-card mi-one reveal d1">
+        <span class="mi-n" aria-hidden="true">2</span>
+        <h3>Content that gets you seen</h3>
+        <p>Then you learn how to create content that gets you seen by the right people.</p>
+        <ul class="mi-in">
+          <li><img src="book3d-content-engine-240.webp" alt="" width="240" height="370" loading="lazy" decoding="async"><span><a href="book-content-engine.html">The Content Engine Playbook</a><small>PDF · <b>On sale</b></small></span></li>
+        </ul>
+      </li>
+      <li class="mi-card reveal d2">
+        <span class="mi-n" aria-hidden="true">3</span>
+        <h3>Then run ads</h3>
+        <p><strong>Learn both of those before you run ads.</strong> An ad pays to put your content in front of more people, and you can spend a lot of money on a post they scroll past. When you’ve already seen what works without ads, you know what to put money behind.</p>
+        <ul class="mi-in">
+          <li class="soon"><span><b class="mi-t">Ads Masterclass</b><small><b>Loading…</b></small></span><button type="button" class="nbtn" data-notify="Ads Masterclass" aria-label="Get notified: Ads Masterclass">Get notified</button></li>
+        </ul>
+      </li>
+    </ol>
+    <ul class="mi-also">
+      <li class="mi-card mi-one reveal">
+        <span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l7.5 4v9L12 20.5l-7.5-4v-9zM4.5 7.5l7.5 4 7.5-4M12 11.5v9"/></svg></span>
+        <h3>Own your own products</h3>
+        <p>It’s important to do this instead of relying on brand deals.</p>
+        <ul class="mi-in">
+          <li><img src="book3d-monetisation-240.webp" alt="" width="240" height="370" loading="lazy" decoding="async"><span><a href="free.html">Social Media Monetisation 2026</a><small>PDF · <b>Free</b></small></span></li>
+        </ul>
+      </li>
+      <li class="mi-card reveal d1">
+        <span class="pl-ic" data-i="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9zM18.5 16v4M16.5 18h4"/></svg></span>
+        <h3>AI for your business</h3>
+        <p>It’s also important to know how to use AI to help you run it.</p>
+        <ul class="mi-in">
+          <li><img src="book3d-ai-animation-240.webp" alt="" width="240" height="370" loading="lazy" decoding="async"><span><a href="book-ai-animation.html">The AI Animation Method</a><small>PDF · <b>On sale soon</b></small></span></li>
+          <li class="soon"><span><b class="mi-t">Build your own AI influencer</b><small>Next one · <b>Loading…</b></small></span><button type="button" class="nbtn" data-notify="Build your own AI influencer" aria-label="Get notified: Build your own AI influencer">Get notified</button></li>
+          <li class="soon"><span><b class="mi-t">How to build websites with AI</b><small>Includes hands-on lessons · <b>Loading…</b></small></span><button type="button" class="nbtn" data-notify="How to build websites with AI" aria-label="Get notified: How to build websites with AI">Get notified</button></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="mi-watch">
+  <div class="wrap">
+    <h2 class="reveal">Watch the faceless lessons</h2>
+    <p class="reveal">These databases are the tools to start building with, whether you want to show your face or stay faceless. Nobody appears on camera in any of these, and each one is under a minute.</p>
   </div>
   <div class="belt rl-belt rolls">
     <div class="belt-track">
@@ -100,27 +252,11 @@
   <button type="button" class="belt-stop">Pause</button>
 </section>
 
-<section class="msec mission">
-  <div class="wrap narrow">
-    <h2 class="reveal rise" id="covers">What the academy covers</h2>
-    <h3 class="mk reveal rise">Social media</h3>
-    <ul class="mlist reveal rise">
-      <li><span class="mt">How the platforms decide who sees you</span><span class="ms"><a href="ebooks.html#social">The three social media databases</a> · <b>On sale</b></span></li>
-      <li><span class="mt">Owning your own product instead of relying on brand deals</span><span class="ms"><a href="free.html">Social Media Monetisation 2026</a> · <b>Free</b></span></li>
-    </ul>
-    <h3 class="mk reveal rise">AI</h3>
-    <ul class="mlist reveal rise">
-      <li><span class="mt">Making videos for your business with AI, without filming</span><span class="ms"><a href="book-ai-animation.html">The AI Animation Method</a> · <b>On sale soon</b></span></li>
-      <li class="soon"><span class="mt">Building your own AI influencer and using it to run your business</span><span class="ms">Next one · <b>Loading…</b> <button type="button" class="nbtn" data-notify="Build your own AI influencer" aria-label="Get notified: Build your own AI influencer">Get notified</button></span></li>
-      <li class="soon"><span class="mt">How to build websites with AI, for your own business. Includes hands-on lessons</span><span class="ms"><b>Loading…</b> <button type="button" class="nbtn" data-notify="How to build websites with AI" aria-label="Get notified: How to build websites with AI">Get notified</button></span></li>
-    </ul>
-    <h3 class="mk reveal rise">Ads</h3>
-    <ul class="mlist reveal rise">
-      <li class="soon"><span class="mt">Ads Masterclass: running ads that bring in buyers</span><span class="ms"><b>Loading…</b> <button type="button" class="nbtn" data-notify="Ads Masterclass" aria-label="Get notified: Ads Masterclass">Get notified</button></span></li>
-    </ul>
-    <div class="mcta reveal rise">
-      <a href="ebooks.html" class="btn btn-cyan" data-cta="mission">See all the databases</a>
-      <a href="free.html" class="btn btn-ghost" data-cta="mission-free">Start with the free database</a>
+<section class="mi-end">
+  <div class="wrap">
+    <div class="an-next reveal">
+      <p><b>Ready to make the first step?</b> Start with the free database. It’s a 22-page PDF in plain English.</p>
+      <a href="free.html" data-cta="mission-end">Get the free database →</a>
     </div>
   </div>
 </section>
@@ -152,9 +288,5 @@
 </footer>
 
 <script src="signal.js"></script>
-<script>
-const secs=document.querySelectorAll('.policy-section'),lks=document.querySelectorAll('.sb-nav a');
-addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-140)c=s.id});lks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)});});
-</script>
 </body>
 </html>
