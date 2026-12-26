@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <!-- Cookie consent. Loads GA4, the Meta Pixel and the Whop Pixel only after consent (UK PECR). -->
 <script defer src="consent.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,28 +16,66 @@
 <meta property="og:site_name" content="Meta Neo Academy">
 <meta property="og:title" content="Why your social media isn't bringing in customers">
 <meta property="og:description" content="Three common reasons social media doesn’t bring in customers, how each one works, and how to tell which one you have.">
-<meta property="og:image" content="https://metaneoacademy.com/share-default.jpg">
+<meta property="og:image" content="https://metaneoacademy.com/share-article-customers.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meta Neo Academy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Why your social media isn't bringing in customers">
 <meta name="twitter:description" content="Three common reasons social media doesn’t bring in customers, how each one works, and how to tell which one you have.">
-<meta name="twitter:image" content="https://metaneoacademy.com/share-default.jpg">
+<meta name="twitter:image" content="https://metaneoacademy.com/share-article-customers.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="signal.css">
+<link rel="stylesheet" href="features.css">
 <style>
-.art{padding:118px 0 40px}
-.art .wrap{max-width:900px}
-.endcap{max-width:720px;margin:64px auto 0;border-top:1px solid var(--line);padding-top:40px}
-.endcap h3{font-size:22px;margin-bottom:12px}
-.endcap p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:22px}
-.endcap .btn{border-radius:999px}
-.crumbs{font-size:13.5px;color:var(--faint);margin-bottom:26px;text-align:center}
-.crumbs a{color:var(--muted)}
-.crumbs a:hover{color:var(--cyan)}
+/* THE TOP: the picture from the list, edge to edge, with the title in its dark sky */
+.ar-head{position:relative;isolation:isolate;display:flex;--hh:clamp(560px,88svh,1080px);height:var(--hh);padding-top:clamp(112px,16vh,160px)}
+.ar-head .wrap{width:100%}
+.ar-head .ar-pic{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 99%);mask-image:linear-gradient(180deg,#000 74%,transparent 99%)}
+.ar-head .ar-land{--w:max(100vw,var(--hh) * 1.6);left:50%;translate:-50% 0;top:clamp(56px,9.5vh,94px);transform-origin:66% 40%;animation:arIn 7s cubic-bezier(.16,.7,.2,1) backwards;transform:scale(1.07)}
+@keyframes arIn{from{transform:none}}
+.ar-head .ar-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,9,.72),rgba(3,5,9,.4) 34%,transparent 54%)}
+.ar-back{font-size:15px;font-weight:500}
+.ar-back a{color:#c3ceda}
+.ar-back a:hover{color:var(--cyan)}
+.ar-head h1{max-width:9.4em;margin-top:18px;font-size:clamp(34px,min(4.7vw,8.4vh),70px);font-weight:600;line-height:1.02;letter-spacing:-.045em;text-wrap:balance;color:#f6f9fc}
+.ar-head .sub{max-width:27em;margin-top:18px;font-size:clamp(16.5px,1.35vw,19px);line-height:1.5;color:#d5dee8;text-wrap:balance}
+.ar-head .ar-meta{margin-top:14px}
+.ar-body{position:relative;z-index:1;padding:clamp(20px,5vh,56px) 0 0;overflow-x:clip}
+/* the free database, at the end */
+.ar-free{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4vw,48px);max-width:840px;margin:86px auto 100px;padding:34px clamp(26px,4vw,46px);border-radius:30px;background:linear-gradient(120deg,rgba(47,214,221,.13),rgba(47,214,221,.02) 60%),rgba(13,17,25,.86);box-shadow:inset 0 0 0 1px rgba(170,200,235,.15),0 -20px 70px -34px rgba(47,214,221,.6)}
+.ar-free picture{width:clamp(116px,15vw,164px)}
+.ar-free h2{font-size:clamp(25px,2.8vw,34px);line-height:1.1;letter-spacing:-.032em}
+.ar-free p{margin:12px 0 22px;font-size:16.5px;line-height:1.6;color:#c3ceda}
+.ar-free .pill{display:inline-flex;min-height:54px;padding:0 28px;font-size:16px}
+@media(min-width:901px) and (max-width:1100px){
+  .ar-head{--hh:clamp(560px,78svh,860px)}
+  .ar-head .ar-land{--w:max(100vw,var(--hh) * 1.45);left:auto;right:0;translate:none;top:clamp(100px,17vh,250px)}
+}
+@media(max-width:700px),(max-width:900px) and (min-height:501px){
+  .ar-head{display:block;height:auto;padding-top:0}
+  .ar-head .ar-pic{position:relative;inset:auto;z-index:auto;height:min(94vw,58svh);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+  .ar-head .ar-land{--w:max(clamp(600px,150vw + 180px,1300px),58svh * 1.25);left:calc(50vw - var(--w) * .66);translate:none;top:clamp(40px,6vw,60px)}
+  .ar-head .ar-pic::after{content:none}
+  .ar-head .wrap{position:relative;margin-top:-38px}
+  .ar-head h1{max-width:none;margin-top:12px;font-size:clamp(33px,9.4vw,62px)}
+  .ar-head .sub{margin-top:14px}
+  .ar-body{padding-top:36px}
+}
+@media(max-width:700px){
+  .ar-free{grid-template-columns:1fr;margin:64px auto 70px;padding:28px 24px 26px;text-align:center}
+  .ar-free picture{justify-self:center;width:130px}
+  .ar-free .pill{display:flex}
+}
+/* a phone held sideways */
+@media(min-width:701px) and (max-height:500px){
+  .ar-head{--hh:450px;padding-top:98px}
+  .ar-head h1{margin-top:10px}
+  .ar-head .ar-land{top:58px}
+}
+@media(prefers-reduced-motion:reduce){.ar-head .ar-land{animation:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -45,10 +84,10 @@
   "headline": "Why your social media isn't bringing in customers",
   "description": "Three common reasons social media doesn’t bring in customers, how each one works, and how to tell which one you have.",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "inLanguage": "en-GB",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://metaneoacademy.com/blog-why-social-media-isnt-bringing-customers.html"},
-  "image": "https://metaneoacademy.com/share-default.jpg",
+  "image": "https://metaneoacademy.com/shop-2000.webp",
   "author": {
     "@type": "Organization",
     "name": "Meta Neo Academy",
@@ -65,7 +104,6 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -83,27 +121,32 @@
 </header>
 
 <main>
-<article class="art">
-  <div class="wrap">
+<article>
+  <header class="ar-head">
+    <div class="ar-pic" style="view-transition-name:article-1" aria-hidden="true"><div class="ar-land"><img src="shop-1200.webp" srcset="shop-640.webp 640w, shop-1200.webp 1200w, shop-2000.webp 2000w" sizes="(max-width:900px) 190vw, 107vw" alt="" width="2000" height="1125" fetchpriority="high" decoding="async"><span class="ar-flow"><img src="shop-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span></div></div>
+    <div class="wrap">
+      <p class="ar-back"><a href="blog.html">← Articles</a></p>
+      <h1>Why your social media isn’t bringing in customers</h1>
+      <p class="sub">Three common problems, how each one works, and how to tell which one you have.</p>
+      <p class="ar-meta">19 December 2026 · 4 min read</p>
+    </div>
+  </header>
 
-    <p class="crumbs"><a href="blog.html">Articles</a> &nbsp;/&nbsp; Getting customers</p>
-
-    <header class="art-head">
-      <h1>Why your social media isn&rsquo;t bringing in customers</h1>
-      <p class="art-meta">Three common problems, and how to tell which one you have &middot; 4 min read</p>
-    </header>
-
+  <div class="ar-body">
+    <div class="wrap">
     <div class="prose">
 
       <p>If you&rsquo;ve been posting for months and nobody is buying, it&rsquo;s tempting to change everything at once. You post more, try a new time of day, add thirty hashtags or start again on a new account. That rarely works, because you&rsquo;re guessing at what&rsquo;s wrong.</p>
 
       <p>It usually comes down to one of three problems. <strong>Either nobody sees your posts, or the wrong people see them, or the right people see them and don&rsquo;t buy.</strong> Here is how each one works, and how to tell which one you have.</p>
 
-      <h2>Problem 1: nobody sees your posts</h2>
+      <h2 id="problem-1">Problem 1: nobody sees your posts</h2>
 
       <p>Before the app shows your video to anyone, it works out what the video is about. It <strong>watches</strong> it, looking at what&rsquo;s on screen, the text and the faces. It <strong>listens</strong> to it and turns what you say into text. It <strong>reads</strong> your caption, hashtags, location and account. From all of that, it decides who might want to see it.</p>
 
       <p>Then it shows the video to a test group of roughly 200 people who seem like a good fit. They aren&rsquo;t picked because they follow you, so a brand new account gets the same test as one with a hundred thousand followers. What that group does in the first few seconds decides what happens next. The app shows the video to a bigger group, tries a different group, or stops.</p>
+
+      <figure class="crowd-fig" data-crowd="stop"><figcaption>The test group, about 200 people. Here most of them swiped past in the first few seconds, so the app stopped.</figcaption></figure>
 
       <p>When people say the algorithm is suppressing them, this is usually what has happened. The app couldn&rsquo;t tell what the account was about, so it tested the video on people who weren&rsquo;t interested.</p>
 
@@ -111,35 +154,39 @@
 
       <p>Posting time, hashtags, rewritten captions and settings tricks make very little difference. In our databases we call those the icing. The cake is making good videos for one specific viewer, on a narrow set of topics, and doing that over and over again.</p>
 
-      <h2>Problem 2: the wrong people see your posts</h2>
+      <h2 id="problem-2">Problem 2: the wrong people see your posts</h2>
 
       <p>This one is harder to spot, because from the outside it looks like things are working. You get views and saves, but none of those people would ever pay you.</p>
 
       <p>Some of the people watching are interested in your topic but don&rsquo;t have a problem you can solve. They might watch for years without buying. Others have the exact problem you fix and are in a position to pay for it. If you want customers, your posts need to be for the second group.</p>
 
+      <figure class="crowd-fig" data-crowd="wrong"><figcaption>Lots of people watching. Only the gold ones have the problem you fix.</figcaption></figure>
+
       <p>Every platform has two games running at once:</p>
 
-      <ul>
+      <ul class="pair">
         <li><strong>The awareness game.</strong> You want as many views as possible, from anyone. You get them by entertaining people.</li>
         <li><strong>The conversion game.</strong> You want views from people who could buy. You get them by being useful to a specific person.</li>
       </ul>
 
       <p>Both can work, but they need different posts, so pick one for each account. A common mistake is to play the awareness game when your business needs sales, and then wonder why a video with a hundred thousand views didn&rsquo;t bring in a single customer.</p>
 
-      <h2>Problem 3: the right people see them and don&rsquo;t buy</h2>
+      <h2 id="problem-3">Problem 3: the right people see them and don&rsquo;t buy</h2>
 
       <p>Here you have the right audience, but there&rsquo;s nothing for them to do next. They watch, they like what you do, and then they move on.</p>
 
       <p>You also don&rsquo;t control whether a follower sees your next post, because the platform decides that. So you need a way to reach people directly, such as an email list, and then something to sell them. A lot of creators have plenty of followers and no income because those two steps are missing.</p>
+
+      <figure class="crowd-fig" data-crowd="right"><p class="crowd-miss"><span>An email list</span><span>Something to sell</span></p><figcaption>The right people this time, but the next two steps are missing.</figcaption></figure>
 
       <h2>How to tell which one you have</h2>
 
       <p>Answer these based on what you&rsquo;re doing now, not what you plan to do. It takes about two minutes.</p>
 
       <ol>
-        <li>Are your last twenty videos about one topic, for one kind of person, on one main platform? If not, you have <strong>problem 1</strong>.</li>
-        <li>Could you name the exact person your content is for, and the problem they would pay to solve? If not, you have <strong>problem 2</strong>.</li>
-        <li>Do you have something to sell, a way to collect an email address, and a reason for someone to give you theirs? If not, you have <strong>problem 3</strong>.</li>
+        <li>Are your last twenty videos about one topic, for one kind of person, on one main platform? If not, you have <a href="#problem-1"><strong>problem 1</strong></a>.</li>
+        <li>Could you name the exact person your content is for, and the problem they would pay to solve? If not, you have <a href="#problem-2"><strong>problem 2</strong></a>.</li>
+        <li>Do you have something to sell, a way to collect an email address, and a reason for someone to give you theirs? If not, you have <a href="#problem-3"><strong>problem 3</strong></a>.</li>
       </ol>
 
       <div class="aside">
@@ -153,12 +200,15 @@
 
     </div>
 
-    <div class="endcap">
-      <h3>Check which one you have</h3>
-      <p>Social Media Monetisation 2026 is free, and it comes with the 3 Gap Diagnostic, six questions that take under five minutes. Try those first, then decide whether you want any of the paid databases.</p>
-      <a href="free.html" class="btn btn-ghost">Get the free database</a>
+    <aside class="ar-free reveal">
+      <picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w" sizes="164px" alt="Social Media Monetisation 2026 ebook cover" width="480" height="739" loading="lazy" decoding="async"></picture>
+      <div>
+        <h2>Check which one you have</h2>
+        <p>Social Media Monetisation 2026 is free, and it comes with the 3 Gap Diagnostic, six questions that take under five minutes. Try those first, then decide whether you want any of the paid databases.</p>
+        <a href="free.html" class="pill pill-lit" data-cta="article-free">Get the free database</a>
+      </div>
+    </aside>
     </div>
-
   </div>
 </article>
 </main>

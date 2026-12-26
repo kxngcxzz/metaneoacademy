@@ -36,7 +36,7 @@ URLS = {
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'share-article-')   # images also served from Files
 
 
 def in_files(name):
@@ -213,7 +213,7 @@ def section(body, name, settings=None, extra_schema=None, disabled=True):
 def parts_of(src):
     """head css, page body (inside <main>), scripts after the footer"""
     s = read(src)
-    m = re.search(r'<style>(.*?)</style>', s, re.S)
+    m = max(re.finditer(r'<style>(.*?)</style>', s, re.S), key=lambda x: len(x.group(1)), default=None)   # the page's own styles
     css = m.group(1) if m else '/* This page is styled by signal.css and features.css. */\n'
     head = s[:s.find('<body')]
     lds = re.findall(r'<script type="application/ld\+json">.*?</script>', head, re.S)
@@ -249,9 +249,10 @@ def main():
 
     # ---------- assets ----------
     refs = set()
-    pages_used = ['index.html'] + [v[0] for v in PAGES.values()] + ['blog.html', 'blog-why-social-media-isnt-bringing-customers.html']
+    pages_used = ['index.html'] + [v[0] for v in PAGES.values()]      # an article's own picture is set on the article in Shopify
     for f in pages_used + ['signal.js', 'signal.css', 'features.css']:
         refs |= set(re.findall(ASSET_RE, read(f)))
+    refs |= {'shop-lights.webp', 'share-article-customers.jpg'}
     refs |= {'favicon.png', 'share-default.jpg', 'logo.webp', 'logo-364.png'}
     files_needed = sorted(r for r in refs if in_files(r))
     for r in sorted(refs):
@@ -315,7 +316,8 @@ def main():
         metas[key] = meta_of(src)
     # the article body, for loading into Shopify as a blog post
     s = read('blog-why-social-media-isnt-bringing-customers.html')
-    prose = re.search(r'<div class="prose">(.*?)</div>\s*<div class="endcap">', s, re.S).group(1)
+    prose = re.search(r'<div class="prose">(.*?)</div>\s*<aside class="ar-free', s, re.S).group(1)
+    prose = re.sub(r'\n\s*', '\n', prose)
     os.makedirs(os.path.join(ROOT, 'shopify', 'store'), exist_ok=True)
     open(os.path.join(ROOT, 'shopify', 'store', 'article-why-social-media-isnt-bringing-customers.html'), 'w', encoding='utf-8').write(convert(prose).strip() + '\n')
 
@@ -373,10 +375,13 @@ def page_meta(metas):
             if m['description']: out.append("      assign m_desc = %s" % json.dumps(html.unescape(m['description']), ensure_ascii=False))
             if m['og_title']: out.append("      assign m_og_title = %s" % json.dumps(html.unescape(m['og_title']), ensure_ascii=False))
             if m['og_description']: out.append("      assign m_og_desc = %s" % json.dumps(html.unescape(m['og_description']), ensure_ascii=False))
-        if m['og_image'] and not m['og_image'].startswith('http'): out.append("      assign m_img = '%s'" % m['og_image'])
+        if k != 'article' and m['og_image'] and not m['og_image'].startswith('http'): out.append("      assign m_img = '%s'" % m['og_image'])
     out += ['  endcase', '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
             # newer share pictures are in Content > Files, the first ones are theme assets
-            '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif', '-%}',
+            '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif',
+            # an article shares its own picture; the first one has a version with the logo on it
+            '  if article.image', '    assign m_src = article.image | image_url: width: 1200, height: 630, crop: \'center\'',
+            "    if article.handle == 'why-social-media-isnt-bringing-customers'", "      assign m_src = 'share-article-customers.jpg' | file_url", '    endif', '  endif', '-%}',
             '<title>{{ m_title }}</title>',
             '{%- if m_desc != blank %}<meta name="description" content="{{ m_desc | escape }}">{% endif %}',
             '<meta property="og:type" content="{% if template.name == \'article\' %}article{% else %}website{% endif %}">',

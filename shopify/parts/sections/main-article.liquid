@@ -1,23 +1,33 @@
-<article class="art">
-  <div class="wrap">
-
-    <p class="crumbs"><a href="{{ blog.url }}">{{ blog.title }}</a>{% if article.tags.first %} &nbsp;/&nbsp; {{ article.tags.first }}{% endif %}</p>
-
-    <header class="art-head">
+<article>
+  <header class="ar-head{% unless article.image %} ar-plain{% endunless %}">
+    {%- if article.image %}
+    <div class="ar-pic" style="view-transition-name:article-{{ article.id }}" aria-hidden="true">{% render 'article-picture', article: article, sizes: '(max-width:900px) 190vw, 107vw' %}</div>
+    {%- endif %}
+    <div class="wrap">
+      <p class="ar-back"><a href="{{ blog.url }}">← {{ blog.title }}</a></p>
       <h1>{{ article.title }}</h1>
-      <p class="art-meta">{{ article.published_at | date: '%-d %B %Y' }} &middot; {% render 'read-time', content: article.content %} min read</p>
-    </header>
+      {%- if article.excerpt != blank %}
+      <p class="sub">{{ article.excerpt | strip_html }}</p>
+      {%- endif %}
+      <p class="ar-meta">{{ article.published_at | date: '%-d %B %Y' }} · {% render 'read-time', content: article.content %} min read</p>
+    </div>
+  </header>
 
+  <div class="ar-body">
+    <div class="wrap">
     <div class="prose">
-      {{ article.content }}
+{{ article.content }}
     </div>
 
-    <div class="endcap">
-      <h3>{{ section.settings.endcap_heading }}</h3>
-      <p>{{ section.settings.endcap_text }}</p>
-      <a href="/pages/free-guide" class="btn btn-ghost">Get the free database &rarr;</a>
+    <aside class="ar-free reveal">
+      <picture class="b3d" data-tone="free"><img src="{{ 'book3d-monetisation-480.webp' | file_url }}" srcset="{{ 'book3d-monetisation-240.webp' | file_url }} 240w, {{ 'book3d-monetisation-480.webp' | file_url }} 480w" sizes="164px" alt="Social Media Monetisation 2026 ebook cover" width="480" height="739" loading="lazy" decoding="async"></picture>
+      <div>
+        <h2>{{ section.settings.free_heading }}</h2>
+        <p>{{ section.settings.free_text }}</p>
+        <a href="/pages/free-guide" class="pill pill-lit" data-cta="article-free">{{ section.settings.free_button }}</a>
+      </div>
+    </aside>
     </div>
-
   </div>
 </article>
 <script type="application/ld+json">{{ article | structured_data }}</script>
@@ -26,8 +36,10 @@
 {
   "name": "Article",
   "settings": [
-    { "type": "text", "id": "endcap_heading", "label": "Closing heading", "default": "Check which one you have" },
-    { "type": "textarea", "id": "endcap_text", "label": "Closing text", "default": "Social Media Monetisation 2026 is free, and it comes with the 3 Gap Diagnostic, six questions that take under five minutes. Try those first, then decide whether you want any of the paid databases." }
+    { "type": "header", "content": "Free database, at the end" },
+    { "type": "text", "id": "free_heading", "label": "Heading", "default": "Check which one you have" },
+    { "type": "textarea", "id": "free_text", "label": "Text", "default": "Social Media Monetisation 2026 is free, and it comes with the 3 Gap Diagnostic, six questions that take under five minutes. Try those first, then decide whether you want any of the paid databases." },
+    { "type": "text", "id": "free_button", "label": "Button", "default": "Get the free database" }
   ],
   "disabled_on": { "groups": ["header", "footer"] }
 }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <!-- Cookie consent. Loads GA4, the Meta Pixel and the Whop Pixel only after consent (UK PECR). -->
 <script defer src="consent.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,20 +28,79 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="signal.css">
+<link rel="stylesheet" href="features.css">
 <style>
-.art{padding:118px 0 40px}
-.blog-head{text-align:center;max-width:720px;margin:0 auto 48px}
-.blog-head h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em}
-.blog-head p{color:var(--muted);font-size:17px;line-height:1.7;margin-top:20px}
-.soon{max-width:860px;margin:54px auto 0;border-top:1px solid var(--line);padding-top:34px}
-.soon .ttl{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:16px}
-.soon ul{list-style:none;display:grid;gap:10px}
-.soon li{color:var(--muted);font-size:15.5px;line-height:1.6;display:flex;gap:12px}
-.soon li::before{content:"•";color:var(--faint);flex-shrink:0}
-.endcap{max-width:720px;margin:58px auto 0;border-top:1px solid var(--line);padding-top:40px;text-align:center}
-.endcap h3{font-size:22px;margin-bottom:12px}
-.endcap p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:22px}
-.endcap .btn{border-radius:999px}
+.ar-top{position:relative;isolation:isolate;padding:clamp(108px,14vh,136px) 0 0;text-align:center}
+.ar-top h1{font-size:clamp(38px,5.4vw,72px);font-weight:600;line-height:1;letter-spacing:-.045em}
+.ar-top .sub{margin:14px auto 0;color:#c9d3de;font-size:clamp(16.5px,1.35vw,19px);line-height:1.55;text-wrap:balance}
+/* the lead article: its picture fills the card, and the same picture out of focus lights the page */
+.ar-lead{position:relative;display:block;height:min(47vw,560px);margin-top:clamp(28px,4.4vh,44px);border-radius:32px;text-align:left;color:var(--ink);background:#04060a}
+.ar-pic{position:absolute;inset:0;overflow:hidden;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(170,200,235,.16)}
+.ar-lead .ar-land{--w:100%;left:0;bottom:-16%;transition:scale .9s cubic-bezier(.2,.7,.2,1);transform-origin:66% 40%}
+.ar-pic::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(3,5,9,.8),rgba(3,5,9,.45) 34%,transparent 56%);box-shadow:inset 0 0 0 1px rgba(170,200,235,.18)}
+.ar-glow{position:absolute;z-index:-1;left:4%;right:4%;top:14%;bottom:-13%;overflow:visible;filter:blur(64px) saturate(1.5);opacity:.6;pointer-events:none}
+.ar-glow img{display:block;width:100%;height:100%;object-fit:cover}
+.ar-txt{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:min(47%,540px);padding:clamp(28px,3.4vw,48px) 0 0 clamp(26px,3.6vw,52px)}
+.ar-lead h2{font-size:clamp(25px,3.35vw,46px);font-weight:600;line-height:1.05;letter-spacing:-.038em;text-wrap:balance}
+.ar-lead .ar-meta{margin-top:14px}
+.ar-lead .pill{min-height:54px;margin-top:clamp(16px,1.9vw,26px);padding:0 28px;font-size:16px}
+@media(hover:hover){.ar-lead:hover .ar-land{scale:1.045}.ar-lead:hover .pill{transform:translateY(-3px);filter:brightness(1.08)}}
+.ar-lead:focus-visible{outline:2px solid #fff;outline-offset:6px}
+/* the next ones, each with a small moving drawing of what it's about */
+.ar-soon{position:relative;z-index:1;padding:clamp(76px,11vh,112px) 0 0}
+.ar-soon h2{font-size:clamp(30px,4.2vw,54px);line-height:1.04;letter-spacing:-.04em;text-align:center}
+.ar-soon ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.ar-soon li{display:flex;flex-direction:column;padding:12px 12px 26px;border-radius:28px;background:rgba(13,17,25,.86);box-shadow:inset 0 0 0 1px rgba(170,200,235,.13)}
+.ar-soon h3{margin:22px 14px 0;font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.25;letter-spacing:-.022em;color:#e8edf3;text-wrap:balance}
+.sn{position:relative;display:grid;place-items:center;height:188px;border-radius:19px;overflow:hidden;background:radial-gradient(80% 100% at 50% 0,rgba(80,140,190,.17),transparent 72%),#07090f}
+/* the first few seconds: a ring runs round a phone */
+.sn-secs i{position:relative;width:54px;height:92px;border:3px solid #232d3a;border-radius:13px;background:linear-gradient(180deg,#74e9ee,#1a8f9d);box-shadow:0 0 34px rgba(47,214,221,.4)}
+.sn-secs svg{position:absolute;width:150px;height:150px;rotate:-90deg}
+.sn-secs circle{fill:none;stroke:rgba(150,185,220,.16);stroke-width:4}
+.sn-secs circle+circle{stroke:var(--cyan);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:snRing 4s cubic-bezier(.4,.1,.5,1) infinite}
+@keyframes snRing{0%{stroke-dashoffset:100}72%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* lots of views, no sales */
+.sn-views{grid-auto-flow:row;align-content:center;gap:8px;font-weight:600;line-height:1;letter-spacing:-.045em}
+.sn-views b{font-size:52px;font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;text-shadow:0 0 34px rgba(47,214,221,.45)}
+.sn-views b+b{font-size:34px;color:var(--amber);text-shadow:0 0 30px rgba(243,165,46,.4)}
+.sn-views small{margin-left:.3em;font-size:16px;font-weight:500;letter-spacing:-.01em;color:#a9b5c5}
+/* dials that move and change nothing */
+.sn-dials{grid-auto-flow:column;grid-template-rows:100px auto;grid-auto-columns:58px;place-content:center;gap:12px 0}
+.sn-dials i{position:relative;width:6px;height:100px;border-radius:3px;background:#1b2430}
+.sn-dials i::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:20px;margin:-10px 0 0 -17px;border-radius:8px;background:linear-gradient(180deg,#dfe8f0,#8b98a8);box-shadow:0 6px 14px rgba(0,0,0,.6);animation:snDial 5s ease-in-out infinite alternate}
+.sn-dials i:nth-of-type(2)::after{animation-duration:3.7s;animation-delay:-2s}
+.sn-dials i:nth-of-type(3)::after{animation-duration:4.4s;animation-delay:-3.2s}
+@keyframes snDial{0%{transform:translateY(-34px)}40%{transform:translateY(12px)}70%{transform:translateY(-6px)}100%{transform:translateY(34px)}}
+.sn-dials small{font-size:14px;font-weight:600;color:#a9b5c5}
+.ar-end{position:relative;z-index:1;padding:22px 0 92px}
+.ar-end .an-next{margin-top:0}
+@media(max-width:900px){
+  .ar-soon ul{grid-template-columns:1fr;gap:14px}
+  .ar-soon li{display:grid;grid-template-columns:minmax(150px,38%) 1fr;align-items:center;padding:12px}
+  .ar-soon h3{margin:0 14px 0 20px}
+  .sn{height:150px}
+  .sn-secs svg{width:120px;height:120px}.sn-secs i{width:42px;height:72px}
+}
+/* phones: the picture first, the words under it */
+@media(max-width:700px){
+  .ar-top{padding-top:102px}
+  .ar-lead{display:flex;flex-direction:column;height:auto;margin-top:24px;border-radius:28px;overflow:hidden}
+  .ar-lead::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(170,200,235,.2);pointer-events:none}
+  .ar-pic{position:relative;inset:auto;height:74vw;max-height:420px;border-radius:0;box-shadow:none}
+  .ar-lead .ar-land{--w:176%;left:-62%;bottom:auto;top:-6%}
+  .ar-pic::after{border-radius:0;box-shadow:none;background:linear-gradient(180deg,transparent 62%,#04060a 98%)}
+  .ar-txt{width:auto;margin-top:-26px;padding:0 22px 24px}
+  .ar-lead h2{font-size:clamp(26px,7.6vw,34px)}
+  .ar-lead .pill{width:100%;margin-top:20px}
+  .ar-glow{display:none}
+  .ar-soon{padding-top:64px}
+  .ar-soon ul{margin-top:24px}
+  .ar-soon li{grid-template-columns:1fr;padding:10px 10px 22px;border-radius:26px}
+  .ar-soon h3{margin:18px 12px 0;font-size:20px}
+  .sn{height:164px}
+  .ar-end{padding:14px 0 64px}
+}
+@media(prefers-reduced-motion:reduce){.sn *,.sn i::after{animation:none!important}.sn-secs circle+circle{stroke-dashoffset:30}.ar-lead .ar-land{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -66,6 +126,7 @@
       "headline": "Why your social media isn't bringing in customers",
       "url": "https://metaneoacademy.com/blog-why-social-media-isnt-bringing-customers.html",
       "datePublished": "2026-12-19",
+      "image": "https://metaneoacademy.com/shop-2000.webp",
       "author": {"@type": "Organization", "name": "Meta Neo Academy"}
     }
   ]
@@ -73,7 +134,6 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -91,40 +151,39 @@
 </header>
 
 <main>
-<section class="art">
+<section class="ar-top">
   <div class="wrap">
+    <h1 class="reveal in">Articles</h1>
+    <p class="sub reveal in">Short reads on running a business online with social media and AI.</p>
+    <a class="ar-lead" href="blog-why-social-media-isnt-bringing-customers.html" data-cta="articles-lead">
+      <span class="ar-glow" aria-hidden="true"><img src="shop-640.webp" alt="" width="640" height="360" decoding="async"></span>
+      <span class="ar-pic" style="view-transition-name:article-1"><span class="ar-land"><img src="shop-1200.webp" srcset="shop-640.webp 640w, shop-1200.webp 1200w, shop-2000.webp 2000w" sizes="(max-width:700px) 165vw, (max-width:1240px) 92vw, 1180px" alt="" width="2000" height="1125" fetchpriority="high" decoding="async"><span class="ar-flow"><img src="shop-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span></span></span>
+      <span class="ar-txt">
+        <h2>Why your social media isn’t bringing in customers</h2>
+        <span class="ar-meta">Getting customers · 4 min read</span>
+        <span class="pill pill-lit">Read the article</span>
+      </span>
+    </a>
+  </div>
+</section>
 
-    <header class="blog-head">
-      <h1>Articles</h1>
-      <p>Short reads on running a business online with social media and AI. The first ones are about social media.</p>
-    </header>
+<section class="ar-soon">
+  <div class="wrap">
+    <h2 class="reveal">Loading…</h2>
+    <ul>
+      <li class="reveal"><div class="sn sn-secs" aria-hidden="true"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="32" pathLength="100"/><circle cx="37" cy="37" r="32" pathLength="100"/></svg><i></i></div><h3>What the app does in the first few seconds after you post</h3></li>
+      <li class="reveal d1"><div class="sn sn-views" aria-hidden="true"><b>100,000<small>views</small></b><b>0<small>sales</small></b></div><h3>Why a hundred thousand views can make no money</h3></li>
+      <li class="reveal d2"><div class="sn sn-dials" aria-hidden="true"><i></i><small>9:00</small><i></i><small>#</small><i></i><small>Aa</small></div><h3>Why posting times and hashtags make so little difference</h3></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="postgrid">
-
-      <a href="blog-why-social-media-isnt-bringing-customers.html" class="post">
-        <div class="pk">Getting customers</div>
-        <h2>Why your social media isn&rsquo;t bringing in customers</h2>
-        <p>Three common problems, how each one works, and how to tell which one you have.</p>
-        <div class="pm">19 December 2026 &nbsp;·&nbsp; 4 min read</div>
-      </a>
-
+<section class="ar-end">
+  <div class="wrap">
+    <div class="an-next reveal">
+      <p><b>Want to know what to work on first?</b> The free database comes with six questions that show you.</p>
+      <a href="free.html" data-cta="articles-free">Get the free database →</a>
     </div>
-
-    <div class="soon">
-      <div class="ttl">Loading…</div>
-      <ul>
-        <li>What the app does with your video in the first few seconds after you post it.</li>
-        <li>Why a video with a hundred thousand views can make no money.</li>
-        <li>Why posting times, hashtags and caption length make so little difference.</li>
-      </ul>
-    </div>
-
-    <div class="endcap">
-      <h3>Start with the free database</h3>
-      <p>Social Media Monetisation 2026 covers this in more depth. It comes with the 3 Gap Diagnostic, six questions that show you what to work on first.</p>
-      <a href="free.html" class="btn btn-ghost">Get the free database</a>
-    </div>
-
   </div>
 </section>
 </main>

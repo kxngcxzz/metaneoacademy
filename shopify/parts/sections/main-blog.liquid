@@ -1,44 +1,67 @@
-<section class="art">
+<section class="ar-top">
   <div class="wrap">
-
-    <header class="blog-head">
-      <h1>{{ section.settings.heading }}</h1>
-      <p>{{ section.settings.intro }}</p>
-    </header>
-
-    {%- paginate blog.articles by 12 -%}
-    <div class="postgrid">
-      {%- for article in blog.articles %}
-      <a href="{{ article.url }}" class="post">
-        <div class="pk">{{ article.tags.first | default: 'Article' }}</div>
+    <h1 class="reveal in">{{ section.settings.heading }}</h1>
+    <p class="sub reveal in">{{ section.settings.intro }}</p>
+    {%- paginate blog.articles by 13 -%}
+    {%- for article in blog.articles limit: 1 %}
+    <a class="ar-lead{% unless article.image %} ar-plain{% endunless %}" href="{{ article.url }}" data-cta="articles-lead">
+      {%- if article.image %}
+      <span class="ar-glow" aria-hidden="true"><img src="{{ article.image | image_url: width: 640 }}" alt="" width="640" height="360" decoding="async"></span>
+      <span class="ar-pic" style="view-transition-name:article-{{ article.id }}">{% render 'article-picture', article: article, sizes: '(max-width:700px) 165vw, (max-width:1240px) 92vw, 1180px' %}</span>
+      {%- endif %}
+      <span class="ar-txt">
         <h2>{{ article.title }}</h2>
-        <p>{% if article.excerpt != blank %}{{ article.excerpt | strip_html }}{% else %}{{ article.content | strip_html | truncatewords: 40 }}{% endif %}</p>
-        <div class="pm">{{ article.published_at | date: '%-d %B %Y' }} &nbsp;·&nbsp; {% render 'read-time', content: article.content %} min read</div>
+        <span class="ar-meta">{% if article.tags.first %}{{ article.tags.first }} · {% endif %}{% render 'read-time', content: article.content %} min read</span>
+        <span class="pill pill-lit">Read the article</span>
+      </span>
+    </a>
+    {%- endfor %}
+    {%- if blog.articles.size > 1 %}
+    <div class="ar-more">
+      {%- for article in blog.articles offset: 1 %}
+      <a href="{{ article.url }}">
+        {%- if article.image %}
+        <span class="am-pic" style="view-transition-name:article-{{ article.id }}"><img src="{{ article.image | image_url: width: 800 }}" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+        {%- endif %}
+        <h2>{{ article.title }}</h2>
+        <span class="ar-meta">{% if article.tags.first %}{{ article.tags.first }} · {% endif %}{% render 'read-time', content: article.content %} min read</span>
       </a>
       {%- endfor %}
     </div>
-    {%- if paginate.pages > 1 %}
-    <p class="gen-pages">{{ paginate | default_pagination }}</p>
-    {%- endif -%}
-    {%- endpaginate -%}
-
-    {%- if section.settings.soon != blank %}
-    <div class="soon">
-      <div class="ttl">{{ section.settings.soon_title }}</div>
-      <ul>
-        {%- assign lines = section.settings.soon | newline_to_br | split: '<br />' -%}
-        {%- for l in lines -%}{%- assign t = l | strip -%}{%- if t != blank %}
-        <li>{{ t }}</li>{% endif %}{%- endfor %}
-      </ul>
-    </div>
     {%- endif %}
+    {%- if paginate.pages > 1 %}
+    <p class="ar-pages">{{ paginate | default_pagination }}</p>
+    {%- endif -%}
+    {%- endpaginate %}
+  </div>
+</section>
 
-    <div class="endcap">
-      <h3>{{ section.settings.endcap_heading }}</h3>
-      <p>{{ section.settings.endcap_text }}</p>
-      <a href="/pages/free-guide" class="btn btn-ghost">Get the free database &rarr;</a>
+{%- if section.blocks.size > 0 %}
+<section class="ar-soon">
+  <div class="wrap">
+    <h2 class="reveal">{{ section.settings.soon_title }}</h2>
+    <ul>
+      {%- for block in section.blocks %}
+      <li class="reveal{% if forloop.index0 > 0 %} d{{ forloop.index0 }}{% endif %}" {{ block.shopify_attributes }}>
+        {%- case block.settings.drawing -%}
+        {%- when 'seconds' -%}<div class="sn sn-secs" aria-hidden="true"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="32" pathLength="100"/><circle cx="37" cy="37" r="32" pathLength="100"/></svg><i></i></div>
+        {%- when 'views' -%}<div class="sn sn-views" aria-hidden="true"><b>100,000<small>views</small></b><b>0<small>sales</small></b></div>
+        {%- when 'dials' -%}<div class="sn sn-dials" aria-hidden="true"><i></i><small>9:00</small><i></i><small>#</small><i></i><small>Aa</small></div>
+        {%- endcase -%}
+        <h3>{{ block.settings.title }}</h3>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="ar-end">
+  <div class="wrap">
+    <div class="an-next reveal">
+      <p><b>{{ section.settings.end_question }}</b> {{ section.settings.end_text }}</p>
+      <a href="/pages/free-guide" data-cta="articles-free">{{ section.settings.end_link }} →</a>
     </div>
-
   </div>
 </section>
 
@@ -47,12 +70,29 @@
   "name": "Articles list",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Articles" },
-    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Short reads on running a business online with social media and AI. The first ones are about social media." },
-    { "type": "text", "id": "soon_title", "label": "Coming-soon title", "default": "Loading…" },
-    { "type": "textarea", "id": "soon", "label": "Coming-soon articles", "info": "One per line.", "default": "What the app does with your video in the first few seconds after you post it.\nWhy a video with a hundred thousand views can make no money.\nWhy posting times, hashtags and caption length make so little difference." },
-    { "type": "text", "id": "endcap_heading", "label": "Closing heading", "default": "Start with the free database" },
-    { "type": "textarea", "id": "endcap_text", "label": "Closing text", "default": "Social Media Monetisation 2026 covers this in more depth. It comes with the 3 Gap Diagnostic, six questions that show you what to work on first." }
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Short reads on running a business online with social media and AI." },
+    { "type": "text", "id": "soon_title", "label": "Coming-soon heading", "default": "Loading…" },
+    { "type": "header", "content": "Strip at the end" },
+    { "type": "text", "id": "end_question", "label": "Question", "default": "Want to know what to work on first?" },
+    { "type": "text", "id": "end_text", "label": "Text", "default": "The free database comes with six questions that show you." },
+    { "type": "text", "id": "end_link", "label": "Link", "default": "Get the free database" }
   ],
+  "blocks": [
+    {
+      "type": "soon",
+      "name": "Coming-soon article",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "The next article" },
+        { "type": "select", "id": "drawing", "label": "Drawing", "default": "none", "options": [
+          { "value": "none", "label": "None" },
+          { "value": "seconds", "label": "The first few seconds" },
+          { "value": "views", "label": "Views and sales" },
+          { "value": "dials", "label": "Settings" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 6,
   "disabled_on": { "groups": ["header", "footer"] }
 }
 {% endschema %}
