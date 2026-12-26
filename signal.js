@@ -784,3 +784,60 @@ document.addEventListener('click',function(e){
     seen.observe(box);
   });
 })();
+
+/* ---- articles: two openings ----
+   <figure data-openings> plays a 20-second video to 200 people, with either first line. A phone
+   goes dark when its owner swipes away. The first 3 seconds run in real time, the rest faster. */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('[data-openings]'));if(!figs.length)return;
+  var N=200,LEN=20,still=!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var LINES=[
+    {name:'Slow start',say:'\u201cHi everyone, hope you\u2019re all having a good week. So, I\u2019ve been meaning to talk about\u2026\u201d',early:66,stay:23},
+    {name:'Clear start',say:'\u201cBusy mum with no time for the gym? Do these three exercises while the kids nap.\u201d',early:158,stay:109}
+  ];   /* early: still there after 3 seconds. stay: still there at the end. */
+  function el(t,c,p,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;if(p)p.appendChild(e);return e;}
+  figs.forEach(function(f){
+    var cap=f.querySelector('figcaption'),wrap=el('div'),raf=0,now=0;
+    f.insertBefore(wrap,cap);
+    var tabs=el('div','op-tabs',wrap);tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose an opening');
+    var say=el('p','op-say',wrap),bar=el('p','op-bar',wrap),clock=el('span','',bar),left=el('span','',bar);
+    var line=el('div','op-line',wrap),fill=el('i','',line),box=el('div','crowd',wrap),said=el('p','sr-only',wrap),phones=[],i;
+    line.setAttribute('aria-hidden','true');box.setAttribute('aria-hidden','true');bar.setAttribute('aria-hidden','true');said.setAttribute('role','status');
+    for(i=0;i<N;i++)phones.push(el('i','b',box));
+    var btns=LINES.map(function(o,k){var b=el('button','',tabs,o.name);b.type='button';b.addEventListener('click',function(){play(k);});return b;});
+    /* when each person leaves, always the same */
+    LINES.forEach(function(o,k){
+      var seed=29+k*131,rnd=function(){seed=seed*16807%2147483647;return seed/2147483647;},out=[],j,t;
+      for(i=0;i<N;i++)out.push(i<o.stay?99:i<o.early?3+(LEN-3)*Math.pow(rnd(),1.3):.5+2.5*Math.pow(rnd(),.8));
+      for(i=N-1;i>0;i--){j=Math.floor(rnd()*(i+1));t=out[i];out[i]=out[j];out[j]=t;}
+      o.out=out;
+    });
+    function draw(o,v){
+      var n=0;
+      phones.forEach(function(p,i){var on=o.out[i]>v;if(on)n++;p.className=on?'b':'';});
+      clock.innerHTML='0:'+(v<9.5?'0':'')+Math.round(v)+' of 0:'+LEN;
+      left.innerHTML='<b>'+n+'</b> of '+N+' still watching';
+      fill.style.transform='scaleX('+v/LEN+')';
+      return n;
+    }
+    function done(o){var n=draw(o,LEN);said.textContent=o.name+': '+n+' of '+N+' people watched to the end.';}
+    function play(k){
+      var o=LINES[k],t0=0;now=k;cancelAnimationFrame(raf);said.textContent='';
+      btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===k);});
+      say.textContent=o.say;
+      if(still){done(o);return;}
+      draw(o,0);
+      raf=requestAnimationFrame(function go(t){
+        if(!t0)t0=t+500;                                   /* everyone is there for half a second first */
+        var s=Math.max(0,(t-t0)/1000),v=s<3?s:3+(s-3)*5.5;
+        if(v>=LEN){done(o);return;}
+        draw(o,v);raf=requestAnimationFrame(go);
+      });
+    }
+    btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===0);});
+    say.textContent=LINES[0].say;draw(LINES[0],0);
+    if(still){play(0);return;}
+    var seen=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){seen.disconnect();play(0);}},{threshold:.6});
+    seen.observe(box);
+  });
+})();

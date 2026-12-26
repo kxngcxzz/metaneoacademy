@@ -204,7 +204,7 @@ footer.site{border-top:1px solid var(--line);background:var(--bg);padding:60px 0
 .crowd-fig{position:relative;left:50%;width:min(840px,100vw - 56px);translate:-50% 0;padding:30px 30px 24px;border-radius:28px;background:linear-gradient(180deg,rgba(90,150,200,.09),rgba(90,150,200,.015)),#080b11;box-shadow:inset 0 0 0 1px rgba(170,200,235,.13)}
 .prose>.crowd-fig,.prose>.crowd-fig+*{margin-top:38px}
 .prose>.crowd-fig+h2{margin-top:78px}
-html:not(.js) .crowd-fig{display:none}
+html:not(.js) .crowd-fig:not(.read-fig){display:none}
 .crowd{display:grid;grid-template-columns:repeat(25,1fr);gap:8px 7px;margin-bottom:22px}
 .crowd i{aspect-ratio:10/17;border:2px solid #0a0e15;border-radius:24%/14%;background:#141c27;box-shadow:0 0 0 1px rgba(150,185,220,.2);transition:background-color .45s,box-shadow .45s;transition-delay:calc(var(--d,0) * 1ms)}
 .crowd i.b{background:#33b3be;box-shadow:0 0 0 1px rgba(110,225,232,.5),0 0 12px rgba(47,214,221,.32)}
@@ -236,9 +236,15 @@ html:not(.js) .crowd-fig{display:none}
 .ar-flow img{position:absolute;left:0;top:0;width:500%;height:238.095%;max-width:none;filter:brightness(1.25);animation:arFlowIn 7s linear infinite}
 @keyframes arFlow{0%{transform:translate(-40%,120%);opacity:0}10%{opacity:1}28%{transform:translate(70%,62%)}48%{transform:translate(185%,44%);opacity:1}56%{transform:translate(230%,36%);opacity:0}66%{transform:translate(330%,26%);opacity:0}72%{opacity:1}84%{transform:translate(395%,14%);opacity:0.9}94%,100%{transform:translate(370%,2%);opacity:0}}
 @keyframes arFlowIn{0%{transform:translate(8%,-50.4%)}28%{transform:translate(-14%,-26.04%)}48%{transform:translate(-37%,-18.48%)}56%{transform:translate(-46%,-15.12%)}66%{transform:translate(-66%,-10.92%)}84%{transform:translate(-79%,-5.88%)}94%,100%{transform:translate(-74%,-0.84%)}}
+/* the waiting phones light up one after another: the same picture three times, one phone each */
+.ar-wake img{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;animation:arWake 9s ease-in-out infinite}
+.ar-wake img:nth-child(1){clip-path:inset(0 19.4% 0 73%);animation-delay:1s}
+.ar-wake img:nth-child(2){clip-path:inset(0 10.8% 0 80.6%);animation-delay:1.7s}
+.ar-wake img:nth-child(3){clip-path:inset(0 0 0 89.2%);animation-delay:2.4s}
+@keyframes arWake{0%{opacity:0}4%{opacity:.7}6%{opacity:.35}10%,52%{opacity:1}60%,100%{opacity:0}}
 .ar-meta{font-size:15px;color:#a9b5c5}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){.ar-flow{display:none}}
+@media(prefers-reduced-motion:reduce){.ar-flow{display:none}.ar-wake img{animation:none;opacity:1}}
 
 /* ── 3D book covers: the book lifts, turns toward the mouse and glows in its own colour ── */
 html picture.b3d{position:relative;border:0;border-radius:0;overflow:visible;box-shadow:none;background:none;aspect-ratio:auto;perspective:900px}

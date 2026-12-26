@@ -29,14 +29,20 @@ URLS = {
     'policies.html': '/pages/legal', 'free.html': '/pages/free-guide',
     'thank-you.html': '/pages/free-guide-download', 'blog.html': '/blogs/articles',
     'blog-why-social-media-isnt-bringing-customers.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
+    'blog-first-few-seconds-after-you-post.html': '/blogs/articles/first-few-seconds-after-you-post',
     'blog-3-gap-framework.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
     'book.html': '/products/' + H['algorithm'], 'book-content-engine.html': '/products/' + H['engine'],
     'book-game-strategy.html': '/products/' + H['strategy'], 'book-ai-animation.html': '/products/' + H['animation'],
     'order-confirmation.html': '/',
     'guides.html': '/', 'discovery.html': '/', '404.html': '/',
 }
+# articles: page -> its share picture, which has the logo on it. The last part of the address is the same on both sites.
+ARTICLES = {
+    'blog-first-few-seconds-after-you-post.html': 'share-article-seconds.jpg',
+    'blog-why-social-media-isnt-bringing-customers.html': 'share-article-customers.jpg',
+}
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'share-article-')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'seconds-', 'share-article-')   # images also served from Files
 
 
 def in_files(name):
@@ -252,7 +258,7 @@ def main():
     pages_used = ['index.html'] + [v[0] for v in PAGES.values()]      # an article's own picture is set on the article in Shopify
     for f in pages_used + ['signal.js', 'signal.css', 'features.css']:
         refs |= set(re.findall(ASSET_RE, read(f)))
-    refs |= {'shop-lights.webp', 'share-article-customers.jpg'}
+    refs |= {'shop-lights.webp', 'seconds-lights.webp', *ARTICLES.values()}
     refs |= {'favicon.png', 'share-default.jpg', 'logo.webp', 'logo-364.png'}
     files_needed = sorted(r for r in refs if in_files(r))
     for r in sorted(refs):
@@ -310,16 +316,18 @@ def main():
         write('templates/%s.json' % tpl, json.dumps({'sections': {'main': {'type': sec, 'settings': {}}}, 'order': ['main']}, indent=2))
 
     # blog + article css and metas (their sections are hand-written in parts/)
-    for key, srcf in (('blog', 'blog.html'), ('article', 'blog-why-social-media-isnt-bringing-customers.html')):
-        css, lds, body, tail, src = parts_of(srcf)
-        write('assets/page-%s.css' % key, css)
-        metas[key] = meta_of(src)
-    # the article body, for loading into Shopify as a blog post
-    s = read('blog-why-social-media-isnt-bringing-customers.html')
-    prose = re.search(r'<div class="prose">(.*?)</div>\s*<aside class="ar-free', s, re.S).group(1)
-    prose = re.sub(r'\n\s*', '\n', prose)
+    css, lds, body, tail, src = parts_of('blog.html')
+    write('assets/page-blog.css', css)
+    metas['blog'] = meta_of(src)
+    write('assets/page-article.css', read('article.css'))
+    metas['article'] = {}
+    # each article's body, for loading into Shopify as a blog post
     os.makedirs(os.path.join(ROOT, 'shopify', 'store'), exist_ok=True)
-    open(os.path.join(ROOT, 'shopify', 'store', 'article-why-social-media-isnt-bringing-customers.html'), 'w', encoding='utf-8').write(convert(prose).strip() + '\n')
+    for srcf in ARTICLES:
+        prose = re.search(r'<div class="prose">(.*?)</div>\s*<aside class="ar-free', read(srcf), re.S).group(1)
+        prose = re.sub(r'\n\s*', '\n', prose)
+        name = 'article-%s.html' % URLS[srcf].rsplit('/', 1)[1]
+        open(os.path.join(ROOT, 'shopify', 'store', name), 'w', encoding='utf-8').write(convert(prose).strip() + '\n')
 
     # ---------- hand-written skeleton parts ----------
     for dp, _, fs in os.walk(PARTS):
@@ -370,7 +378,7 @@ def page_meta(metas):
            "  assign m_img = 'share-default.jpg'", '  case page_key']
     for k, m in metas.items():
         out.append("    when '%s'" % k)
-        if k not in ('article',):
+        if k != 'article':
             out.append("      assign m_title = %s" % json.dumps(m['title'], ensure_ascii=False))
             if m['description']: out.append("      assign m_desc = %s" % json.dumps(html.unescape(m['description']), ensure_ascii=False))
             if m['og_title']: out.append("      assign m_og_title = %s" % json.dumps(html.unescape(m['og_title']), ensure_ascii=False))
@@ -379,9 +387,11 @@ def page_meta(metas):
     out += ['  endcase', '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
             # newer share pictures are in Content > Files, the first ones are theme assets
             '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif',
-            # an article shares its own picture; the first one has a version with the logo on it
+            # an article shares its own picture; ours have a version with the logo on it
             '  if article.image', '    assign m_src = article.image | image_url: width: 1200, height: 630, crop: \'center\'',
-            "    if article.handle == 'why-social-media-isnt-bringing-customers'", "      assign m_src = 'share-article-customers.jpg' | file_url", '    endif', '  endif', '-%}',
+            '    case article.handle',
+            *[x for f, pic in ARTICLES.items() for x in ("      when '%s'" % URLS[f].rsplit('/', 1)[1], "        assign m_src = '%s' | file_url" % pic)],
+            '    endcase', '  endif', '-%}',
             '<title>{{ m_title }}</title>',
             '{%- if m_desc != blank %}<meta name="description" content="{{ m_desc | escape }}">{% endif %}',
             '<meta property="og:type" content="{% if template.name == \'article\' %}article{% else %}website{% endif %}">',
