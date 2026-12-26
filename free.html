@@ -27,47 +27,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="signal.css">
+<link rel="stylesheet" href="features.css">
 <style>
-.free-page{padding:100px 0 80px}
-.free-grid{max-width:960px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.free-cover-col{position:sticky;top:100px}
-.free-cover-col picture{display:block;width:100%;max-width:360px}
-.free-cover{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
-.free-tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--cyan);border:1px solid rgba(47,214,221,.2);background:rgba(47,214,221,.05);padding:9px 16px;border-radius:3px;margin-bottom:24px}
-.free-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);animation:blink 1.8s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-.free-page h1{font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.05;margin-bottom:14px}
-.free-page h1 span{color:var(--cyan)}
-.free-sub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:24px}
-.free-sub strong{color:var(--ink)}
-.gets-lbl{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:10px}
-.gets{list-style:none;border:1px solid var(--line);border-radius:6px;margin-bottom:24px;overflow:hidden}
-.gets li{font-size:13.5px;color:var(--muted);line-height:1.5;padding:12px 16px 12px 38px;position:relative;border-bottom:1px solid var(--line)}
-.gets li:last-child{border-bottom:none}
-.gets li::before{content:'→';position:absolute;left:13px;top:13px;color:var(--cyan);font-family:'Geist',system-ui,sans-serif;font-size:12px}
-.gets li strong{color:var(--ink)}
-.free-form{display:flex;flex-direction:column;gap:10px}
-.free-note{font-size:12.5px;color:var(--faint);text-align:center;margin-top:8px}
-.free-rule{height:1px;background:var(--line);margin:30px 0}
-.proof-lbl{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:12px}
-.proof-text{font-size:14px;color:var(--muted);line-height:1.7;padding-left:16px;border-left:2px solid var(--cyan)}
-.proof-text strong{color:var(--ink)}
-@media(max-width:760px){
-  .free-grid{grid-template-columns:1fr;gap:32px}
-  .free-cover-col{position:static}
-  .free-cover-col picture{max-width:220px;margin:0 auto}
-  .free-page{padding:90px 0 60px}
+/* THE TOP: islands of phones at sea and a bridge of light to the horizon. The book floats over
+   the bridge. --b is how wide the book is; it follows the height of the window, so the whole
+   book is on screen before anyone scrolls. --gw and --gh are the picture's size, --mid how far
+   down it the horizon is: the horizon always lands --gap above the top of the book. */
+.eb-hero.fr-hero{--b:clamp(170px,25vh,290px);--gap:48px;--foot:62px;--ext:210px;--gw:max(1300px,min(112vw,2500px));--gh:calc(var(--gw) * .5625);--mid:.2505;padding:clamp(104px,14.5vh,142px) 0 var(--foot)}
+.fr-sky{position:absolute;inset:0 0 calc(var(--ext) * -1);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext) - 20px),transparent calc(100% - 24px));mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext) - 20px),transparent calc(100% - 24px))}
+.fr-land{position:absolute;left:50%;width:var(--gw);height:var(--gh);margin-left:calc(var(--gw) * -.4976);top:calc(100% - var(--ext) - var(--foot) - var(--b) * 1.54 - var(--gap) - var(--gh) * var(--mid));transform-origin:49.76% calc(var(--mid) * 100%)}
+.fr-land img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 62%,transparent 94%)}
+/* the light on the horizon, slowly breathing */
+.fr-land i{position:absolute;left:49.76%;top:calc(var(--mid) * 100%);width:44%;height:34%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,186,92,.4),rgba(255,160,60,.12) 45%,transparent);mix-blend-mode:screen;animation:frGlow 8s ease-in-out infinite alternate}
+@keyframes frGlow{from{opacity:.2}to{opacity:.95}}
+/* lights crossing the bridge. Shrinking towards the horizon is what makes them look far away */
+.fr-run{position:absolute;left:49.76%;top:calc(var(--mid) * 100%);width:120px;margin-left:-60px;height:calc((1 - var(--mid)) * 100%)}
+.fr-run b{position:absolute;inset:0;transform-origin:50% 0;background:radial-gradient(closest-side,#fff3d6,rgba(255,196,96,.75) 32%,transparent) 50% 82%/64px 26px no-repeat;opacity:0;animation:frRun 9s linear infinite}
+.fr-run b:nth-child(2){animation-delay:-3s}
+.fr-run b:nth-child(3){animation-delay:-6s}
+@keyframes frRun{0%{transform:scale(1);opacity:0}8%{opacity:.9}20%{transform:scale(.52)}40%{transform:scale(.32)}65%{transform:scale(.19)}90%{opacity:.8}100%{transform:scale(.1);opacity:0}}
+.fr-form{position:relative;display:flex;width:min(500px,100%);margin:0 auto;padding:6px;border-radius:999px;background:rgba(9,14,22,.74);box-shadow:inset 0 0 0 1px rgba(180,210,240,.3),0 20px 50px -20px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fr-form:focus-within{box-shadow:inset 0 0 0 1.5px var(--cyan),0 0 0 4px rgba(47,214,221,.16)}
+.fr-form input[type=email]{flex:1 1 0;min-width:0;padding:0 12px 0 22px;border:0;background:none;color:var(--ink);font-family:inherit;font-size:17px;outline:none}
+.fr-form input::placeholder,.fr-card input::placeholder{color:#93a0b1;opacity:1}
+.fr-form .pill{flex:0 0 auto;min-height:52px;padding:0 28px;border:0;font-family:inherit;cursor:pointer}
+.fr-note{margin-top:14px;font-size:14.5px;color:#d0d9e3}
+.fr-book{width:var(--b);margin:calc(var(--gap) + clamp(14px,3.4vh,40px)) auto 0;filter:drop-shadow(0 30px 26px rgba(0,0,0,.65))}
+.fr-book .b3d{animation:frFloat 7s ease-in-out infinite alternate}
+@keyframes frFloat{from{translate:0 3px}to{translate:0 -7px}}
+.scrolly .fr-hero .fr-form,.scrolly .fr-hero .fr-note{--k:40}
+.scrolly .fr-land{scale:calc(1 + var(--h,0) * .14)}
+.fr-card{position:relative;margin-top:auto}
+.fr-card input[type=email]{width:100%;margin-bottom:10px;padding:16px 20px;border:1px solid rgba(180,205,240,.28);border-radius:999px;background:rgba(5,8,14,.7);color:var(--ink);font-family:inherit;font-size:16px;transition:.2s}
+.fr-card input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.16)}
+/* tablets and phones get the tall picture, with the islands closer in */
+@media(max-width:900px){
+  .eb-hero.fr-hero{--gw:max(100vw,440px);--gh:calc(var(--gw) * 1.7778);--mid:.2085;--ext:150px}
+  .fr-land{margin-left:calc(var(--gw) * -.499);transform-origin:49.9% calc(var(--mid) * 100%)}
+  .fr-land i,.fr-run{left:49.9%}
+  .fr-land i{width:90%;height:22%}
 }
-
-/* free page: lighter background so content is easy to read */
-
-
-
-@media(prefers-reduced-motion:reduce){.free-dot{animation:none}}
+@media(max-width:700px){
+  .eb-hero.fr-hero{--b:clamp(160px,24vh,200px);--gap:36px;--foot:58px;padding-top:102px}
+  .fr-form .pill{padding:0 22px;font-size:16px}
+  .fr-form input[type=email]{padding-left:18px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.fr-land i,.fr-book .b3d{animation:none}.fr-run{display:none}}
 </style>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 <header class="nav" id="nav">
 <div class="wrap nav-in">
@@ -83,59 +91,111 @@
 </div>
 </header>
 
-<main><section class="free-page">
-<div class="free-grid">
+<main>
+<section class="eb-hero fr-hero" id="get">
+  <div class="fr-sky" aria-hidden="true">
+    <div class="fr-land">
+      <picture>
+        <source media="(max-width:900px)" srcset="bridge-p-700.webp 700w, bridge-p-1000.webp 1000w" sizes="max(100vw,440px)" type="image/webp" width="1000" height="1778">
+        <img src="bridge-2000.webp" srcset="bridge-1200.webp 1200w, bridge-2000.webp 2048w" sizes="max(1300px,112vw)" alt="" width="2048" height="1152" fetchpriority="high" decoding="async">
+      </picture>
+      <i></i><div class="fr-run"><b></b><b></b><b></b></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1 class="reveal in">Get the free database</h1>
+    <p class="sub reveal in">How people make money from social media, in 22 pages of plain English. You also get the 3 Gap Diagnostic, which shows you what to work on first.</p>
+    <form class="fr-form reveal in" data-capture data-cta="free-hero" action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
+      <input type="email" id="mn-email" name="EMAIL" aria-label="Your email address" placeholder="your@email.com" required autocomplete="email">
+      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
+      <button class="pill pill-lit" type="submit">Get it free</button>
+    </form>
+    <p class="fr-note reveal in">No card needed. Unsubscribe any time.</p>
+    <div class="fr-book reveal in"><picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w, book3d-monetisation-760.webp 760w" sizes="(max-width:700px) 190px, 270px" alt="Social Media Monetisation 2026 ebook cover" width="480" height="739" fetchpriority="high" decoding="async"></picture></div>
+  </div>
+</section>
 
-<div class="free-cover-col">
-<picture><source srcset="cover-monetisation-320.webp 320w, cover-monetisation-560.webp 560w, cover-monetisation.webp 760w" sizes="(max-width:760px) 220px, 360px" type="image/webp"><img class="free-cover" src="cover-monetisation-760.png" alt="Social Media Monetisation 2026 database cover" width="760" height="1075" fetchpriority="high"></picture>
-</div>
+<section class="series px-lib an-get" id="files">
+  <div class="wrap">
+    <div class="px-head reveal">
+      <h2>What you get</h2>
+      <p class="bdesc">The five laws of social media, then a plan for your first week.</p>
+      <div class="in-panel in-mini" data-stage="in">
+        <div class="in-pages">
+          <figure class="in-page"><img src="inside-free-9-360.webp" srcset="inside-free-9-360.webp 360w, inside-free-9-720.webp 720w" sizes="(max-width:760px) 62vw, 230px" alt="Page 9 of Social Media Monetisation 2026: Going viral is a trap" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.9 · Going viral is a trap</figcaption></figure>
+          <figure class="in-page"><img src="inside-free-13-360.webp" srcset="inside-free-13-360.webp 360w, inside-free-13-720.webp 720w" sizes="(max-width:760px) 62vw, 230px" alt="Page 13 of Social Media Monetisation 2026: Treat platforms like islands" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.13 · Treat platforms like islands</figcaption></figure>
+          <figure class="in-page"><img src="inside-free-20-360.webp" srcset="inside-free-20-360.webp 360w, inside-free-20-720.webp 720w" sizes="(max-width:760px) 62vw, 230px" alt="Page 20 of Social Media Monetisation 2026: Where are you stuck?" width="360" height="509" loading="lazy" decoding="async"><figcaption>p.20 · Where are you stuck?</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="plan plan-feat reveal d1" id="card">
+      <p class="pl-badge">Start here</p>
+      <div class="pl-head">
+        <h3 class="pl-name">Social Media Monetisation 2026</h3>
+        <p class="pl-sub">Two PDFs, nothing to pay.</p>
+        <div class="pl-cost"><p class="pl-price">Free</p></div>
+      </div>
+      <ul class="pl-list">
+        <li><span class="pl-ic" data-i="teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.6v13.6c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.9zM12 6.5V20"/></svg></span><span><b>The ebook</b><small>A 22-page PDF, in plain English</small></span></li>
+        <li><span class="pl-ic" data-i="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12.5l1.8 1.8 3.4-3.6"/></svg></span><span><b>The 3 Gap Diagnostic</b><small>Six questions that show you what’s holding you back</small></span></li>
+        <li><span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6h15v14h-15zM4.5 10.4h15M8.5 3.5v4M15.5 3.5v4"/></svg></span><span><b>A plan for your first 7 days</b><small>What to do each day, even if you’ve never posted</small></span></li>
+      </ul>
+      <form class="fr-card" data-capture data-cta="free-card" action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
+        <input type="email" id="mn-email-2" name="EMAIL" aria-label="Your email address" placeholder="your@email.com" required autocomplete="email">
+        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
+        <button class="pl-btn" type="submit"><span>Send me the free database</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      </form>
+      <p class="pl-note">No card needed. Unsubscribe any time.</p>
+    </div>
+  </div>
+</section>
 
-<div class="free-content-col">
-<div class="free-tag"><span class="free-dot"></span>Free, no card needed</div>
+<figure class="an-quote reveal"><blockquote>“Content gets you seen. Your offer gets you paid.”</blockquote><figcaption>From Social Media Monetisation 2026</figcaption></figure>
 
-<h1>Get the free <span>database</span></h1>
-
-<p class="free-sub">Enter your email and we’ll send you <strong>Social Media Monetisation 2026</strong>, a 22-page PDF on how people make money from social media. You also get the 3 Gap Diagnostic, which shows you what to work on first.</p>
-
-<p class="gets-lbl">What’s inside</p>
-<ul class="gets">
-<li>How attention turns into an audience, and how an audience turns into income</li>
-<li><strong>The 3 Gap Diagnostic</strong>, a short self-assessment that shows you what’s holding you back</li>
-<li>Why most posts reach so few people, and what to do about it</li>
-<li>One question to answer before you make any piece of content</li>
-</ul>
-
-<div>
-<form class="free-form" data-capture action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
-<div class="field"><label for="mn-fname" style="font-size:14px;font-weight:600;color:var(--cyan);display:block;margin-bottom:8px">First name (optional)</label><input id="mn-fname" type="text" name="FNAME" placeholder="First name (optional)" autocomplete="given-name"></div>
-<div class="field"><label for="mn-email" style="font-size:14px;font-weight:600;color:var(--cyan);display:block;margin-bottom:8px">Your email address</label><input id="mn-email" type="email" name="EMAIL" placeholder="your@email.com" required autocomplete="email"></div>
-<div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
-<button class="btn btn-amber" type="submit" style="width:100%;padding:16px;font-size:15px">Send me the free database</button>
-</form>
-<p class="free-note">You can unsubscribe at any time.</p>
-</div>
-
-<div class="free-rule"></div>
-
-<div>
-<p class="proof-lbl">How it’s different</p>
-<p class="proof-text">The usual advice is to <strong>post more, stay consistent and follow the trends.</strong> This database explains why that often isn’t enough to make money, and what else you need in place.</p>
-</div>
-
-</div>
-</div>
-</section></main>
+<section class="an-more" id="more">
+  <div class="wrap">
+    <h2 class="reveal">A closer look</h2>
+    <div class="an-folds reveal">
+      <details>
+        <summary>The five laws<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ol><li><b>Social media isn’t “social” any more. It’s media.</b> Why a brand-new account can reach people who don’t follow it.</li><li><b>Going viral is a trap.</b> Why lots of views can still bring you hardly any buyers.</li><li><b>Fish where the fish are.</b> How to find the one app where most of your buyers spend their time.</li><li><b>Treat platforms like islands.</b> Why you shouldn’t push people from app to app, and where to send them instead.</li><li><b>Creators don’t keep the money.</b> Where the money goes, and what to sell so more of it comes to you.</li></ol></div>
+      </details>
+      <details>
+        <summary>What else is inside<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li><b>Social media in plain English.</b> What words like algorithm, niche and funnel mean.</li><li><b>Turning followers into buyers.</b> The three steps between someone following you and someone paying you.</li><li><b>Find your gap.</b> A two-minute check that shows where you’re stuck.</li><li><b>A 50-video tracker.</b> Tick one off every time you post.</li></ul></div>
+      </details>
+      <details>
+        <summary>Is it right for you?<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li>You’ve never posted a video before. Start on page 4, which explains every word.</li><li>You post, but hardly anyone sees it.</li><li>You get views, but nobody buys.</li><li>You want to sell something online and don’t know where to start.</li></ul></div>
+      </details>
+      <details>
+        <summary>How you get it<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul class="one"><li><b>Enter your email.</b> The download page opens straight away, with both PDFs on it.</li><li><b>Read them on anything.</b> They open on your phone, tablet or computer.</li><li><b>You’ll join our email list.</b> You can unsubscribe at any time. <a href="policies.html#privacy">Privacy policy</a></li></ul>
+          <p>We don’t promise you views or income.</p></div>
+      </details>
+    </div>
+    <div class="an-next reveal">
+      <p><b>Want to go further?</b> There’s a social media database for each of the three gaps. They’re PDFs, at £19.99 each.</p>
+      <a href="ebooks.html#social" data-cta="free-databases">See the databases →</a>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer class="site">
-<div class="wrap">
-<div class="foot-top"><div><a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a><p>Step-by-step databases for entrepreneurs, on social media &amp; AI.</p></div>
-<div class="foot-cols">
+  <div class="wrap foot-top">
+    <div>
+      <a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
+      <p>Step-by-step databases for entrepreneurs, on social media &amp; AI.</p>
+      <div style="margin-top:18px"><span class="chip"><span class="stars">★★★★★</span> 5.0 on Whop</span></div>
+    </div>
+    <div class="foot-cols">
       <div><div class="ttl">Databases</div><div class="lk"><a href="ebooks.html#social">Social media</a><a href="ebooks.html#ai">AI</a><a href="free.html">Free database</a><a href="ebooks.html">All databases</a></div></div>
       <div><div class="ttl">Academy</div><div class="lk"><a href="index.html">Home</a><a href="mission.html">Mission</a><a href="blog.html">Articles</a><a href="policies.html">Legal</a><a href="#" class="mn-cookies">Cookies</a></div></div>
       <div><div class="ttl">Find us</div><div class="lk"><a href="https://metaneoacademy.com">metaneoacademy.com</a><a href="https://whop.com/metaneo" target="_blank" rel="noopener">whop.com/metaneo</a><a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener">@_metaneo_</a></div></div>
-    </div></div>
-<div class="foot-bottom"><span>&copy; 2026 Meta Neo Academy</span><span><a href="https://whop.com/metaneo" target="_blank" rel="noopener">whop.com/metaneo</a></span></div>
-</div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© 2026 Meta Neo Academy · United Kingdom</span><span>Turn attention into income.</span></div>
 </footer>
 
 <iframe name="mn-mc" style="display:none" title="newsletter" aria-hidden="true"></iframe>
