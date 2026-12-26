@@ -27,73 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
-<style>
-/* HERO */
-.bk-hero{padding:140px 0 80px}
-.bk-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
-.bk-cover{position:relative;display:flex;justify-content:center}
-/* Horizontal bleed is a fixed 20px, not 5%: at tablet widths the column is
-   712px wide, so 5% was 36px against a 28px page gutter and the glow pushed
-   8px of horizontal scroll onto the page. */
-.bk-cover::before{content:"";position:absolute;inset:-10% -20px;background:radial-gradient(circle at 50% 40%,rgba(47,214,221,.18),transparent 65%);pointer-events:none}
-.bk-cover picture{display:block;width:78%;max-width:330px;position:relative}
-.bk-cover img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 40px 80px -24px rgba(0,0,0,.85);border:1px solid var(--line2)}
-.bk-info .seriestag{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:18px}
-.bk-info h1{font-size:clamp(38px,5.4vw,72px);font-weight:600;line-height:.96}
-.bk-info .tagline{color:var(--muted);font-size:18px;margin:22px 0 0;max-width:480px;line-height:1.6}
-.bk-meta{display:flex;gap:10px 24px;flex-wrap:wrap;margin:26px 0;font-size:13.5px;color:var(--muted)}
-.bk-meta span{display:flex;align-items:center;gap:8px}
-.bk-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
-.bk-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
-.bk-price{font-family:'Geist',system-ui,sans-serif;font-size:38px;font-weight:600}
-.bk-price small{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--muted)}
-
-/* SECTIONS */
-.bk-sec{padding:90px 0}
-.bk-sec.alt{background:rgba(10,12,16,.5)}
-.bk-sec .eyebrow{display:block;margin-bottom:14px}
-.bk-sec h2{font-size:clamp(28px,4vw,48px);font-weight:600;line-height:1;margin-bottom:18px}
-.bk-sec .intro{color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px}
-
-.chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.chap{padding:26px 28px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
-.chap:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-.chap h3{font-size:19px;font-weight:600;margin-bottom:8px;line-height:1.15}
-.chap p{font-size:14px;color:var(--muted);line-height:1.6}
-
-.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.who-list{list-style:none;display:flex;flex-direction:column;gap:14px}
-.who-list li{font-size:15.5px;color:var(--muted);line-height:1.55;padding-left:26px;position:relative}
-.who-list li::before{content:"\2192";position:absolute;left:0;color:var(--cyan);font-family:'Geist',system-ui,sans-serif}
-.pullquote{border-left:2px solid var(--cyan);padding:8px 0 8px 28px}
-.pullquote p{font-size:23px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.pullquote cite{font-size:13.5px;color:var(--cyan);display:block;margin-top:18px;font-style:normal}
-
-/* CROSS-SELL */
-.cross{border:1px solid rgba(243,165,46,.25);background:linear-gradient(135deg,rgba(243,165,46,.05),rgba(47,214,221,.04));border-radius:12px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;position:relative;overflow:hidden}
-.cross::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan));background-size:200% 100%;animation:shimmer 3.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.cross .ct{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:12px}
-.cross h3{font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.05;margin-bottom:12px}
-.cross p{color:var(--muted);font-size:15px;max-width:440px}
-.cross .right{text-align:right}
-.cross .pr{font-family:'Geist',system-ui,sans-serif;font-size:40px;font-weight:600;color:var(--amber);line-height:1}
-.cross .pr .w{font-size:16px;color:var(--faint);text-decoration:line-through;margin-right:8px}
-.cross .pl{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-
-@media(max-width:880px){
-  .bk-grid{grid-template-columns:1fr;gap:40px;text-align:center}
-  .bk-cover{order:-1}
-  .bk-meta,.bk-buy{justify-content:center}
-  .bk-info .tagline{margin-left:auto;margin-right:auto}
-  .chapters{grid-template-columns:1fr}
-  .who-grid{grid-template-columns:1fr;gap:32px}
-  .cross{grid-template-columns:1fr;padding:30px 24px}
-  .cross .right{text-align:left}
-}
-
-@media(prefers-reduced-motion:reduce){.cross::before{animation:none}}
-</style>
+<link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -132,7 +66,6 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -144,88 +77,114 @@
       <a href="free.html">Free database</a>
       <a href="blog.html">Articles</a>
       <a href="mission.html">Mission</a>
-      <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-cyan nav-cta">Buy for <b>£19.99</b></a>
+      <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-cyan nav-cta" data-sku="algorithm" data-cta="book-nav">Buy for <b>£19.99</b></a>
     </nav>
     
   </div>
 </header>
 
 <main>
-<!-- ====== HERO ====== -->
-<section class="bk-hero">
-  <div class="wrap bk-grid">
-    <div class="bk-cover reveal in"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:760px) 240px, 330px" alt="The Algorithm Decoded ebook cover" width="480" height="801" fetchpriority="high" decoding="async"></picture></div>
-    <div class="bk-info reveal in">
-      <div class="seriestag">Part 3 of the Meta Neo Series</div>
-      <h1>The Algorithm<br>Decoded</h1>
-      <p class="tagline">You post good stuff, but barely anyone sees it. This database explains, in plain English, how the app decides who sees your posts, so you can reach more of the right people.</p>
-      <div class="bk-meta">
-        <span>PDF</span>
-        <span>Read on any device</span>
-        <span>Instant download</span>
-        <span>One-time payment</span>
-      </div>
-      <div class="bk-buy">
-        <span class="bk-price">£19.99 <small>one-time payment</small></span>
-        <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-cyan">Buy the database</a>
-        <a href="#inside" class="btn btn-ghost">What’s inside</a>
-      </div>
+<section class="eb-hero an-hero">
+  <div class="eb-sky" aria-hidden="true">
+    <canvas class="eb-stars"></canvas>
+    <div class="eb-land">
+      <picture>
+        <source media="(max-width:700px)" srcset="galaxy-land-p-700.webp 700w, galaxy-land-p-1000.webp 1000w" sizes="140vw" type="image/webp" width="1000" height="1182">
+        <img src="galaxy-land-2000.webp" srcset="galaxy-land-1200.webp 1200w, galaxy-land-2000.webp 2000w" sizes="(max-width:1100px) 1100px, 100vw" alt="" width="2000" height="1000" decoding="async">
+      </picture>
+      <i></i><canvas class="eb-sparks"></canvas>
     </div>
   </div>
-</section>
-
-<!-- ====== WHAT'S INSIDE ====== -->
-<section class="bk-sec alt" id="inside">
   <div class="wrap">
-    <h2 class="reveal">What’s inside</h2>
-    <p class="intro reveal">The app tries to show each post to the people most likely to watch it. This database explains how it picks those people, and what you can do so it picks the right ones.</p>
-    <div class="chapters">
-      <div class="chap reveal"><h3>How the App Reads Your Video</h3><p>What the app looks at when it watches, listens to and reads your video.</p></div>
-      <div class="chap reveal d1"><h3>The First 200 Viewers</h3><p>Every post goes to about 200 people first. What they do decides how far it goes.</p></div>
-      <div class="chap reveal d2"><h3>The 4 Horsemen of Engagement</h3><p>Four things that get people to watch for longer and engage more, so the app shows your post to more people.</p></div>
-      <div class="chap reveal d3"><h3>The Cake and the Icing</h3><p>Why posting time, hashtags and settings hacks are about 5% of your reach, and what makes up the other 95%.</p></div>
+    <h1 class="reveal in">The Algorithm Decoded</h1>
+    <p class="sub reveal in">You post good stuff, but barely anyone sees it. Learn how the app decides who sees your posts, so you can reach more of the right people.</p>
+    <div class="eb-ctas reveal in">
+      <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="pill pill-lit" data-sku="algorithm" data-cta="book-hero">Buy the database</a>
+      <a href="#files" class="pill pill-glass" data-cta="book-files">What you get</a>
     </div>
+    <p class="an-price reveal in"><b>£19.99</b> · One-time payment</p>
+    <div class="an-stage reveal in">
+      <div class="an-book"><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:760px) 55vw, 310px" alt="The Algorithm Decoded ebook cover" width="480" height="801" fetchpriority="high" decoding="async"></picture></div>
+      <button type="button" class="in-play rl-card" data-video="voiced-after-post.mp4" data-at="3.4" data-preview="voiced-after-post-1-peek.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson What happens after you post, from “The digital fingerprint”"><span class="rl-pic"><img src="voiced-after-post-1.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-after-post.mp4" data-at="11.3" data-preview="voiced-after-post-2-peek.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson What happens after you post, from “The 200 person test”"><span class="rl-pic"><img src="voiced-after-post-2.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-after-post.mp4" data-at="23.1" data-preview="voiced-after-post-3-peek.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson What happens after you post, from “Good data”"><span class="rl-pic"><img src="voiced-after-post-3.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-after-post.mp4" data-at="28.6" data-preview="voiced-after-post-4-peek.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson What happens after you post, from “Bad data”"><span class="rl-pic"><img src="voiced-after-post-4.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+    </div>
+    <p class="an-cap reveal in">What happens after you post, from this database. Press one to watch the lesson with sound.</p>
   </div>
 </section>
 
-<!-- ====== WHO IT'S FOR + QUOTE ====== -->
-<section class="bk-sec">
-  <div class="wrap who-grid">
-    <div class="reveal">
-      <h2 style="font-size:clamp(24px,3vw,38px);margin-bottom:24px">Read this if</h2>
-      <ul class="who-list">
-        <li>You're posting regularly but hardly anyone sees it.</li>
-        <li>Some posts do well and you can't work out why.</li>
-        <li>You're tired of "hacks" and want to know how it really works.</li>
-        <li>You’re starting a new account and want to set it up properly.</li>
+<section class="series px-lib an-get" id="files">
+  <div class="wrap">
+    <div class="px-head reveal">
+      <h2>What you get</h2>
+      <p class="bdesc">Find out what the app looks for, then check your videos for it before you post.</p>
+      <div class="in-panel in-mini" data-stage="in">
+        <div class="in-pages">
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-after-post.mp4" data-poster="voiced-after-post-poster.webp" data-title="What happens after you post" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: What happens after you post (0:38)"><img src="inside-alg-6-360.webp" srcset="inside-alg-6-360.webp 360w, inside-alg-6-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 6 of The Algorithm Decoded: What happens after you post" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.6 · What happens after you post</figcaption></figure>
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch03.mp4" data-poster="lesson-alg-ch03-poster.webp" data-title="The 200-person test" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: The 200-person test (0:45)"><img src="inside-alg-8-360.webp" srcset="inside-alg-8-360.webp 360w, inside-alg-8-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 8 of The Algorithm Decoded: The 200-person test" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:45</span></button><figcaption>p.8 · The 200-person test</figcaption></figure>
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-alg-ch10.mp4" data-poster="lesson-alg-ch10-poster.webp" data-title="Focus on the cake" data-guide="The Algorithm Decoded" data-sku="algorithm" data-href="https://whop.com/metaneo/the-algorithm-decoded/" aria-label="Play the lesson: Focus on the cake (0:38)"><img src="inside-alg-18-360.webp" srcset="inside-alg-18-360.webp 360w, inside-alg-18-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 18 of The Algorithm Decoded: Focus on the cake" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:38</span></button><figcaption>p.18 · Focus on the cake</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="plan plan-feat reveal d1" id="buy">
+      <p class="pl-badge">Part 3 of 3</p>
+      <div class="pl-head">
+        <h3 class="pl-name">The Algorithm Decoded</h3>
+        <p class="pl-sub">One PDF, one payment.</p>
+        <div class="pl-cost"><p class="pl-price">£19.99</p></div>
+      </div>
+      <ul class="pl-list">
+        <li><span class="pl-ic" data-i="teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.6v13.6c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.9zM12 6.5V20"/></svg></span><span><b>The ebook</b><small>A 22-page PDF, in plain English</small></span></li>
+        <li><span class="pl-ic" data-i="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12.5l1.8 1.8 3.4-3.6"/></svg></span><span><b>A checklist</b><small>Five questions to ask before you post</small></span></li>
+        <li><span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V9M17 20V4.5"/></svg></span><span><b>A video tracker</b><small>See which of your next 10 videos get pushed, and why</small></span></li>
       </ul>
-    </div>
-    <div class="reveal d1">
-      <div class="pullquote">
-        <p>"It’s not random. It’s a machine with one job, and it does that job the same way every single time."</p>
-        <cite>From The Algorithm Decoded</cite>
-      </div>
+      <a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="pl-btn" data-sku="algorithm" data-cta="book-buy"><span>Buy the database</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <p class="pl-note">Secure checkout on Whop. Instant download, on any device.</p>
     </div>
   </div>
 </section>
 
-<!-- ====== CROSS-SELL TO SERIES ====== -->
-<section class="bk-sec alt">
+<figure class="an-quote reveal"><blockquote>“It’s not random. It’s a machine with one job, and it does that job the same way every single time.”</blockquote><figcaption>From The Algorithm Decoded</figcaption></figure>
+
+<section class="an-more" id="more">
   <div class="wrap">
-    <div class="cross reveal" data-meterwrap>
-      <div>
-        <div class="ct">The Meta Neo Series</div>
-        <h3>Get all three and save over £14</h3>
-        <p>The Algorithm Decoded covers how to get seen. The Game Strategy covers who to aim at, and the Content Engine covers how to sell to them.</p>
-      </div>
-      <div class="right">
-        <div class="pr">£44.99</div>
-        <div class="pl">All three databases and the Bonus Pack</div>
-        <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber">Get the Series</a>
-      </div>
+    <h2 class="reveal">Before you buy</h2>
+    <div class="an-folds reveal">
+      <details>
+        <summary>What you’ll learn<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li><b>How the App Reads Your Video.</b> What the app looks at when it watches, listens to and reads your video.</li><li><b>The First 200 Viewers.</b> Every post goes to about 200 people first. What they do decides how far it goes.</li><li><b>The 4 Horsemen of Engagement.</b> Four things that get people to watch for longer and engage more, so the app shows your post to more people.</li><li><b>The Cake and the Icing.</b> Why posting time, hashtags and settings hacks are about 5% of your reach, and what makes up the other 95%.</li></ul></div>
+      </details>
+      <details>
+        <summary>All 14 topics<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ol><li>Real results from a Pilates studio</li><li>The matchmaker</li><li>Digital fingerprint</li><li>The 200-person test</li><li>Boost, retry or stop (why you&rsquo;re stuck at 200 views)</li><li>2-step hack</li><li>Fit score</li><li>The 3 numbers</li><li>4 Horsemen</li><li>5 ways to get comments</li><li>Cake and icing</li><li>Steal from what&rsquo;s already working</li><li>Pre-post checklist</li><li>10-video tracker</li></ol></div>
+      </details>
+      <details>
+        <summary>Is it right for you?<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li>You’re posting regularly but hardly anyone sees it.</li><li>Some posts do well and you can’t work out why.</li><li>You’re tired of “hacks” and want to know how it really works.</li><li>You’re starting a new account and want to set it up properly.</li></ul></div>
+      </details>
+      <details>
+        <summary>How you get it<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul class="one"><li><b>It’s a PDF.</b> You can read it on your phone, tablet or computer.</li><li><b>You can download it as soon as you’ve paid.</b> Once you have downloaded it we can’t refund it, so please check it’s right for you first. <a href="policies.html#refunds">Refund policy</a></li></ul>
+          <p>We don’t promise you views or income.</p></div>
+      </details>
+    </div>
+    <div class="an-next reveal">
+      <p><b>Want all three?</b> The Series is £44.99 with the Bonus Pack. That’s over £14 less than buying them one by one.</p>
+      <a href="ebooks.html#series" data-cta="book-series">See the Series →</a>
     </div>
   </div>
 </section>
+
+<!-- One player for every lesson. Opens only on a click, so no video loads until then. -->
+<dialog class="lesson" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-box">
+    <div class="lesson-top"><p class="lesson-title" id="lesson-title"></p><button type="button" class="lesson-x" aria-label="Close the video">&times;</button></div>
+    <div class="iphone"><div class="iphone-screen"><span class="island" aria-hidden="true"></span><video controls controlslist="nodownload" playsinline preload="none"></video></div></div>
+    <div class="lesson-foot"><span>From <span class="lesson-guide">The Algorithm Decoded</span> · <b>£19.99</b></span><a href="https://whop.com/metaneo/the-algorithm-decoded/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="algorithm" data-cta="lesson">Get the database</a></div>
+    <div class="lesson-foot reel-foot" hidden><span>More on <b>@_metaneo_</b></span><a href="book-ai-animation.html" class="btn btn-amber" data-cta="reel-animation">See the database</a></div>
+  </div>
+</dialog>
 </main>
 
 <footer class="site">

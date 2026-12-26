@@ -21,6 +21,8 @@ names exactly (the theme finds them by name):
 - `reel-camera.mp4`, `reel-automation.mp4`, `reel-agent.mp4`, `reel-chip.mp4`
 - the seven silent previews: `reel-camera-peek.mp4`, `reel-automation-peek.mp4`, `reel-agent-peek.mp4`, `reel-chip-peek.mp4`,
   `voiced-players-peek.mp4`, `voiced-engine-peek.mp4`, `voiced-after-post-peek.mp4`
+- the twelve silent clips in the phones on the book pages: `voiced-players-1-peek.mp4` to `-4-peek.mp4`,
+  `voiced-engine-1-peek.mp4` to `-4-peek.mp4`, `voiced-after-post-1-peek.mp4` to `-4-peek.mp4`
 - the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `voiced-*.webp`
 - `social-media-monetisation-2026.pdf`, `3-gap-diagnostic.pdf` (the free guide and its diagnostic)
 

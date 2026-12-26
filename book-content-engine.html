@@ -27,77 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
-<style>
-/* ===== THEME: this book runs on the gold "conversion" accent ===== */
-:root{--cyan:#d99a2b;}
-.btn-cyan{background:var(--cyan);color:#1a1205}
-.btn-cyan:hover{background:#ecae3c;box-shadow:0 12px 30px -8px rgba(217,154,43,.5)}
-/* HERO */
-.bk-hero{padding:140px 0 80px}
-.bk-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
-.bk-cover{position:relative;display:flex;justify-content:center}
-/* Horizontal bleed is a fixed 20px, not 5%: at tablet widths the column is
-   712px wide, so 5% was 36px against a 28px page gutter and the glow pushed
-   8px of horizontal scroll onto the page. */
-.bk-cover::before{content:"";position:absolute;inset:-10% -20px;background:radial-gradient(circle at 50% 40%,rgba(217,154,43,.2),transparent 65%);pointer-events:none}
-.bk-cover picture{display:block;width:78%;max-width:330px;position:relative}
-.bk-cover img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 40px 80px -24px rgba(0,0,0,.85);border:1px solid var(--line2)}
-.bk-info .seriestag{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:18px}
-.bk-info h1{font-size:clamp(38px,5.4vw,72px);font-weight:600;line-height:.96}
-.bk-info .tagline{color:var(--muted);font-size:18px;margin:22px 0 0;max-width:480px;line-height:1.6}
-.bk-meta{display:flex;gap:10px 24px;flex-wrap:wrap;margin:26px 0;font-size:13.5px;color:var(--muted)}
-.bk-meta span{display:flex;align-items:center;gap:8px}
-.bk-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
-.bk-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
-.bk-price{font-family:'Geist',system-ui,sans-serif;font-size:38px;font-weight:600}
-.bk-price small{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--muted)}
-
-/* SECTIONS */
-.bk-sec{padding:90px 0}
-.bk-sec.alt{background:rgba(10,12,16,.5)}
-.bk-sec .eyebrow{display:block;margin-bottom:14px}
-.bk-sec h2{font-size:clamp(28px,4vw,48px);font-weight:600;line-height:1;margin-bottom:18px}
-.bk-sec .intro{color:var(--muted);font-size:17px;max-width:620px;line-height:1.65;margin-bottom:44px}
-
-.chapters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.chap{padding:26px 28px;border:1px solid var(--line);background:var(--surface);border-radius:10px;transition:.3s}
-.chap:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-3px)}
-.chap h3{font-size:19px;font-weight:600;margin-bottom:8px;line-height:1.15}
-.chap p{font-size:14px;color:var(--muted);line-height:1.6}
-
-.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.who-list{list-style:none;display:flex;flex-direction:column;gap:14px}
-.who-list li{font-size:15.5px;color:var(--muted);line-height:1.55;padding-left:26px;position:relative}
-.who-list li::before{content:"\2192";position:absolute;left:0;color:var(--cyan);font-family:'Geist',system-ui,sans-serif}
-.pullquote{border-left:2px solid var(--cyan);padding:8px 0 8px 28px}
-.pullquote p{font-size:23px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.pullquote cite{font-size:13.5px;color:var(--cyan);display:block;margin-top:18px;font-style:normal}
-
-/* CROSS-SELL */
-.cross{border:1px solid rgba(243,165,46,.25);background:linear-gradient(135deg,rgba(243,165,46,.06),rgba(217,154,43,.05));border-radius:12px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;position:relative;overflow:hidden}
-.cross::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan));background-size:200% 100%;animation:shimmer 3.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.cross .ct{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:12px}
-.cross h3{font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.05;margin-bottom:12px}
-.cross p{color:var(--muted);font-size:15px;max-width:440px}
-.cross .right{text-align:right}
-.cross .pr{font-family:'Geist',system-ui,sans-serif;font-size:40px;font-weight:600;color:var(--amber);line-height:1}
-.cross .pr .w{font-size:16px;color:var(--faint);text-decoration:line-through;margin-right:8px}
-.cross .pl{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-
-@media(max-width:880px){
-  .bk-grid{grid-template-columns:1fr;gap:40px;text-align:center}
-  .bk-cover{order:-1}
-  .bk-meta,.bk-buy{justify-content:center}
-  .bk-info .tagline{margin-left:auto;margin-right:auto}
-  .chapters{grid-template-columns:1fr}
-  .who-grid{grid-template-columns:1fr;gap:32px}
-  .cross{grid-template-columns:1fr;padding:30px 24px}
-  .cross .right{text-align:left}
-}
-
-@media(prefers-reduced-motion:reduce){.cross::before{animation:none}}
-</style>
+<link rel="stylesheet" href="features.css" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,7 +66,6 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -148,84 +77,114 @@
       <a href="free.html">Free database</a>
       <a href="blog.html">Articles</a>
       <a href="mission.html">Mission</a>
-      <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-cyan nav-cta">Buy for <b>£19.99</b></a>
+      <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-cyan nav-cta" data-sku="engine" data-cta="book-nav">Buy for <b>£19.99</b></a>
     </nav>
     
   </div>
 </header>
 
 <main>
-<section class="bk-hero">
-  <div class="wrap bk-grid">
-    <div class="bk-cover reveal in"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:760px) 240px, 330px" alt="The Content Engine Playbook ebook cover" width="480" height="763" fetchpriority="high" decoding="async"></picture></div>
-    <div class="bk-info reveal in">
-      <div class="seriestag">Part 2 of the Meta Neo Series</div>
-      <h1>The Content<br>Engine Playbook</h1>
-      <p class="tagline">You post a lot, but it never turns into leads or sales. This database shows you how to pick one platform and set up a routine that gets people to message you and buy.</p>
-      <div class="bk-meta">
-        <span>PDF</span>
-        <span>Read on any device</span>
-        <span>Instant download</span>
-        <span>One-time payment</span>
-      </div>
-      <div class="bk-buy">
-        <span class="bk-price">£19.99 <small>one-time payment</small></span>
-        <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-cyan">Buy the database</a>
-        <a href="#inside" class="btn btn-ghost">What’s inside</a>
-      </div>
+<section class="eb-hero an-hero">
+  <div class="eb-sky" aria-hidden="true">
+    <canvas class="eb-stars"></canvas>
+    <div class="eb-land">
+      <picture>
+        <source media="(max-width:700px)" srcset="galaxy-land-p-700.webp 700w, galaxy-land-p-1000.webp 1000w" sizes="140vw" type="image/webp" width="1000" height="1182">
+        <img src="galaxy-land-2000.webp" srcset="galaxy-land-1200.webp 1200w, galaxy-land-2000.webp 2000w" sizes="(max-width:1100px) 1100px, 100vw" alt="" width="2000" height="1000" decoding="async">
+      </picture>
+      <i></i><canvas class="eb-sparks"></canvas>
     </div>
   </div>
-</section>
-
-<section class="bk-sec alt" id="inside">
   <div class="wrap">
-    <h2 class="reveal">What’s inside</h2>
-    <p class="intro reveal">A content engine is a routine you repeat. You pick one platform, do things in the right order, and collect contact details from the people who are interested.</p>
-    <div class="chapters">
-      <div class="chap reveal"><h3>Choosing the Right Platform</h3><p>How to score each platform on effort, how well it sells and how long your posts keep getting seen, so you can choose one.</p></div>
-      <div class="chap reveal d1"><h3>Quality First, Then Quantity</h3><p>Get your posts good first, then post more often, then make them great. Most people do this in the wrong order.</p></div>
-      <div class="chap reveal d2"><h3>Collect Leads Automatically</h3><p>How to set things up once so the people who comment become contacts you can email later.</p></div>
-      <div class="chap reveal d3"><h3>The 7-Step Engine, Step by Step</h3><p>Study what’s already working, copy the pattern, reply to your comments, collect emails and sell.</p></div>
+    <h1 class="reveal in">The Content Engine Playbook</h1>
+    <p class="sub reveal in">You post a lot, but it never turns into leads or sales. Pick one platform and set up a routine that gets people to message you and buy.</p>
+    <div class="eb-ctas reveal in">
+      <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="pill pill-lit" data-sku="engine" data-cta="book-hero">Buy the database</a>
+      <a href="#files" class="pill pill-glass" data-cta="book-files">What you get</a>
     </div>
+    <p class="an-price reveal in"><b>£19.99</b> · One-time payment</p>
+    <div class="an-stage reveal in">
+      <div class="an-book"><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:760px) 55vw, 310px" alt="The Content Engine Playbook ebook cover" width="480" height="763" fetchpriority="high" decoding="async"></picture></div>
+      <button type="button" class="in-play rl-card" data-video="voiced-engine.mp4" data-at="6.6" data-preview="voiced-engine-1-peek.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson Build the engine, from “Research”"><span class="rl-pic"><img src="voiced-engine-1.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-engine.mp4" data-at="13.4" data-preview="voiced-engine-2-peek.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson Build the engine, from “Accordion”"><span class="rl-pic"><img src="voiced-engine-2.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-engine.mp4" data-at="26.8" data-preview="voiced-engine-3-peek.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson Build the engine, from “Capture”"><span class="rl-pic"><img src="voiced-engine-3.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+      <button type="button" class="in-play rl-card" data-video="voiced-engine.mp4" data-at="30.4" data-preview="voiced-engine-4-peek.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson Build the engine, from “Sell”"><span class="rl-pic"><img src="voiced-engine-4.webp" alt="" width="540" height="960" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch</span></span></button>
+    </div>
+    <p class="an-cap reveal in">Four of the 7 steps in this database. Press one to watch the lesson with sound.</p>
   </div>
 </section>
 
-<section class="bk-sec">
-  <div class="wrap who-grid">
-    <div class="reveal">
-      <h2 style="font-size:clamp(24px,3vw,38px);margin-bottom:24px">Read this if</h2>
-      <ul class="who-list">
-        <li>You're posting but it isn't turning into leads or sales.</li>
-        <li>You're spread across too many platforms and burning out.</li>
-        <li>You want a routine you can keep up.</li>
-        <li>You have something to sell and want your posts to help sell it.</li>
+<section class="series px-lib an-get" id="files">
+  <div class="wrap">
+    <div class="px-head reveal">
+      <h2>What you get</h2>
+      <p class="bdesc">Choose where to post, then follow the seven steps that turn posts into sales.</p>
+      <div class="in-panel in-mini" data-stage="in">
+        <div class="in-pages">
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch01.mp4" data-poster="lesson-ce-ch01-poster.webp" data-title="The 4-step filter" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The 4-step filter (0:44)"><img src="inside-ce-4-360.webp" srcset="inside-ce-4-360.webp 360w, inside-ce-4-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 4 of The Content Engine Playbook: The 4-step filter" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:44</span></button><figcaption>p.4 · The 4-step filter</figcaption></figure>
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="voiced-engine.mp4" data-poster="voiced-engine-poster.webp" data-title="Build the engine" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: Build the engine (0:41)"><img src="inside-ce-12-360.webp" srcset="inside-ce-12-360.webp 360w, inside-ce-12-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 12 of The Content Engine Playbook: Now the real work starts" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.12 · Now the real work starts</figcaption></figure>
+          <figure class="in-page has-video"><button type="button" class="in-play" data-video="lesson-ce-ch03.mp4" data-poster="lesson-ce-ch03-poster.webp" data-title="The accordion" data-guide="The Content Engine Playbook" data-sku="engine" data-href="https://whop.com/metaneo/the-content-engine-playbook/" aria-label="Play the lesson: The accordion (0:41)"><img src="inside-ce-14-360.webp" srcset="inside-ce-14-360.webp 360w, inside-ce-14-720.webp 720w" sizes="(max-width:760px) 47vw, 230px" alt="Page 14 of The Content Engine Playbook: The accordion, quality then quantity then quality" width="360" height="509" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:41</span></button><figcaption>p.14 · The accordion</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="plan plan-feat reveal d1" id="buy">
+      <p class="pl-badge">Part 2 of 3</p>
+      <div class="pl-head">
+        <h3 class="pl-name">The Content Engine Playbook</h3>
+        <p class="pl-sub">One PDF, one payment.</p>
+        <div class="pl-cost"><p class="pl-price">£19.99</p></div>
+      </div>
+      <ul class="pl-list">
+        <li><span class="pl-ic" data-i="teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.2 5 7.6 4.5 4 4.6v13.6c3.6-.1 6.2.4 8 1.8 1.8-1.4 4.4-1.9 8-1.8V4.6c-3.6-.1-6.2.4-8 1.9zM12 6.5V20"/></svg></span><span><b>The ebook</b><small>A 21-page PDF, in plain English</small></span></li>
+        <li><span class="pl-ic" data-i="violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 11h5M10 14.5h5M10 18h3"/></svg></span><span><b>A platform worksheet</b><small>Helps you choose the one to focus on</small></span></li>
+        <li><span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6h15v14h-15zM4.5 10.4h15M8.5 3.5v4M15.5 3.5v4"/></svg></span><span><b>A plan for your first 30 days</b><small>And a checklist to run through every week</small></span></li>
       </ul>
-    </div>
-    <div class="reveal d1">
-      <div class="pullquote">
-        <p>"A weak fisherman in a pond full of fish will eat better than an expert fisherman in an empty one."</p>
-        <cite>From The Content Engine Playbook</cite>
-      </div>
+      <a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="pl-btn" data-sku="engine" data-cta="book-buy"><span>Buy the database</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <p class="pl-note">Secure checkout on Whop. Instant download, on any device.</p>
     </div>
   </div>
 </section>
 
-<section class="bk-sec alt">
+<figure class="an-quote reveal"><blockquote>“A weak fisherman in a pond full of fish will eat better than an expert fisherman in an empty one.”</blockquote><figcaption>From The Content Engine Playbook</figcaption></figure>
+
+<section class="an-more" id="more">
   <div class="wrap">
-    <div class="cross reveal" data-meterwrap>
-      <div>
-        <div class="ct">The Meta Neo Series</div>
-        <h3>Get all three and save over £14</h3>
-        <p>The Content Engine covers how to post and sell. The Game Strategy covers who to aim at, and the Algorithm Decoded covers how to get seen.</p>
-      </div>
-      <div class="right">
-        <div class="pr">£44.99</div>
-        <div class="pl">All three databases and the Bonus Pack</div>
-        <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber">Get the Series</a>
-      </div>
+    <h2 class="reveal">Before you buy</h2>
+    <div class="an-folds reveal">
+      <details>
+        <summary>What you’ll learn<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li><b>Choosing the Right Platform.</b> How to score each platform on effort, how well it sells and how long your posts keep getting seen, so you can choose one.</li><li><b>Quality First, Then Quantity.</b> Get your posts good first, then post more often, then make them great. Most people do this in the wrong order.</li><li><b>Collect Leads Automatically.</b> How to set things up once so the people who comment become contacts you can email later.</li><li><b>The 7-Step Engine, Step by Step.</b> Study what’s already working, copy the pattern, reply to your comments, collect emails and sell.</li></ul></div>
+      </details>
+      <details>
+        <summary>All 9 topics<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ol><li>Where to play: the 4-step filter</li><li>Filter 1: lay out every option</li><li>Filter 2: each platform&rsquo;s hero content type</li><li>Filter 3: where your buyers actually are</li><li>Filter 4: the tiebreaker</li><li>Your platform decision (worksheet)</li><li>Build the engine: research, remix, accordion, consistency, comments, capture, sell</li><li>One video, all the way to money</li><li>Your first 30 days</li></ol></div>
+      </details>
+      <details>
+        <summary>Is it right for you?<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul><li>You’re posting but it isn’t turning into leads or sales.</li><li>You’re spread across too many platforms and burning out.</li><li>You want a routine you can keep up.</li><li>You have something to sell and want your posts to help sell it.</li></ul></div>
+      </details>
+      <details>
+        <summary>How you get it<i aria-hidden="true"></i></summary>
+        <div class="an-in"><ul class="one"><li><b>It’s a PDF.</b> You can read it on your phone, tablet or computer.</li><li><b>You can download it as soon as you’ve paid.</b> Once you have downloaded it we can’t refund it, so please check it’s right for you first. <a href="policies.html#refunds">Refund policy</a></li></ul>
+          <p>We don’t promise you views or income.</p></div>
+      </details>
+    </div>
+    <div class="an-next reveal">
+      <p><b>Want all three?</b> The Series is £44.99 with the Bonus Pack. That’s over £14 less than buying them one by one.</p>
+      <a href="ebooks.html#series" data-cta="book-series">See the Series →</a>
     </div>
   </div>
 </section>
+
+<!-- One player for every lesson. Opens only on a click, so no video loads until then. -->
+<dialog class="lesson" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-box">
+    <div class="lesson-top"><p class="lesson-title" id="lesson-title"></p><button type="button" class="lesson-x" aria-label="Close the video">&times;</button></div>
+    <div class="iphone"><div class="iphone-screen"><span class="island" aria-hidden="true"></span><video controls controlslist="nodownload" playsinline preload="none"></video></div></div>
+    <div class="lesson-foot"><span>From <span class="lesson-guide">The Content Engine Playbook</span> · <b>£19.99</b></span><a href="https://whop.com/metaneo/the-content-engine-playbook/" target="_blank" rel="noopener" class="btn btn-amber" data-sku="engine" data-cta="lesson">Get the database</a></div>
+    <div class="lesson-foot reel-foot" hidden><span>More on <b>@_metaneo_</b></span><a href="book-ai-animation.html" class="btn btn-amber" data-cta="reel-animation">See the database</a></div>
+  </div>
+</dialog>
 </main>
 
 <footer class="site">
