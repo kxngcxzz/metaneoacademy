@@ -459,7 +459,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
    click. ---- */
 (function(){
   var dlg=document.getElementById('lesson'); if(!dlg||!dlg.showModal) return;
-  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), feet=dlg.querySelectorAll('.lesson-foot'), current='', kind='lesson';
+  var vid=dlg.querySelector('video'), title=dlg.querySelector('.lesson-title'), feet=dlg.querySelectorAll('.lesson-foot'), current='', kind='lesson', at=0;
   document.addEventListener('click',function(e){
     var a=e.target.closest('.in-play'); if(!a) return;
     e.preventDefault();
@@ -473,11 +473,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(g&&a.getAttribute('data-guide')) g.textContent=a.getAttribute('data-guide');
     if(buy&&a.getAttribute('data-href')){buy.href=a.getAttribute('data-href');buy.setAttribute('data-sku',a.getAttribute('data-sku')||'');}
     vid.poster=a.getAttribute('data-poster');
+    at=+a.getAttribute('data-at')||0;      // seconds: a phone opens the lesson at the part it was showing
     vid.src=a.getAttribute('data-video');
     dlg.showModal();
     var p=vid.play(); if(p&&p.catch) p.catch(function(){});
     if(typeof gtag==='function') gtag('event',kind+'_play',{lesson:current});
   });
+  vid.addEventListener('loadedmetadata',function(){if(at) vid.currentTime=at;});
   vid.addEventListener('ended',function(){if(typeof gtag==='function') gtag('event',kind+'_complete',{lesson:current});});
   function shut(){vid.pause();dlg.close();}
   dlg.querySelector('.lesson-x').addEventListener('click',shut);

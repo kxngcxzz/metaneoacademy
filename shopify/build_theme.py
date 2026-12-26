@@ -213,7 +213,8 @@ def section(body, name, settings=None, extra_schema=None, disabled=True):
 def parts_of(src):
     """head css, page body (inside <main>), scripts after the footer"""
     s = read(src)
-    css = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+    m = re.search(r'<style>(.*?)</style>', s, re.S)
+    css = m.group(1) if m else '/* This page is styled by signal.css and features.css. */\n'
     head = s[:s.find('<body')]
     lds = re.findall(r'<script type="application/ld\+json">.*?</script>', head, re.S)
     m = re.search(r'<main[^>]*>(.*)</main>', s, re.S)
@@ -222,8 +223,10 @@ def parts_of(src):
     tail = re.sub(r'<script[^>]*src="[^"]*"[^>]*></script>', '', tail)
     tail = tail.replace('</body>', '').replace('</html>', '')
     # the lesson player lives in the layout now
-    body = re.sub(r'\s*<!--[^>]*One player for every lesson[^>]*-->', '', body)
-    body = re.sub(r'<dialog class="lesson".*?</dialog>', '', body, flags=re.S)
+    def no_player(t):
+        t = re.sub(r'\s*<!--[^>]*One player for every lesson[^>]*-->', '', t)
+        return re.sub(r'<dialog class="lesson".*?</dialog>', '', t, flags=re.S)
+    body, tail = no_player(body), no_player(tail)
     return css, '\n'.join(lds), body, tail.strip(), s
 
 
