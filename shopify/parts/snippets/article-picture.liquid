@@ -1,5 +1,6 @@
 {%- comment -%}
-  An article's picture, with the light that runs along the phones where the picture is the lit shop.
+  An article's picture, with its moving light where it has one: along the river of phones by the lit shop,
+  and on the waiting phones behind the gold one.
   article: the article   sizes: the img sizes attribute
 {%- endcomment -%}
-<span class="ar-land"><img src="{{ article.image | image_url: width: 1200 }}" srcset="{{ article.image | image_url: width: 640 }} 640w, {{ article.image | image_url: width: 1200 }} 1200w, {{ article.image | image_url: width: 2000 }} 2000w" sizes="{{ sizes }}" alt="" width="2000" height="1125" fetchpriority="high" decoding="async">{% if article.image.src contains 'shop-2000' %}<span class="ar-flow"><img src="{{ 'shop-lights.webp' | file_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>{% endif %}</span>
+<span class="ar-land"><img src="{{ article.image | image_url: width: 1200 }}" srcset="{{ article.image | image_url: width: 640 }} 640w, {{ article.image | image_url: width: 1200 }} 1200w, {{ article.image | image_url: width: 2000 }} 2000w" sizes="{{ sizes }}" alt="" width="2000" height="1125" fetchpriority="high" decoding="async">{% if article.image.src contains 'shop-2000' %}<span class="ar-flow"><img src="{{ 'shop-lights.webp' | file_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>{% elsif article.image.src contains 'seconds-2000' %}<span class="ar-wake">{% for i in (1..3) %}<img src="{{ 'seconds-lights.webp' | file_url }}" alt="" width="1200" height="675" loading="lazy" decoding="async">{% endfor %}</span>{% endif %}</span>

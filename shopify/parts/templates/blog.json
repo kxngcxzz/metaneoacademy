@@ -3,11 +3,10 @@
     "main": {
       "type": "main-blog",
       "blocks": {
-        "seconds": { "type": "soon", "settings": { "title": "What the app does in the first few seconds after you post", "drawing": "seconds" } },
         "views": { "type": "soon", "settings": { "title": "Why a hundred thousand views can make no money", "drawing": "views" } },
         "dials": { "type": "soon", "settings": { "title": "Why posting times and hashtags make so little difference", "drawing": "dials" } }
       },
-      "block_order": ["seconds", "views", "dials"],
+      "block_order": ["views", "dials"],
       "settings": {}
     }
   },
