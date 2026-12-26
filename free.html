@@ -72,6 +72,8 @@
   .fr-form .pill{padding:0 22px;font-size:16px}
   .fr-form input[type=email]{padding-left:18px;font-size:16px}
 }
+/* the three pages at rest (no motion): keep the outer captions clear of the middle one */
+@media(min-width:761px){.in-mini:not(.in-orbit) .in-page:first-child figcaption{padding-right:22%}.in-mini:not(.in-orbit) .in-page:last-child figcaption{padding-left:22%}}
 @media(prefers-reduced-motion:reduce){.fr-land i,.fr-book .b3d{animation:none}.fr-run{display:none}}
 </style>
 </head>
