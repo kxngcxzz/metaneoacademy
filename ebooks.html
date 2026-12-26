@@ -302,7 +302,6 @@
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -352,8 +351,7 @@
    the same way the home page turns; they stop when the top is out of sight, and are not drawn at all
    for anyone who has asked for less motion. */
 (function(){
-  var root=document.documentElement,sky=document.querySelector('.eb-sky'),land=sky&&sky.querySelector('.eb-land');if(!land)return;
-  root.classList.add('in-space');
+  var sky=document.querySelector('.eb-sky'),land=sky&&sky.querySelector('.eb-land');if(!land)return;
   var a=sky.querySelector('.eb-stars'),b=land.querySelector('.eb-sparks'),q=Math.min(window.devicePixelRatio||1,2),was='';
   function stars(){
     var w=a.clientWidth,h=a.clientHeight,k=w+'x'+h;if(!w||k===was)return;was=k;

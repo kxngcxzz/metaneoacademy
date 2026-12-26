@@ -147,14 +147,12 @@ NOT_OURS = {'20'}
 
 
 def live_prices(s):
-    out, skip = [], None
-    for piece in re.split(r'(<[^>]+>)', s):
+    out = []
+    # a script or style is one piece: a "<" inside a script must not be read as a tag
+    for piece in re.split(r'(<(?:script|style)\b.*?</(?:script|style)>|<[^>]+>)', s, flags=re.S | re.I):
         if piece.startswith('<'):
-            low = piece.lower()
-            if low.startswith('<script') or low.startswith('<style'): skip = low[1:7].rstrip()
-            elif skip and low.startswith('</' + skip): skip = None
             out.append(piece); continue
-        if skip or '{%' in piece or '{{' in piece:
+        if '{%' in piece or '{{' in piece:
             out.append(piece); continue
         def rep(m):
             if m.group(1) in NOT_OURS: return m.group(0)
@@ -277,9 +275,9 @@ def main():
     write('assets/page-home.css', css)
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
-    names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'mission', 'honest', 'free', 'close']
+    names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'free', 'close']
     labels = ['Hero', 'Subjects', 'Social media databases', 'Look inside', 'The Series', 'AI databases', 'Reels', 'Reviews', "Don't buy these if", 'FAQ',
-              'Why Meta Neo exists', 'Why pay', 'Free database', 'Close']
+              'Free database', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
     for i, (n, label, chunk) in enumerate(zip(names, labels, chunks)):

@@ -35,11 +35,11 @@ function stars(){
 function galaxy(){
   var orbit=document.querySelector('.orbit'),stage=orbit&&orbit.querySelector('.calm-stage');
   if(!stage)return;
-  var root=document.documentElement,cv=stage.querySelector('canvas'),sec=orbit.querySelector('.crest'),air=stage.querySelector('.calm-air'),words=orbit.querySelector('.brand-hero .wrap');
+  var cv=stage.querySelector('canvas'),sec=orbit.querySelector('.crest'),air=stage.querySelector('.calm-air'),words=orbit.querySelector('.brand-hero .wrap');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:false,powerPreference:'high-performance'});
   if(!gl){orbit.classList.add('flat');return;}
-  orbit.classList.add(still?'calm-still':'calm-on');root.classList.add('in-space');      /* .in-space rests the lines that drift behind the rest of the page */
+  orbit.classList.add(still?'calm-still':'calm-on');
 
   /* The galaxy is flat, 1 across from the middle to the edge, and lies in x and z with y
      up. An arm winds out along  angle = turned - WIND * log(distance). */
@@ -589,7 +589,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   function resized(){size();go();}
   function go(){if(!raf&&seen&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(step);}}
 
-  try{init();}catch(e){if(window.console)console.warn(e);orbit.classList.remove('calm-on','calm-still');root.classList.remove('in-space');orbit.classList.add('flat');return;}
+  try{init();}catch(e){if(window.console)console.warn(e);orbit.classList.remove('calm-on','calm-still');orbit.classList.add('flat');return;}
   size();
   /* tabbing to a book that is still inside the galaxy brings it out */
   if(bs)bs.addEventListener('focusin',function(e){if(on&&s<EB&&e.target.matches(':focus-visible'))scrollTo({top:top0+(EB+.05)*h});});
@@ -598,7 +598,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   var im=new Image();im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){pic=im;load();});};im.decoding='async';im.crossOrigin='anonymous';im.src=stage.getAttribute(Math.min(screen.width,screen.height)<700?'data-atlas-s':'data-atlas');
   if('ResizeObserver' in window)new ResizeObserver(resized).observe(orbit);
   addEventListener('resize',resized);document.addEventListener('visibilitychange',go);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){var near=e[0].isIntersecting;root.classList.toggle('in-space',near);seen=near&&!gl.isContextLost();go();}).observe(stage);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting&&!gl.isContextLost();go();}).observe(stage);
   go();requestAnimationFrame(function(){stage.classList.add('on');});
 }
 stars();galaxy();

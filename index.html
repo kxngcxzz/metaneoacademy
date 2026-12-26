@@ -129,17 +129,6 @@
 .outlink{display:block;text-align:center;font-size:14.5px;font-weight:500;color:var(--cyan);margin-top:22px;transition:.2s}
 .outlink:hover{opacity:.72}
 
-/* ---------- HONEST ---------- */
-.honest h2{font-size:clamp(26px,3.6vw,44px);margin:16px 0 34px}
-.hpanel{background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:46px 44px}
-.hpanel p{font-size:16px;color:var(--muted);line-height:1.7;max-width:640px;margin-bottom:18px}
-.hpanel p:last-of-type{margin-bottom:0}
-.hpanel p.hard{color:var(--ink);font-weight:500}
-.giveaway{margin-top:32px;background:rgba(47,214,221,.04);border-left:2px solid var(--cyan);border-radius:0 4px 4px 0;padding:22px 26px}
-.giveaway .gl{font-size:13px;font-weight:600;color:var(--cyan);margin-bottom:12px}
-.giveaway .gb{font-size:15.5px;color:var(--ink);line-height:1.7}
-.giveaway .gw{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.65}
-
 /* ---------- SERIES ---------- */
 .bcol .bprow{justify-content:flex-start}
 .bcol .bnow{font-size:clamp(48px,7vw,64px)}
@@ -299,18 +288,9 @@ html:not(.js) .quiz{display:none}
 @media(prefers-reduced-motion:reduce){.qz-in{animation:none}}
 
 /* ---------- ONE SCENE, TOP TO BOTTOM ----------
-   The hero's panel field comes back, faint and mirrored, behind the honest
-   question, and the plain sections get a soft cyan pool each, alternating
-   sides. Together with the two existing plates there is no section left on
-   flat black, so the page reads as one backdrop rather than a stack of boxes.
+   The plain sections get a soft cyan pool each, alternating sides, so the page
+   reads as one backdrop rather than a stack of boxes.
    All of it is decoration: z-index -1 under an isolated section. */
-.honest{position:relative;isolation:isolate}
-.honest .sec-plate picture{display:block;width:100%;height:100%;transform:scaleX(-1)}
-.honest .sec-plate img{opacity:.3;object-position:50% 70%;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
-          mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
-.honest .sec-plate::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(70% 60% at 50% 50%,rgba(5,6,8,.55),rgba(5,6,8,.15) 80%)}
 .glow-l,.glow-c,.glow-r{position:relative;isolation:isolate}
 .glow-l::before,.glow-c::before,.glow-r::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   /* fades out at both ends, so the light never stops dead at the next section */
@@ -355,7 +335,6 @@ html:not(.js) .quiz{display:none}
   /* the fold is tight here: the subhead gives way, never the price or the CTA */
   .g-hero{padding:88px 0 44px}
   .g-hero .sub{font-size:16px;margin:18px auto 22px}
-  .hpanel{padding:30px 24px}
   .notfor{padding:26px 22px}
   .g-ctas .btn{width:100%}
 }
@@ -772,7 +751,6 @@ html:not(.js) .quiz{display:none}
 </script>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
@@ -1210,13 +1188,13 @@ html:not(.js) .quiz{display:none}
 </section>
 
 <!-- ══════════ REELS ══════════
-     Four of the short videos from @_metaneo_. They open in the same player as the
-     lessons. The five-second previews load on hover, or in view on a touch screen. -->
+     Four of the short videos from @_metaneo_. A silent preview of each plays by itself
+     while it is on screen. A press opens the full one, with sound, in the lesson player. -->
 <section class="sec reels" id="reels">
   <div class="wrap">
     <div class="lede-c reveal rise">
       <h2>Watch the reels we made with AI</h2>
-      <p>We made these the way The AI Animation Method teaches. Nobody picked up a camera. Press one to watch.</p>
+      <p>We made these the way The AI Animation Method teaches. Nobody picked up a camera. Press one to watch it with sound.</p>
     </div>
     <div class="rl-row reveal">
       <button type="button" class="in-play rl-card" data-reel data-video="reel-camera.mp4" data-preview="reel-camera-peek.mp4" data-poster="reel-camera.webp" data-title="You don’t need a £2,000 camera" aria-label="Play the reel: You don’t need a £2,000 camera (0:40)"><span class="rl-pic"><img src="reel-camera.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="in-badge" aria-hidden="true"><i></i>Watch · 0:40</span></span><span class="rl-t">You don’t need a £2,000 camera</span><span class="rl-g">Starting a page</span></button>
@@ -1329,36 +1307,6 @@ html:not(.js) .quiz{display:none}
         <div class="faq-a"><div>No. These are instant downloads, so under the UK Consumer Contracts Regulations 2013 the right to cancel does not apply once digital content has been downloaded with your consent. If you’re not sure, read the free database first. If you were charged twice or your download did not arrive, open <a href="https://whop.com/orders" target="_blank" rel="noopener">your Whop orders</a> or message <a href="https://instagram.com/_metaneo_" target="_blank" rel="noopener">@_metaneo_</a> and we’ll fix it. Full details are on the <a href="policies.html">policies page</a>.</div></div>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ WHY META NEO EXISTS ══════════
-     A teaser. The full mission lives on mission.html. -->
-<section class="mission">
-  <div class="wrap narrow">
-    <span class="eyebrow reveal rise">Why Meta Neo exists</span>
-    <h2 class="reveal rise">Running a business online has a new meta.<span class="hl">These databases teach it.</span></h2>
-    <p class="mp reveal rise">I made Meta Neo Academy to help entrepreneurs who want to start a business online but can’t make the first step. You learn how the platforms work and how to create content that gets you seen, before you spend money on ads. These databases are the tools to start building with, whether you want to show your face or stay faceless.</p>
-    <p class="mp reveal rise">The reels and lessons on this page are faceless too. Nobody appears on camera in any of them.</p>
-    <p class="mlinks reveal rise"><a href="mission.html" data-cta="home-mission">Read the mission →</a><a href="mission.html#covers" data-cta="home-next-guide">See everything that’s coming →</a><a href="#inside" data-cta="home-mission-lessons">Watch a lesson ↑</a></p>
-  </div>
-</section>
-
-<!-- ══════════ WHY PAY ══════════ -->
-<section class="sec honest">
-  <div class="sec-plate" aria-hidden="true"><picture><source srcset="hero-feed-640.webp 640w, hero-feed-1024.webp 1024w, hero-feed-1672.webp 1672w" sizes="100vw" type="image/webp"><img src="hero-feed-1024.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
-  <div class="wrap narrow">
-    <h2 class="reveal rise">Why pay when there’s so much free advice?</h2>
-    <div class="hpanel reveal d1">
-      <p>There’s plenty of good free advice. The trouble is that it comes as hundreds of separate clips, and none of them can tell you which tip applies to your account or what to do first. The databases put it in order, so you can work through it one step at a time.</p>
-      <p>Some free advice also sends you after the wrong things, like posting at seven in the evening, using thirty hashtags or changing your settings. The Algorithm Decoded has a chapter called The Cake and the Icing that explains why those make very little difference and what to work on instead.</p>
-
-      <div class="giveaway">
-        <p class="gl">Here’s one idea from The Algorithm Decoded</p>
-        <p class="gb">When you post, the app doesn’t show it to your followers first. It shows it to a small test group of roughly 200 people and watches what they do. You get that test group whether you have eleven followers or a hundred and ten thousand, and what those people do in the first few seconds decides how far your post goes.</p>
-        <p class="gw">The database goes through that moment step by step, including how the app watches, listens to and reads your video before it picks those 200 people.</p>
-      </div>
     </div>
   </div>
 </section>

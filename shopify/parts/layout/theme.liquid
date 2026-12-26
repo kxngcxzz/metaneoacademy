@@ -18,7 +18,7 @@
 {{ 'store.css' | asset_url | stylesheet_tag }}
 </head>
 <body class="tpl-{{ page_key }}">
-<canvas id="signal-bg" aria-hidden="true"></canvas>
+{% unless page_key == 'home' or page_key == 'library' %}<canvas id="signal-bg" aria-hidden="true"></canvas>{% endunless %}
 <div class="bg-vig"></div>
 {% sections 'header-group' %}
 <main id="top">
