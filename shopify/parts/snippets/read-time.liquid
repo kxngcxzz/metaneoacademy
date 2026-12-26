@@ -1,7 +1,7 @@
-{%- comment -%} Minutes to read, at about 180 words a minute, rounded up (the static article said 6). {%- endcomment -%}
+{%- comment -%} Minutes to read, at about 240 words a minute, rounded up. The website says the same. {%- endcomment -%}
 {%- liquid
   assign words = content | strip_html | split: ' ' | size
-  assign mins = words | plus: 179 | divided_by: 180 | floor
+  assign mins = words | plus: 239 | divided_by: 240 | floor
   if mins < 1
     assign mins = 1
   endif

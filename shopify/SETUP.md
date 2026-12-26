@@ -99,6 +99,10 @@ from `store/article-why-social-media-isnt-bringing-customers.html` using the edi
 "Three things decide whether your posts bring anyone in, and almost nobody is stuck on all
 three. Here is how to work out which one is costing you, and why the order you fix them in matters."
 
+The picture at the top of an article is the post's **Featured image** (16:9, about 2000 pixels wide, dark on the
+left so the title reads). The first article uses `shop-2000.webp`. The short text under the title is the post's
+**Excerpt**. The "Loading…" cards are blocks: theme editor, Articles page, Articles list.
+
 ## 9. Publish the theme
 **Online Store → Themes → Publish**. Safe while the store still has its password.
 

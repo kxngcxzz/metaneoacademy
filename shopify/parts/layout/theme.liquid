@@ -5,6 +5,9 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- capture page_key -%}{%- render 'page-key' -%}{%- endcapture -%}
+{%- if page_key == 'blog' or page_key == 'article' %}
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+{% endif -%}
 {%- render 'meta-tags', page_key: page_key -%}
 <link rel="icon" href="{{ 'favicon.png' | asset_url }}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +21,7 @@
 {{ 'store.css' | asset_url | stylesheet_tag }}
 </head>
 <body class="tpl-{{ page_key }}">
-{% unless page_key == 'home' or page_key == 'library' or page_key == 'animation' or page_key == 'strategy' or page_key == 'engine' or page_key == 'algorithm' or page_key == 'free' or page_key == 'mission' or page_key == 'download' %}<canvas id="signal-bg" aria-hidden="true"></canvas>{% endunless %}
+{% unless page_key == 'home' or page_key == 'library' or page_key == 'animation' or page_key == 'strategy' or page_key == 'engine' or page_key == 'algorithm' or page_key == 'free' or page_key == 'mission' or page_key == 'download' or page_key == 'blog' or page_key == 'article' %}<canvas id="signal-bg" aria-hidden="true"></canvas>{% endunless %}
 <div class="bg-vig"></div>
 {% sections 'header-group' %}
 <main id="top">

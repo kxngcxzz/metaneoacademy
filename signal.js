@@ -753,3 +753,34 @@ document.addEventListener('click',function(e){
   p.classList.add('go');draw();
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask,{passive:true});
 })();
+
+/* ---- articles: the crowd ----
+   <figure data-crowd="stop|wrong|right"> gets 200 little phones, the size of the group a
+   post is tested on. Blue is watching, gold could buy. "stop" lights everyone first, then
+   most of them swipe away. Always the same phones, so it looks the same on every visit. */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('[data-crowd]'));if(!figs.length)return;
+  var N=200,still=!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var MIX={stop:{b:11,g:0},wrong:{b:162,g:8},right:{b:0,g:158}};
+  figs.forEach(function(f,k){
+    var mix=MIX[f.dataset.crowd];if(!mix)return;
+    var seed=11+k*97,rnd=function(){seed=seed*16807%2147483647;return seed/2147483647;};
+    var kinds=[],i,j,t;
+    for(i=0;i<N;i++)kinds.push(i<mix.g?'g':i<mix.g+mix.b?'b':'');
+    for(i=N-1;i>0;i--){j=Math.floor(rnd()*(i+1));t=kinds[i];kinds[i]=kinds[j];kinds[j]=t;}
+    var box=document.createElement('div');box.className='crowd';box.setAttribute('aria-hidden','true');
+    var all=kinds.map(function(){var e=document.createElement('i');box.appendChild(e);return e;});
+    f.insertBefore(box,f.firstChild);
+    function end(){all.forEach(function(e,i){e.className=kinds[i];});}
+    if(still){end();return;}
+    all.forEach(function(e){e.style.setProperty('--d',Math.round(rnd()*900));});
+    var seen=new IntersectionObserver(function(es){
+      if(!es[es.length-1].isIntersecting)return;
+      seen.disconnect();
+      if(f.dataset.crowd!=='stop'){end();return;}
+      all.forEach(function(e){e.className='b';});
+      setTimeout(function(){all.forEach(function(e){e.style.setProperty('--d',Math.round(rnd()*2200));});end();},1700);
+    },{threshold:.45});
+    seen.observe(box);
+  });
+})();
