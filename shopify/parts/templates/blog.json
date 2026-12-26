@@ -3,10 +3,9 @@
     "main": {
       "type": "main-blog",
       "blocks": {
-        "views": { "type": "soon", "settings": { "title": "Why a hundred thousand views can make no money", "drawing": "views" } },
         "dials": { "type": "soon", "settings": { "title": "Why posting times and hashtags make so little difference", "drawing": "dials" } }
       },
-      "block_order": ["views", "dials"],
+      "block_order": ["dials"],
       "settings": {}
     }
   },

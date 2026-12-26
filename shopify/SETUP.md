@@ -100,10 +100,12 @@ from `store/article-why-social-media-isnt-bringing-customers.html` using the edi
 three. Here is how to work out which one is costing you, and why the order you fix them in matters."
 
 The picture at the top of an article is the post's **Featured image** (16:9, about 2000 pixels wide, dark on the
-left so the title reads). The first article uses `shop-2000.webp`, the second `seconds-2000.webp`. The short text under the title is the post's
+left so the title reads). The first article uses `shop-2000.webp`, the second `seconds-2000.webp`, the third `till-2000.webp`. The short text under the title is the post's
 **Excerpt**. The second article is "What the app does in the first few seconds after you post", handle
 `first-few-seconds-after-you-post`, tag `Getting seen`, dated 26 December 2026, body in
-`store/article-first-few-seconds-after-you-post.html`. The "Loading…" cards are blocks: theme editor, Articles page, Articles list.
+`store/article-first-few-seconds-after-you-post.html`. The third is "Why a hundred thousand views can make no money", handle
+`hundred-thousand-views-no-money`, tag `Getting paid`, dated 26 December 2026 (later in the day than the second), body in
+`store/article-hundred-thousand-views-no-money.html`. The "Loading…" cards are blocks: theme editor, Articles page, Articles list.
 
 ## 9. Publish the theme
 **Online Store → Themes → Publish**. Safe while the store still has its password.

@@ -69,11 +69,6 @@
 .ar-soon li{display:flex;flex-direction:column;padding:12px 12px 26px;border-radius:28px;background:rgba(13,17,25,.86);box-shadow:inset 0 0 0 1px rgba(170,200,235,.13)}
 .ar-soon h3{margin:22px 14px 0;font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.25;letter-spacing:-.022em;color:#e8edf3;text-wrap:balance}
 .sn{position:relative;display:grid;place-items:center;height:188px;border-radius:19px;overflow:hidden;background:radial-gradient(80% 100% at 50% 0,rgba(80,140,190,.17),transparent 72%),#07090f}
-/* lots of views, no sales */
-.sn-views{grid-auto-flow:row;align-content:center;gap:8px;font-weight:600;line-height:1;letter-spacing:-.045em}
-.sn-views b{font-size:52px;font-weight:600;color:var(--cyan);font-variant-numeric:tabular-nums;text-shadow:0 0 34px rgba(47,214,221,.45)}
-.sn-views b+b{font-size:34px;color:var(--amber);text-shadow:0 0 30px rgba(243,165,46,.4)}
-.sn-views small{margin-left:.3em;font-size:16px;font-weight:500;letter-spacing:-.01em;color:#a9b5c5}
 /* dials that move and change nothing */
 .sn-dials{grid-auto-flow:column;grid-template-rows:100px auto;grid-auto-columns:58px;place-content:center;gap:12px 0}
 .sn-dials i{position:relative;width:6px;height:100px;border-radius:3px;background:#1b2430}
@@ -82,6 +77,11 @@
 .sn-dials i:nth-of-type(3)::after{animation-duration:4.4s;animation-delay:-3.2s}
 @keyframes snDial{0%{transform:translateY(-34px)}40%{transform:translateY(12px)}70%{transform:translateY(-6px)}100%{transform:translateY(34px)}}
 .sn-dials small{font-size:14px;font-weight:600;color:#a9b5c5}
+/* one on its own lies flat, like the articles above it */
+@media(min-width:701px){
+  .ar-soon li:only-child{display:grid;grid-template-columns:min(46%,520px) 1fr;align-items:center;gap:clamp(20px,3vw,44px);padding:12px}
+  .ar-soon li:only-child h3{margin:0 24px 0 0;font-size:clamp(21px,2.2vw,28px);line-height:1.18;letter-spacing:-.028em}
+}
 .ar-end{position:relative;z-index:1;padding:22px 0 92px}
 .ar-end .an-next{margin-top:0}
 @media(max-width:900px){
@@ -132,6 +132,14 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Why a hundred thousand views can make no money",
+      "url": "https://metaneoacademy.com/blog-hundred-thousand-views-no-money.html",
+      "datePublished": "2026-12-26",
+      "image": "https://metaneoacademy.com/till-2000.webp",
+      "author": {"@type": "Organization", "name": "Meta Neo Academy"}
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "What the app does in the first few seconds after you post",
       "url": "https://metaneoacademy.com/blog-first-few-seconds-after-you-post.html",
       "datePublished": "2026-12-26",
@@ -172,18 +180,25 @@
   <div class="wrap">
     <h1 class="reveal in">Articles</h1>
     <p class="sub reveal in">Short reads on running a business online with social media and AI.</p>
-    <a class="ar-lead" href="blog-first-few-seconds-after-you-post.html" data-cta="articles-lead">
-      <span class="ar-glow" aria-hidden="true"><img src="seconds-640.webp" alt="" width="640" height="360" decoding="async"></span>
-      <span class="ar-pic" style="view-transition-name:article-2"><span class="ar-land"><img src="seconds-1200.webp" srcset="seconds-640.webp 640w, seconds-1200.webp 1200w, seconds-2000.webp 2000w" sizes="(max-width:700px) 165vw, (max-width:1240px) 92vw, 1180px" alt="" width="2000" height="1125" fetchpriority="high" decoding="async"><span class="ar-wake"><img src="seconds-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><img src="seconds-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><img src="seconds-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span></span></span>
+    <a class="ar-lead" href="blog-hundred-thousand-views-no-money.html" data-cta="articles-lead">
+      <span class="ar-glow" aria-hidden="true"><img src="till-640.webp" alt="" width="640" height="360" decoding="async"></span>
+      <span class="ar-pic" style="view-transition-name:article-3"><span class="ar-land"><img src="till-1200.webp" srcset="till-640.webp 640w, till-1200.webp 1200w, till-2000.webp 2000w" sizes="(max-width:700px) 165vw, (max-width:1240px) 92vw, 1180px" alt="" width="2000" height="1125" fetchpriority="high" decoding="async"><span class="ar-wave"><img src="till-lights.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span></span></span>
       <span class="ar-txt">
-        <h2>What the app does in the first few seconds after you post</h2>
-        <span class="ar-meta">Getting seen · 3 min read</span>
+        <h2>Why a hundred thousand views can make no money</h2>
+        <span class="ar-meta">Getting paid · 3 min read</span>
         <span class="pill pill-lit">Read the article</span>
       </span>
     </a>
     <div class="ar-more">
+      <a class="reveal" href="blog-first-few-seconds-after-you-post.html">
+        <span class="am-pic" style="view-transition-name:article-2"><img src="seconds-1200.webp" srcset="seconds-640.webp 640w, seconds-1200.webp 1200w" sizes="(max-width:700px) 92vw, 580px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="am-txt">
+          <h2>What the app does in the first few seconds after you post</h2>
+          <span class="ar-meta">Getting seen · 3 min read</span>
+        </span>
+      </a>
       <a class="reveal" href="blog-why-social-media-isnt-bringing-customers.html">
-        <span class="am-pic" style="view-transition-name:article-1"><img src="shop-1200.webp" srcset="shop-640.webp 640w, shop-1200.webp 1200w" sizes="(max-width:700px) 92vw, 560px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="am-pic" style="view-transition-name:article-1"><img src="shop-1200.webp" srcset="shop-640.webp 640w, shop-1200.webp 1200w" sizes="(max-width:700px) 92vw, 580px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
         <span class="am-txt">
           <h2>Why your social media isn’t bringing in customers</h2>
           <span class="ar-meta">Getting customers · 4 min read</span>
@@ -197,8 +212,7 @@
   <div class="wrap">
     <h2 class="reveal">Loading…</h2>
     <ul>
-      <li class="reveal"><div class="sn sn-views" aria-hidden="true"><b>100,000<small>views</small></b><b>0<small>sales</small></b></div><h3>Why a hundred thousand views can make no money</h3></li>
-      <li class="reveal d1"><div class="sn sn-dials" aria-hidden="true"><i></i><small>9:00</small><i></i><small>#</small><i></i><small>Aa</small></div><h3>Why posting times and hashtags make so little difference</h3></li>
+      <li class="reveal"><div class="sn sn-dials" aria-hidden="true"><i></i><small>9:00</small><i></i><small>#</small><i></i><small>Aa</small></div><h3>Why posting times and hashtags make so little difference</h3></li>
     </ul>
   </div>
 </section>

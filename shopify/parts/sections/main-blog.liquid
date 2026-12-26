@@ -21,7 +21,7 @@
       {%- for article in blog.articles offset: 1 %}
       <a class="reveal" href="{{ article.url }}">
         {%- if article.image %}
-        <span class="am-pic" style="view-transition-name:article-{{ article.id }}"><img src="{{ article.image | image_url: width: 1200 }}" srcset="{{ article.image | image_url: width: 640 }} 640w, {{ article.image | image_url: width: 1200 }} 1200w" sizes="(max-width:700px) 92vw, 560px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="am-pic" style="view-transition-name:article-{{ article.id }}"><img src="{{ article.image | image_url: width: 1200 }}" srcset="{{ article.image | image_url: width: 640 }} 640w, {{ article.image | image_url: width: 1200 }} 1200w" sizes="(max-width:700px) 92vw, 580px" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
         {%- endif %}
         <span class="am-txt">
           <h2>{{ article.title }}</h2>
@@ -46,7 +46,6 @@
       {%- for block in section.blocks %}
       <li class="reveal{% if forloop.index0 > 0 %} d{{ forloop.index0 }}{% endif %}" {{ block.shopify_attributes }}>
         {%- case block.settings.drawing -%}
-        {%- when 'views' -%}<div class="sn sn-views" aria-hidden="true"><b>100,000<small>views</small></b><b>0<small>sales</small></b></div>
         {%- when 'dials' -%}<div class="sn sn-dials" aria-hidden="true"><i></i><small>9:00</small><i></i><small>#</small><i></i><small>Aa</small></div>
         {%- endcase -%}
         <h3>{{ block.settings.title }}</h3>
@@ -86,7 +85,6 @@
         { "type": "text", "id": "title", "label": "Title", "default": "The next article" },
         { "type": "select", "id": "drawing", "label": "Drawing", "default": "none", "options": [
           { "value": "none", "label": "None" },
-          { "value": "views", "label": "Views and sales" },
           { "value": "dials", "label": "Settings" }
         ] }
       ]

@@ -29,6 +29,7 @@ URLS = {
     'policies.html': '/pages/legal', 'free.html': '/pages/free-guide',
     'thank-you.html': '/pages/free-guide-download', 'blog.html': '/blogs/articles',
     'blog-why-social-media-isnt-bringing-customers.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
+    'blog-hundred-thousand-views-no-money.html': '/blogs/articles/hundred-thousand-views-no-money',
     'blog-first-few-seconds-after-you-post.html': '/blogs/articles/first-few-seconds-after-you-post',
     'blog-3-gap-framework.html': '/blogs/articles/why-social-media-isnt-bringing-customers',
     'book.html': '/products/' + H['algorithm'], 'book-content-engine.html': '/products/' + H['engine'],
@@ -38,11 +39,12 @@ URLS = {
 }
 # articles: page -> its share picture, which has the logo on it. The last part of the address is the same on both sites.
 ARTICLES = {
+    'blog-hundred-thousand-views-no-money.html': 'share-article-till.jpg',
     'blog-first-few-seconds-after-you-post.html': 'share-article-seconds.jpg',
     'blog-why-social-media-isnt-bringing-customers.html': 'share-article-customers.jpg',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'seconds-', 'share-article-')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'seconds-', 'till-', 'share-article-')   # images also served from Files
 
 
 def in_files(name):
@@ -169,7 +171,7 @@ def live_prices(s):
     return ''.join(out)
 
 
-def convert(s):
+def convert(s, prices=True):
     s = sell_animation(s)
     # JSON-LD: absolute URLs, products instead of Whop
     def ld(m):
@@ -203,7 +205,7 @@ def convert(s):
     s = re.sub(r'<a\b[^>]*>', same_tab, s)
 
     for a, b in TEXT: s = s.replace(a, b)
-    s = live_prices(s)
+    if prices: s = live_prices(s)
     # inline JS that redirects to old pages
     s = s.replace("location.href='thank-you.html'", "location.href='/pages/free-guide-download'")
     return s
@@ -258,7 +260,7 @@ def main():
     pages_used = ['index.html'] + [v[0] for v in PAGES.values()]      # an article's own picture is set on the article in Shopify
     for f in pages_used + ['signal.js', 'signal.css', 'features.css']:
         refs |= set(re.findall(ASSET_RE, read(f)))
-    refs |= {'shop-lights.webp', 'seconds-lights.webp', *ARTICLES.values()}
+    refs |= {'shop-lights.webp', 'seconds-lights.webp', 'till-lights.webp', *ARTICLES.values()}
     refs |= {'favicon.png', 'share-default.jpg', 'logo.webp', 'logo-364.png'}
     files_needed = sorted(r for r in refs if in_files(r))
     for r in sorted(refs):
@@ -326,8 +328,11 @@ def main():
     for srcf in ARTICLES:
         prose = re.search(r'<div class="prose">(.*?)</div>\s*<aside class="ar-free', read(srcf), re.S).group(1)
         prose = re.sub(r'\n\s*', '\n', prose)
+        # a blog post can't run the price snippet, so an article may use example amounts but never one of ours
+        ours = [a for a in re.findall(r'£(\d+(?:\.\d\d)?)', prose) if a in PRICE_OF]
+        assert not ours, ('our own price written into an article', srcf, ours)
         name = 'article-%s.html' % URLS[srcf].rsplit('/', 1)[1]
-        open(os.path.join(ROOT, 'shopify', 'store', name), 'w', encoding='utf-8').write(convert(prose).strip() + '\n')
+        open(os.path.join(ROOT, 'shopify', 'store', name), 'w', encoding='utf-8').write(convert(prose, prices=False).strip() + '\n')
 
     # ---------- hand-written skeleton parts ----------
     for dp, _, fs in os.walk(PARTS):

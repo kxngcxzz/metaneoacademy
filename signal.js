@@ -841,3 +841,63 @@ document.addEventListener('click',function(e){
     seen.observe(box);
   });
 })();
+
+/* ---- articles: two videos, two tills ----
+   <figure data-tills> pours each video's viewers out of its phone, as little phones. Most drift off,
+   and at the end the rest slow down and hang in the air.
+   Only the ones marked in WIN reach the till, and each adds £100. The page already has the final numbers. */
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('[data-tills]'));if(!figs.length)return;
+  var LEN=6.8,SLOW=1.4,FEE=100,still=!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var SIDES=[{views:100000,rate:62,gold:.03,win:[]},{views:5000,rate:11,gold:.72,win:[1.9,3.7]}];   /* win: when a buyer sets off */
+  figs.forEach(function(f){
+    var cap=f.querySelector('figcaption'),raf=0,again=document.createElement('button');
+    var cols=[].map.call(f.querySelectorAll('.tl'),function(e,i){
+      var till=e.querySelector('.tl-till'),cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');e.insertBefore(cv,till);
+      return {s:SIDES[i],cv:cv,c:cv.getContext('2d'),till:till,n:e.querySelector('.tl-n b'),sum:till.querySelector('b'),say:till.querySelector('span'),end:till.querySelector('span').textContent,p:[]};
+    });
+    function size(o){var r=Math.min(2,window.devicePixelRatio||1);o.w=o.cv.clientWidth;o.h=o.cv.clientHeight;o.cv.width=o.w*r;o.cv.height=o.h*r;o.c.setTransform(r,0,0,r,0,0);}
+    function add(o,win){var a=Math.random()*2-1;o.p.push({win:win,g:win||Math.random()<o.s.gold,x:o.w/2+a*38,y:-8,vx:win?0:(a*70+(Math.random()-.5)*50),vy:46+Math.random()*34,r:a*.5,l:win?9:1.2+Math.random()*.9,t:0});}
+    function step(o,d){
+      o.p=o.p.filter(function(q){
+        q.t+=d;q.vy+=70*d;q.y+=q.vy*d;
+        if(q.win){q.x+=(o.w/2-q.x)*Math.min(1,4*d);if(q.y>o.h){o.sold++;o.till.classList.add('on');money(o);return false;}}
+        else{q.vx*=1+1.1*d;q.x+=q.vx*d;}
+        return q.t<q.l&&q.y<o.h+12;
+      });
+    }
+    function draw(o){
+      var c=o.c;c.clearRect(0,0,o.w,o.h);
+      o.p.forEach(function(q){
+        c.globalAlpha=q.win?1:Math.max(0,Math.min(1,q.t*5,(q.l-q.t)*2.2,(o.h-q.y)/34,q.x/16,(o.w-q.x)/16))*(q.g?.95:.72);
+        c.fillStyle=q.g?'#f7b450':'#35bcc7';c.save();c.translate(q.x,q.y);c.rotate(q.win?0:q.r);c.fillRect(-3.4,-6,6.8,12);c.restore();
+      });
+      c.globalAlpha=1;
+    }
+    function money(o){o.sum.textContent='\u00a3'+o.sold*FEE;o.say.textContent=o.sold<o.s.win.length?o.sold+' joined':o.end;}
+    function done(){cols.forEach(function(o){o.n.textContent=o.s.views.toLocaleString('en-GB');o.sold=o.s.win.length;money(o);o.till.classList.toggle('on',!!o.sold);});again.disabled=false;}
+    function play(){
+      var t0=0,last=0;cancelAnimationFrame(raf);again.disabled=true;
+      cols.forEach(function(o){size(o);o.p=[];o.sold=0;o.due=0;o.next=0;o.till.classList.remove('on');o.sum.textContent='\u00a30';o.say.textContent='\u00a0';o.n.textContent='0';});
+      raf=requestAnimationFrame(function go(now){
+        if(!t0)t0=last=now;
+        var t=(now-t0)/1000,k=Math.min(1,t/(LEN-SLOW)),d=Math.min(.05,(now-last)/1000)*Math.min(1,Math.max(0,(LEN-t)/SLOW));last=now;
+        cols.forEach(function(o){
+          o.due+=o.s.rate*Math.sqrt(o.w/340)*d;while(o.due>1){o.due--;add(o);}
+          while(o.next<o.s.win.length&&t>o.s.win[o.next]){o.next++;add(o,true);}
+          o.n.textContent=Math.round(o.s.views*(1-Math.pow(1-k,2))).toLocaleString('en-GB');
+          step(o,d);draw(o);
+        });
+        if(t>=LEN){done();return;}
+        raf=requestAnimationFrame(go);
+      });
+    }
+    if(still){                                       /* no movement: a still of the same moment */
+      cols.forEach(function(o){size(o);for(var i=0;i<LEN*o.s.rate*.3;i++)add(o);o.p.forEach(function(q){for(var n=Math.random()*60;n>0;n--){q.t+=.02;q.vy+=1.4;q.y+=q.vy*.02;q.vx*=1.022;q.x+=q.vx*.02;}});draw(o);});
+      done();return;
+    }
+    again.type='button';again.className='tl-again';again.textContent='Play it again';again.addEventListener('click',play);f.insertBefore(again,cap);
+    var seen=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){seen.disconnect();play();}},{threshold:.5});
+    seen.observe(cols[0].cv);
+  });
+})();
