@@ -797,7 +797,7 @@ document.addEventListener('click',function(e){
   ];   /* early: still there after 3 seconds. stay: still there at the end. */
   function el(t,c,p,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;if(p)p.appendChild(e);return e;}
   figs.forEach(function(f){
-    var cap=f.querySelector('figcaption'),wrap=el('div'),raf=0,now=0;
+    var cap=f.querySelector('figcaption'),wrap=el('div'),raf=0;
     f.insertBefore(wrap,cap);
     var tabs=el('div','op-tabs',wrap);tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Choose an opening');
     var say=el('p','op-say',wrap),bar=el('p','op-bar',wrap),clock=el('span','',bar),left=el('span','',bar);
@@ -822,7 +822,7 @@ document.addEventListener('click',function(e){
     }
     function done(o){var n=draw(o,LEN);said.textContent=o.name+': '+n+' of '+N+' people watched to the end.';}
     function play(k){
-      var o=LINES[k],t0=0;now=k;cancelAnimationFrame(raf);said.textContent='';
+      var o=LINES[k],t0=0;cancelAnimationFrame(raf);said.textContent='';
       btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===k);});
       say.textContent=o.say;
       if(still){done(o);return;}
