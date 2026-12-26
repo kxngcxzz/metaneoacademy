@@ -31,7 +31,7 @@
 /* THE TOP: the words, then the book standing between four phones that are already playing.
    --p is how wide a phone is. It follows the height of the window too, so the phones are
    on screen before anyone scrolls. */
-.an-hero.eb-hero{--ext:300px;--p:clamp(150px,min(15.4vw,22.5vh),232px);padding:clamp(104px,14vh,136px) 0 40px}
+.an-hero.eb-hero{--ext:300px;--p:clamp(max(150px,min(15.4vw,176px)),22.5vh,min(max(150px,15.4vw),232px));padding:clamp(104px,14vh,136px) 0 40px}
 /* the galaxy fades out before the words that come next */
 .an-hero .eb-sky{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext)),transparent calc(100% - 30px));mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext)),transparent calc(100% - 30px))}
 .an-hero .sub{max-width:33em;margin-bottom:26px}
@@ -40,6 +40,10 @@
 .an-stage{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(22px,4vh,42px);perspective:1500px}
 .an-stage .rl-card{flex:0 0 auto;width:var(--p);margin:0 0 26px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .an-stage .rl-pic{border-width:6px;border-radius:calc(var(--p) * .14)}
+/* the Watch button shrinks with the phone it sits on */
+.an-stage .in-badge{bottom:calc(var(--p) * .08);gap:calc(var(--p) * .04);padding:calc(var(--p) * .034) calc(var(--p) * .07) calc(var(--p) * .034) calc(var(--p) * .036);font-size:clamp(11.5px,calc(var(--p) * .063),14px)}
+.an-stage .in-badge i{width:calc(var(--p) * .105);height:calc(var(--p) * .105)}
+.an-stage .in-badge i::after{left:54%;top:50%;translate:-50% -50%;border-width:calc(var(--p) * .02) 0 calc(var(--p) * .02) calc(var(--p) * .033)}
 .an-stage .rl-pic::before{top:8px;width:23%;height:calc(var(--p) * .066);margin-left:-11.5%}
 .an-book{order:3;position:relative;z-index:3;flex:0 0 auto;width:calc(var(--p) * 1.34);margin:0 calc(var(--p) * -.07);filter:drop-shadow(0 34px 34px rgba(0,0,0,.6))}
 .an-stage .rl-card:nth-of-type(1){order:1;width:calc(var(--p) * .88);transform:rotateY(17deg);transform-origin:100% 50%}
