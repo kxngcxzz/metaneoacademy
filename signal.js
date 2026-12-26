@@ -530,6 +530,47 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   if(btn) btn.addEventListener('click',function(){btn.textContent=document.querySelector('.belt').classList.toggle('still')?'Play':'Pause';syncAll();});
 })();
 
+/* ---- the galaxy at the top of The Databases and The AI Animation Method. The stars are
+   painted once. The sparks go round the middle the same way the home page turns; they stop
+   when the top is out of sight, and are not drawn at all for anyone who has asked for
+   less motion. ---- */
+(function(){
+  var sky=document.querySelector('.eb-sky'),land=sky&&sky.querySelector('.eb-land');if(!land)return;
+  var a=sky.querySelector('.eb-stars'),b=land.querySelector('.eb-sparks'),q=Math.min(window.devicePixelRatio||1,2),was='';
+  function stars(){
+    var w=a.clientWidth,h=a.clientHeight,k=w+'x'+h;if(!w||k===was)return;was=k;
+    a.width=w*q;a.height=h*q;var x=a.getContext('2d'),r=23,n=Math.round(w*h/2300);x.scale(q,q);
+    function rnd(){r=(r*16807)%2147483647;return r/2147483647;}
+    for(var i=0;i<n;i++){
+      var X=rnd()*w,Y=rnd()*h,z=rnd(),c=rnd(),d=z>.985?1.3:z>.86?.8:.5,ink=c>.93?'255,196,140':c>.88?'255,150,176':c>.6?'160,214,255':'232,240,252';
+      if(Math.abs(X-w/2)<500&&Y>120&&z>.5)continue;          /* only faint ones behind the words */
+      x.fillStyle='rgba('+ink+','+(.16+.6*z*z).toFixed(2)+')';x.beginPath();x.arc(X,Y,d,0,7);x.fill();
+      if(z>.992){var g=x.createRadialGradient(X,Y,0,X,Y,9);g.addColorStop(0,'rgba('+ink+',.35)');g.addColorStop(1,'rgba('+ink+',0)');
+        x.fillStyle=g;x.fillRect(X-9,Y-9,18,18);x.fillStyle='rgba('+ink+',.34)';x.fillRect(X-7,Y-.35,14,.7);x.fillRect(X-.35,Y-7,.7,14);}
+    }
+  }
+  stars();if('ResizeObserver' in window)new ResizeObserver(stars).observe(a);
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=b.getContext('2d'),W=0,H=0,raf=0,last=0,t=0,seen=false,dots=[];
+  var glow=['255,226,170','150,236,244','150,176,255'].map(function(c){
+    var m=document.createElement('canvas');m.width=m.height=32;var y=m.getContext('2d'),g=y.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba('+c+',.9)');g.addColorStop(.5,'rgba('+c+',.22)');g.addColorStop(1,'rgba('+c+',0)');y.fillStyle=g;y.fillRect(0,0,32,32);return m;});
+  for(var i=0;i<120;i++){var u=Math.random();dots.push({a:Math.random()*6.283,r:.05+.42*Math.pow(u,.8),s:.4+.6*Math.random(),k:Math.random()*9});}
+  function size(){var p=Math.min(q,1.5);W=b.clientWidth;H=b.clientHeight;b.width=W*p;b.height=H*p;x.setTransform(p,0,0,p,0,0);}
+  function draw(now){
+    raf=0;if(!seen)return;raf=requestAnimationFrame(draw);
+    if(now-last<30)return;t+=Math.min(.06,(now-last)/1000);last=now;
+    x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i],f=d.a+t*.042/(d.r+.10),z=Math.sin(f),near=1/(1-.42*z),X=W*.5+Math.cos(f)*d.r*W*near*.92,Y=H*.5+z*d.r*W*.30*near;
+      var g=glow[d.r<.16?0:d.r<.34?1:2],e=(3.2+5.2*d.s)*near*Math.min(1.25,W/1500+.35);
+      x.globalAlpha=(.35+.5*d.s)*(.7+.3*Math.sin(t*1.7+d.k));x.drawImage(g,X-e/2,Y-e/2,e,e);
+    }
+  }
+  size();if('ResizeObserver' in window)new ResizeObserver(size).observe(b);
+  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(draw);}}).observe(land);
+})();
+
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */
 document.addEventListener('submit',e=>{
   if(!e.target.matches('[data-capture]'))return;
