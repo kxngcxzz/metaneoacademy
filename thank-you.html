@@ -28,176 +28,200 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="signal.css" />
+<link rel="stylesheet" href="features.css" />
 <style>
-.ty-page{max-width:980px;margin:0 auto;padding:120px 28px 90px}
-.ndot{width:8px;height:8px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan);animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.ty-hero{margin:34px 0 16px}
-.ty-hero h1{font-size:clamp(40px,6vw,78px);font-weight:600}
-.ty-hero h1 .glow{color:var(--cyan);text-shadow:0 0 40px rgba(47,214,221,.4)}
-.ty-hero p{color:var(--muted);font-size:18px;max-width:600px;margin-top:22px}
-.ty-hero p b{color:var(--ink);font-weight:600}
-.rule{height:1px;background:var(--line);margin:48px 0}
+/* THE TOP: the bridge from the free page, but the page opens with a flight along it towards the
+   light. The two downloads float over it. --b is how wide the book is; it follows the height of
+   the window, so both download buttons are on screen before anyone scrolls. --gw and --gh are the
+   picture's size, --mid how far down it the horizon is, --tail the words and button under the books. */
+.eb-hero.ty-hero{--b:clamp(112px,18.5vh,212px);--tail:138px;--gap:52px;--foot:74px;--ext:190px;--gw:max(1300px,min(112vw,2500px));--gh:calc(var(--gw) * .5625);--mid:.2505;padding:clamp(100px,13.5vh,136px) 0 var(--foot)}
+.eb-hero.ty-hero h1{font-size:clamp(34px,min(5.4vw,8.6vh),72px)}
+.eb-hero.ty-hero .sub{margin:16px auto 0}
+.ty-sky{position:absolute;inset:0 0 calc(var(--ext) * -1);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext) - 20px),transparent calc(100% - 24px));mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext) - 20px),transparent calc(100% - 24px))}
+.ty-land{position:absolute;left:50%;width:var(--gw);height:var(--gh);margin-left:calc(var(--gw) * -.4976);top:calc(100% - var(--ext) - var(--foot) - var(--tail) - var(--b) * 1.54 - var(--gap) - var(--gh) * var(--mid));transform-origin:49.76% calc(var(--mid) * 100%);transform:scale(1.24);animation:tyFly 3.4s cubic-bezier(.16,.7,.2,1) backwards}
+@keyframes tyFly{from{transform:none}}
+.ty-land img{display:block;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 62%,transparent 94%)}
+/* the light on the horizon, slowly breathing */
+.ty-land i{position:absolute;left:49.76%;top:calc(var(--mid) * 100%);width:44%;height:34%;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,186,92,.46),rgba(255,160,60,.13) 45%,transparent);mix-blend-mode:screen;animation:tyGlow 8s ease-in-out infinite alternate}
+@keyframes tyGlow{from{opacity:.3}to{opacity:1}}
+.scrolly .ty-land{scale:calc(1 + var(--h,0) * .14)}
+/* the two downloads, side by side on every screen */
+.ty-files{list-style:none;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,310px));justify-content:center;gap:0 clamp(12px,8vw,120px);margin-top:calc(var(--gap) + clamp(12px,3vh,34px))}
+/* a soft shade over the bridge, so the words under the books stay easy to read */
+.ty-files::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-34px;width:min(100vw,1100px);height:calc(var(--tail) + 70px);translate:-50% 0;background:radial-gradient(closest-side,rgba(4,7,13,.8),rgba(4,7,13,.62) 55%,transparent)}
+.ty-files li{display:flex;flex-direction:column;align-items:center}
+.ty-pic{position:relative;height:calc(var(--b) * 1.54);width:var(--b);filter:drop-shadow(0 26px 24px rgba(0,0,0,.65));animation:tyFloat 7s ease-in-out infinite alternate}
+.ty-files li+li .ty-pic{animation-delay:-3.5s}
+@keyframes tyFloat{from{translate:0 3px}to{translate:0 -6px}}
+/* the Diagnostic is a worksheet, so it's shown as its own pages */
+.ty-pic>img{position:absolute;left:50%;top:50%;width:calc(var(--b) * .98);height:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(170,205,235,.3)}
+.ty-pic>img:first-child{transform:translate(-37%,-51%) rotate(7deg);filter:brightness(.62)}
+.ty-pic>img:last-child{transform:translate(-55%,-50%) rotate(-3deg);box-shadow:0 0 0 1px rgba(170,205,235,.38),0 14px 34px -10px #000}
+.ty-files h2,.ty-files p{position:relative;z-index:1}
+.ty-files h2{margin-top:18px;font-size:clamp(15px,1.35vw,18px);font-weight:600;line-height:1.25;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.ty-files p{margin:4px 0 14px;font-size:14px;line-height:1.4;color:#c3ceda}
+.ty-files .pill{width:100%;max-width:240px;min-height:54px;margin-top:auto;padding:0 14px;font-size:16px}
+.ty-ghost{background:rgba(140,175,205,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ty-ghost::before{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.12) 50%,rgba(255,255,255,.3))}
 
-/* OFFER BOX */
-.offer{border:1px solid var(--line2);background:linear-gradient(180deg,var(--surface2),var(--surface));border-radius:10px;overflow:hidden;position:relative}
-.offer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--amber),var(--cyan));background-size:200% 100%;animation:shimmer 3.4s linear infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.offer-head{padding:28px 34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
-.offer-head .ot{font-size:14px;font-weight:600;color:var(--amber);margin-bottom:10px}
-.offer-head h2{font-size:clamp(24px,3vw,36px);font-weight:600}
-.spots{text-align:right}
-.spots .lab{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:8px}
-.spots .box{display:inline-flex;align-items:baseline;gap:8px;border:1px solid rgba(243,165,46,.3);background:rgba(243,165,46,.06);padding:10px 16px;border-radius:4px}
-.spots .num{font-family:'Geist',system-ui,sans-serif;font-size:30px;font-weight:600;color:var(--amber);line-height:1}
-.spots .unit{font-size:12.5px;color:var(--muted)}
-.offer-body{padding:30px 34px}
-.books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
-.bcard{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;gap:14px;transition:.3s}
-.bcard:hover{border-color:var(--line2);transform:translateY(-3px)}
-/* The picture is the flex child, so it needs the fixed basis: without it the
-   thumbnail was squeezed to 16-27px wide against its 85px height and object-fit
-   cropped the cover down to a sliver. The frame goes on the picture so the
-   border wraps the artwork exactly. */
-.bcard picture{flex:0 0 54px;align-self:flex-start;display:block;aspect-ratio:5/8;border-radius:3px;overflow:hidden;border:1px solid var(--line2)}
-.bcard img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0}
-.bcard .bn{font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:6px}
-.bcard h3{font-size:16px;font-weight:600;line-height:1.15;margin-bottom:6px}
-.bcard p{font-size:12px;color:var(--muted);line-height:1.45}
-.price-sum{border:1px solid rgba(243,165,46,.25);background:rgba(243,165,46,.05);border-radius:8px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
-.price-left .pl{font-size:14px;font-weight:600;color:var(--faint);margin-bottom:8px}
-.price-left .was{font-family:'Geist',system-ui,sans-serif;font-size:15px;color:var(--faint);text-decoration:line-through}
-.price-left .now{font-family:'Geist',system-ui,sans-serif;font-size:46px;font-weight:600;color:var(--amber);line-height:1.05}
-.price-left .now span{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--muted)}
-.psave{display:inline-block;font-size:12.5px;color:#04211f;background:var(--cyan);padding:5px 11px;border-radius:3px;margin-top:10px}
-.price-right{display:flex;flex-direction:column;gap:12px;min-width:260px}
-.btn-skip{text-align:center;font-size:13.5px;color:var(--faint);padding:8px;cursor:pointer;transition:.2s}
-.btn-skip:hover{color:var(--muted)}
-.trust-row{display:flex;gap:8px 22px;flex-wrap:wrap;padding:18px 34px;border-top:1px solid var(--line)}
-.trust-item{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
-.trust-item::before{content:"\2713";color:var(--cyan)}
+/* WHICH GAP: the Diagnostic's three answers, each with the database that fixes it */
+.ty-gaps{position:relative;z-index:1;padding:64px 0 84px}
+.ty-gaps>.wrap>h2{font-size:clamp(30px,4.2vw,54px);line-height:1.04;letter-spacing:-.04em;text-align:center}
+.ty-lede{max-width:34em;margin:16px auto 36px;text-align:center;font-size:17px;line-height:1.6;color:#c3ceda}
+.ty-three{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ty-gap{--c:62,170,255;height:100%}
+.ty-three li:nth-child(2) .ty-gap{--c:165,108,255}
+.ty-three li:nth-child(3) .ty-gap{--c:243,182,62}
+.ty-gap{position:relative;display:flex;flex-direction:column;padding:26px;border-radius:26px;color:var(--ink);background:linear-gradient(180deg,rgba(var(--c),.15),rgba(var(--c),.03) 52%),rgba(13,17,25,.86);box-shadow:inset 0 0 0 1px rgba(170,200,235,.13),inset 0 1.5px 0 rgba(var(--c),.75),0 -18px 50px -26px rgba(var(--c),.55);transition:transform .3s}
+.ty-gap b{font-size:15px;font-weight:600;color:rgb(var(--c))}
+.ty-gap h3{margin:9px 0 24px;font-size:clamp(20px,1.95vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.ty-gap>span{display:flex;align-items:center;gap:16px;min-height:162px;margin-top:auto;padding-top:20px;border-top:1px solid rgba(170,200,235,.14)}
+.ty-gap picture{flex:0 0 84px}
+.ty-gap strong{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.ty-gap strong::after{content:"→";margin-left:.4em;color:rgb(var(--c))}
+.ty-gap small{display:block;margin-top:5px;font-size:14px;color:#a9b5c5}
+.ty-note{max-width:44em;margin:24px auto 0;text-align:center;font-size:15px;line-height:1.55;color:#a9b5c5}
+.ty-note b{color:var(--ink);font-weight:600}
+@media(hover:hover){.ty-gap:hover{transform:translateY(-4px)}}
 
-/* NEXT STEPS */
-.next{margin-top:64px}
-.next .eyebrow{margin-bottom:18px;display:block}
-.next h2{font-size:clamp(26px,3.4vw,44px);font-weight:600;margin-bottom:30px}
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{display:grid;grid-template-columns:54px 1fr;gap:20px;align-items:start;padding:22px 24px;border:1px solid var(--line);background:var(--surface);border-radius:8px;transition:.3s}
-.step:hover{border-color:var(--line2);background:var(--surface2)}
-.step .sn{font-family:'Geist',system-ui,sans-serif;font-size:26px;font-weight:600;color:var(--cyan);opacity:.4;line-height:1}
-.step strong{display:block;font-size:16px;font-weight:600;margin-bottom:5px}
-.step span{font-size:14px;color:var(--muted);line-height:1.6}
-@media(max-width:760px){
-  .books-grid{grid-template-columns:1fr}
-  .offer-head{flex-direction:column;align-items:flex-start}
-  .spots{text-align:left}
-  .price-sum{flex-direction:column;align-items:flex-start}
-  .price-right{width:100%;min-width:0}
-  .offer-head,.offer-body,.trust-row{padding-left:22px;padding-right:22px}
+/* THE SERIES: the three books, fanned */
+.ty-fan{position:relative;display:flex;justify-content:center;width:min(100%,470px);margin:46px auto 0}
+.ty-fan picture{flex:0 0 38%;filter:drop-shadow(0 24px 26px rgba(0,0,0,.6))}
+.ty-fan picture:nth-child(1){rotate:-9deg;translate:15% 6%}
+.ty-fan picture:nth-child(2){z-index:2;flex-basis:42%}
+.ty-fan picture:nth-child(3){rotate:9deg;translate:-15% 6%}
+.ty-end{position:relative;z-index:1;padding:0 0 92px}
+.ty-end .an-next{margin-top:0}
+
+@media(max-width:1000px){.ty-gap{padding:22px}.ty-gap>span{gap:13px}.ty-gap picture{flex-basis:64px}.ty-gap>span{min-height:129px}}
+/* tablets and phones get the tall picture, with the islands closer in */
+@media(max-width:900px){
+  .eb-hero.ty-hero{--gw:max(100vw,440px);--gh:calc(var(--gw) * 1.7778);--mid:.2085;--ext:130px}
+  .ty-land{margin-left:calc(var(--gw) * -.499);transform-origin:49.9% calc(var(--mid) * 100%);transform:scale(1.16)}
+  .ty-land i{left:49.9%;width:90%;height:22%}
 }
-
-@media(prefers-reduced-motion:reduce){.ndot,.offer::before{animation:none}}
-.also-ai{text-align:center;margin:0;padding:22px 24px 26px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}.also-ai a{color:var(--cyan);font-weight:600;white-space:nowrap}
+@media(max-width:760px){
+  .eb-hero.ty-hero{--b:clamp(104px,17vh,150px);--tail:150px;--gap:34px;--foot:52px;padding-top:102px}
+  .ty-files .pill{min-height:52px;font-size:15.5px}
+  .ty-gaps{padding:44px 0 62px}
+  .ty-lede{margin:13px auto 26px;font-size:16.5px}
+  .ty-three{grid-template-columns:1fr;gap:14px}
+  .ty-gap h3{margin-bottom:18px;font-size:21px}
+  .ty-gap picture{flex-basis:58px}.ty-gap>span{min-height:0}
+  .ty-fan{width:88%;margin-top:34px}
+  .ty-end{padding-bottom:64px}
+}
+@media(prefers-reduced-motion:reduce){.ty-land,.ty-land i,.ty-pic{animation:none}}
 </style>
 </head>
 <body>
-<canvas id="signal-bg" aria-hidden="true"></canvas>
 <div class="bg-vig"></div>
 
 <header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
-    <nav class="nav-links">
+<div class="wrap nav-in">
+<a href="index.html" class="brand"><picture><source srcset="logo.webp" type="image/webp"><img src="logo-364.png" alt="Meta Neo" style="height:44px;width:auto;display:block;" width="364" height="96"></picture></a>
+<nav class="nav-links">
       <a href="ebooks.html#social">Social media</a>
       <a href="ebooks.html#ai">AI</a>
       <a href="free.html">Free database</a>
       <a href="blog.html">Articles</a>
       <a href="mission.html">Mission</a>
-      <div class="nav-confirm" style="font-size:14px;color:var(--cyan);display:flex;align-items:center;gap:8px"><span class="ndot"></span>Your database is ready</div>
+      <a href="ebooks.html" class="btn btn-cyan nav-cta" data-cta="nav">All databases</a>
     </nav>
-    
-  </div>
+</div>
 </header>
 
 <main>
-<div class="ty-page">
-  <div class="ty-hero reveal in">
-    <h1>Your database is ready.<br><span class="glow">Download it below.</span></h1>
-    <p>Here’s your copy of <b>Social Media Monetisation 2026</b>, and the <b>3 Gap Diagnostic</b>, which takes under five minutes and shows you what to work on first.</p>
-    <div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:560px">
-      <div style="border:1px solid rgba(47,214,221,.3);background:rgba(47,214,221,.04);border-radius:8px;padding:18px 20px">
-        <div style="font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px">Free database</div>
-        <div style="font-size:14px;font-weight:600;margin-bottom:14px;line-height:1.3">Social Media Monetisation 2026</div>
-        <a href="https://metaneoacademy.com/social-media-monetisation-2026.pdf" target="_blank" rel="noopener" aria-label="Download Social Media Monetisation 2026 (PDF)" class="btn btn-cyan" style="display:block;text-align:center">Download PDF</a>
-      </div>
-      <div style="border:1px solid rgba(47,214,221,.3);background:rgba(47,214,221,.04);border-radius:8px;padding:18px 20px">
-        <div style="font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:8px">Self-assessment</div>
-        <div style="font-size:14px;font-weight:600;margin-bottom:14px;line-height:1.3">The 3 Gap Diagnostic</div>
-        <a href="https://metaneoacademy.com/3-gap-diagnostic.pdf" target="_blank" rel="noopener" aria-label="Download The 3 Gap Diagnostic (PDF)" class="btn btn-cyan" style="display:block;text-align:center">Download PDF</a>
-      </div>
+<section class="eb-hero ty-hero" id="files">
+  <div class="ty-sky" aria-hidden="true">
+    <div class="ty-land">
+      <picture>
+        <source media="(max-width:900px)" srcset="bridge-p-700.webp 700w, bridge-p-1000.webp 1000w" sizes="max(116vw,510px)" type="image/webp" width="1000" height="1778">
+        <img src="bridge-2000.webp" srcset="bridge-1200.webp 1200w, bridge-2000.webp 2048w" sizes="max(1612px,139vw)" alt="" width="2048" height="1152" fetchpriority="high" decoding="async">
+      </picture>
+      <i></i>
     </div>
   </div>
-
-  <div class="rule"></div>
-
-  <div class="offer reveal in">
-    <div class="offer-head">
-      <div>
-        <div class="ot">The Meta Neo Series</div>
-        <h2>Get all three social<br>media databases</h2>
-      </div>
-      <div class="spots">
-        <div class="lab">One-time payment</div>
-        <div class="box"><span class="num">£44.99</span><span class="unit">all three<br>+ bonuses</span></div>
-      </div>
-    </div>
-    <div class="offer-body">
-      <div class="books-grid">
-        <div class="bcard">
-          <picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="58px" alt="The Social Media Game Strategy" width="480" height="763" loading="lazy" decoding="async"></picture>
-          <div><div class="bn">Part 1</div><h3>The Game Strategy</h3><p>Who is watching, what each person wants, and how to reach the ones who buy.</p></div>
-        </div>
-        <div class="bcard">
-          <picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="58px" alt="The Content Engine Playbook" width="480" height="763" loading="lazy" decoding="async"></picture>
-          <div><div class="bn">Part 2</div><h3>The Content Engine</h3><p>How to pick a platform, follow the 7 steps and turn viewers into customers.</p></div>
-        </div>
-        <div class="bcard">
-          <picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="58px" alt="The Algorithm Decoded" width="480" height="801" loading="lazy" decoding="async"></picture>
-          <div><div class="bn">Part 3</div><h3>The Algorithm Decoded</h3><p>How the app decides who sees your posts, and how to get shown to more people.</p></div>
-        </div>
-      </div>
-      <div class="price-sum">
-        <div class="price-left">
-          <div class="pl">The Series</div>
-          <div class="now">£44.99 <span>one-time payment</span></div>
-          <span class="psave">Three databases, the free database and the Bonus Pack</span>
-        </div>
-        <div class="price-right">
-          <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="btn btn-amber">Get the Series</a>
-          <a href="#next" class="btn-skip">No thanks, carry on with the free database</a>
-        </div>
-      </div>
-    </div>
-    <div class="trust-row">
-      <span class="trust-item">Instant download</span>
-      <span class="trust-item">One-time payment</span>
-      <span class="trust-item">No subscription</span>
-      <span class="trust-item">Read on any device</span>
-      <span class="trust-item">Secure checkout via Whop</span>
-    </div>
-    <p class="also-ai">Want to make the videos too, without filming? <a href="ebooks.html#ai" data-cta="thankyou-ai">See the AI databases →</a></p>
+  <div class="wrap">
+    <h1 class="reveal in">Your database is ready</h1>
+    <p class="sub reveal in">Start with the Diagnostic. It takes under five minutes and shows you what to work on first.</p>
+    <ul class="ty-files reveal in">
+      <li>
+        <div class="ty-pic"><picture class="b3d" data-tone="free"><img src="book3d-monetisation-480.webp" srcset="book3d-monetisation-240.webp 240w, book3d-monetisation-480.webp 480w, book3d-monetisation-760.webp 760w" sizes="(max-width:760px) 150px, 212px" alt="Social Media Monetisation 2026 ebook cover" width="480" height="739" fetchpriority="high" decoding="async"></picture></div>
+        <h2>Social Media Monetisation 2026</h2>
+        <p>22 pages</p>
+        <a class="pill pill-lit" href="https://metaneoacademy.com/social-media-monetisation-2026.pdf" target="_blank" rel="noopener" aria-label="Download PDF: Social Media Monetisation 2026">Download PDF</a>
+      </li>
+      <li>
+        <div class="ty-pic"><img src="inside-free-diag-3-360.webp" srcset="inside-free-diag-3-360.webp 360w, inside-free-diag-3-720.webp 720w" sizes="(max-width:760px) 150px, 208px" alt="" width="360" height="509" decoding="async"><img src="inside-free-diag-5-360.webp" srcset="inside-free-diag-5-360.webp 360w, inside-free-diag-5-720.webp 720w" sizes="(max-width:760px) 150px, 208px" alt="The question page of The 3 Gap Diagnostic" width="360" height="509" decoding="async"></div>
+        <h2>The 3 Gap Diagnostic</h2>
+        <p>Six questions</p>
+        <a class="pill ty-ghost" href="https://metaneoacademy.com/3-gap-diagnostic.pdf" target="_blank" rel="noopener" aria-label="Download PDF: The 3 Gap Diagnostic">Download PDF</a>
+      </li>
+    </ul>
   </div>
+</section>
 
-  <div class="next reveal" id="next">
-    <h2>What to do next</h2>
-    <div class="steps">
-      <div class="step"><span class="sn">1</span><div><strong>Download both files</strong><span>Use the buttons above to download the database and the 3 Gap Diagnostic now, so you don’t have to find this page again. They’re yours to keep.</span></div></div>
-      <div class="step"><span class="sn">2</span><div><strong>Start with the Diagnostic</strong><span>It takes under five minutes. Then read the database with your answer in mind.</span></div></div>
-      <div class="step"><span class="sn">3</span><div><strong>If you get two different answers</strong><span>The database and the Diagnostic score things slightly differently. If they disagree, go with the lower number. Being seen comes first, then reaching the right people, then selling to them.</span></div></div>
-      <div class="step"><span class="sn">4</span><div><strong>Answer one question today</strong><span>Who is the one person you’re making content for, and what problem do you solve for them?</span></div></div>
+<section class="ty-gaps" id="next">
+  <div class="wrap">
+    <h2 class="reveal">Which gap are you in?</h2>
+    <p class="ty-lede reveal">The Diagnostic will tell you. There’s a database for each one.</p>
+    <ol class="ty-three">
+      <li class="reveal"><a class="ty-gap" href="book.html" data-cta="thankyou-gap1">
+        <b>Gap 1</b>
+        <h3>“I’m posting but nobody is seeing it.”</h3>
+        <span><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="90px" alt="" width="480" height="801" loading="lazy" decoding="async"></picture><span><strong>The Algorithm Decoded</strong><small>PDF · £19.99</small></span></span>
+      </a></li>
+      <li class="reveal d1"><a class="ty-gap" href="book-game-strategy.html" data-cta="thankyou-gap2">
+        <b>Gap 2</b>
+        <h3>“I’m getting views but they’re the wrong people.”</h3>
+        <span><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="90px" alt="" width="480" height="763" loading="lazy" decoding="async"></picture><span><strong>The Social Media Game Strategy</strong><small>PDF · £19.99</small></span></span>
+      </a></li>
+      <li class="reveal d2"><a class="ty-gap" href="book-content-engine.html" data-cta="thankyou-gap3">
+        <b>Gap 3</b>
+        <h3>“I have the right audience but they’re not buying.”</h3>
+        <span><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="90px" alt="" width="480" height="763" loading="lazy" decoding="async"></picture><span><strong>The Content Engine Playbook</strong><small>PDF · £19.99</small></span></span>
+      </a></li>
+    </ol>
+    <p class="ty-note reveal"><b>Got two different answers?</b> The database and the Diagnostic score things slightly differently. If they disagree, go with the lower number.</p>
+  </div>
+</section>
+
+<section class="series px-lib an-get" id="series">
+  <div class="wrap">
+    <div class="px-head reveal">
+      <h2>Or get all three</h2>
+      <p class="bdesc">A database for each gap, and six extra files you only get with the Series.</p>
+      <div class="ty-fan" aria-hidden="true"><picture class="b3d" data-tone="gs"><img src="book3d-game-strategy-480.webp" srcset="book3d-game-strategy-240.webp 240w, book3d-game-strategy-480.webp 480w, book3d-game-strategy-760.webp 760w" sizes="(max-width:760px) 34vw, 190px" alt="" width="480" height="763" loading="lazy" decoding="async"></picture><picture class="b3d" data-tone="alg"><img src="book3d-algorithm-480.webp" srcset="book3d-algorithm-240.webp 240w, book3d-algorithm-480.webp 480w, book3d-algorithm-760.webp 760w" sizes="(max-width:760px) 38vw, 206px" alt="" width="480" height="801" loading="lazy" decoding="async"></picture><picture class="b3d" data-tone="ce"><img src="book3d-content-engine-480.webp" srcset="book3d-content-engine-240.webp 240w, book3d-content-engine-480.webp 480w, book3d-content-engine-760.webp 760w" sizes="(max-width:760px) 34vw, 190px" alt="" width="480" height="763" loading="lazy" decoding="async"></picture></div>
+    </div>
+    <div class="plan plan-feat reveal d1">
+      <p class="pl-badge">Best value</p>
+      <div class="pl-head">
+        <h3 class="pl-name">The Series</h3>
+        <p class="pl-sub">All three, plus the Bonus Pack.</p>
+        <div class="pl-cost"><p class="pl-price">£44.99</p><p class="pl-per"><s>£59.97</s>one time</p></div>
+      </div>
+      <ul class="pl-list">
+        <li><span class="pl-ic" data-i="teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 4h5v16H9zM14.6 5.4l3.6-1 3.4 14.4-3.6 1z"/></svg></span><span><b>All three databases</b><small>PDFs you can read on any device</small></span></li>
+        <li><span class="pl-ic" data-i="pink" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 11.5h15V20h-15zM3 7.5h18v4H3zM12 7.5V20M12 7.5C8.8 7.5 7.4 6.3 7.4 5S9.7 2.8 12 7.5C14.3 2.8 16.6 3.7 16.6 5S15.2 7.5 12 7.5z"/></svg></span><span><b>The Creator Bonus Pack</b><small><a href="ebooks.html#bonus" data-cta="thankyou-bonus">See the six extra files</a></small></span></li>
+        <li><span class="pl-ic" data-i="gold" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9.7L12.3 8v8"/></svg></span><span><b>One-time payment</b><small>No subscription. Instant download</small></span></li>
+      </ul>
+      <a href="https://whop.com/metaneo/metaneoseries/" target="_blank" rel="noopener" class="pl-btn" data-sku="series" data-cta="thankyou-series"><span>Get the Series</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+      <p class="pl-note">Secure checkout on Whop.</p>
     </div>
   </div>
-</div>
+</section>
+
+<figure class="an-quote reveal"><blockquote>Who is the one person you’re making content for, and what problem do you solve for them?</blockquote><figcaption>Answer this one today</figcaption></figure>
+
+<section class="ty-end">
+  <div class="wrap">
+    <div class="an-next reveal">
+      <p><b>Want to make the videos too, without filming?</b></p>
+      <a href="ebooks.html#ai" data-cta="thankyou-ai">See the AI databases →</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="site">
@@ -221,11 +245,11 @@
 
 <script>
 /* The delivery page reported nothing at all, so there was no way to tell whether
-   an opt-in actually collected the guide. Guarded on consent like everything else. */
+   an opt-in actually collected the free database. Guarded on consent like everything else. */
 document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');
+  var a=e.target.closest&&e.target.closest('a[href*=".pdf"]');
   if(!a)return;
-  var file=a.href.split('/').pop();
+  var file=a.href.split('/').pop().split('?')[0];
   if(typeof gtag==='function')gtag('event','file_download',{file_name:file,file_extension:'pdf'});
   if(typeof fbq==='function')fbq('trackCustom','GuideDownload',{content_name:file});
 });
