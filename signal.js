@@ -15,8 +15,6 @@ if(c){
   function size(){cw=innerWidth;ch=innerHeight;w=c.width=Math.round(cw*dpr);h=c.height=Math.round(ch*dpr);R=150*dpr;R2=R*R;build();}
   function build(){pts=[];const n=Math.min(110,Math.floor(cw*ch/8000));for(let i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.22*dpr,vy:(Math.random()-.5)*.22*dpr,r:Math.random()*1.5+.4});}
   function tick(){
-    /* resting while the home page's galaxy covers it */
-    if(!reduce&&document.documentElement.classList.contains('in-space')){requestAnimationFrame(tick);return;}
     x.clearRect(0,0,w,h);
     for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
     /* Bucket links by alpha so each band is one strokeStyle and one stroke(),
@@ -503,11 +501,11 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   belt.classList.remove('rolls');
 })();
 
-/* ---- reels: a short silent preview plays under the mouse. On a touch screen it
-   plays for the reel in view, and in a moving row every reel in view plays. Nothing loads before that, and never when someone
-   has asked for less motion or is saving data. ---- */
+/* ---- reels: a short silent preview plays by itself for as long as its card is on
+   screen, and rests while a full video is open or a moving row is paused. Nothing loads
+   before that, and never when someone has asked for less motion or is saving data. ---- */
 (function(){
-  var cards=[].slice.call(document.querySelectorAll('[data-preview]')); if(!cards.length) return;
+  var cards=[].slice.call(document.querySelectorAll('[data-preview]')); if(!cards.length||!('IntersectionObserver' in window)) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)) return;
   function play(a){
     var v=a._peek;
@@ -523,24 +521,13 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(v.readyState>2) v.classList.add('on');
   }
   function stop(a){a._want=false; if(a._peek){a._peek.classList.remove('on');a._peek.pause();}}
-  var hover=matchMedia('(hover:hover)').matches, belt=document.querySelector('.belt'), dlg=document.getElementById('lesson');
-  function moving(a){return !!a.closest('.belt');}
-  /* In a moving row: play what is in view, unless the row is paused or a full video is open. */
-  function sync(a){a._in&&!belt.classList.contains('still')&&!(dlg&&dlg.open)?play(a):stop(a);}
-  function syncAll(){cards.filter(moving).forEach(sync);}
-  if(hover) cards.forEach(function(a){
-    if(moving(a)) return;
-    a.addEventListener('mouseenter',function(){play(a);}); a.addEventListener('mouseleave',function(){stop(a);});
-    a.addEventListener('focus',function(){play(a);}); a.addEventListener('blur',function(){stop(a);});
-    a.addEventListener('click',function(){stop(a);});
-  });
-  if(!('IntersectionObserver' in window)) return;
-  var one=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):stop(e.target);});},{threshold:.85});
-  var row=new IntersectionObserver(function(es){es.forEach(function(e){e.target._in=e.isIntersecting;sync(e.target);});},{threshold:.4});
-  cards.forEach(function(a){moving(a)?row.observe(a):hover||one.observe(a);});
-  if(dlg&&cards.some(moving)){new MutationObserver(syncAll).observe(dlg,{attributes:true,attributeFilter:['open']});}
-  var btn=document.querySelector('.belt-stop');
-  if(btn) btn.addEventListener('click',function(){btn.textContent=belt.classList.toggle('still')?'Play':'Pause';syncAll();});
+  var dlg=document.getElementById('lesson'), btn=document.querySelector('.belt-stop');
+  function sync(a){a._in&&!a.closest('.belt.still')&&!(dlg&&dlg.open)?play(a):stop(a);}
+  function syncAll(){cards.forEach(sync);}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._in=e.isIntersecting;sync(e.target);});},{threshold:.4});
+  cards.forEach(function(a){io.observe(a);});
+  if(dlg) new MutationObserver(syncAll).observe(dlg,{attributes:true,attributeFilter:['open']});
+  if(btn) btn.addEventListener('click',function(){btn.textContent=document.querySelector('.belt').classList.toggle('still')?'Play':'Pause';syncAll();});
 })();
 
 /* ---- email capture → Mailchimp via hidden iframe, then redirect ---- */

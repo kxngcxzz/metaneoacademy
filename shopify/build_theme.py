@@ -275,9 +275,9 @@ def main():
     write('assets/page-home.css', css)
     metas['home'] = meta_of(src)
     chunks = re.split(r'\n(?=<!-- ══════════)', body.strip())
-    names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'mission', 'honest', 'free', 'close']
+    names = ['hero', 'subjects', 'gaps', 'inside', 'series', 'ai', 'reels', 'proof', 'notfor', 'faq', 'free', 'close']
     labels = ['Hero', 'Subjects', 'Social media databases', 'Look inside', 'The Series', 'AI databases', 'Reels', 'Reviews', "Don't buy these if", 'FAQ',
-              'Why Meta Neo exists', 'Why pay', 'Free database', 'Close']
+              'Free database', 'Close']
     assert len(chunks) == len(names), (len(chunks), [c[:40] for c in chunks])
     order = []
     for i, (n, label, chunk) in enumerate(zip(names, labels, chunks)):
