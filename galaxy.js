@@ -9,7 +9,7 @@
 (function(){
 /* how it looks. spin and twirl of the arms, tilt = how far you look down on it, big = how close
    it starts, size and amount of the screens, swirl of the books, sky = stars and far-off galaxies */
-var set={spin:1,twirl:1.7,tilt:.75,big:.85,size:1,amount:1,swirl:1,sky:1};
+var set={spin:1.2,twirl:1.7,tilt:.75,big:.85,size:1,amount:1,swirl:1,sky:1.7};
 /* the colours, from the middle out: core, inner arms, arms, far arms, sparks */
 var LOOK=[[1,.93,.76],[1,.66,.34],[.10,.74,.90],[.30,.34,.95],[.98,.34,.74]];
 /* the stars behind the still picture, for browsers that cannot draw the galaxy */
