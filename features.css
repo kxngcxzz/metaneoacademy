@@ -439,3 +439,24 @@ html.js .in-name{display:none}
 /* ---- mission: one short list per subject ---- */
 .mk{font-size:19px;color:var(--cyan);margin-top:40px}
 .mk + .mlist{margin-top:12px}
+
+/* ---- the big round buttons, one lit and one clear glass (home page and The Databases) ---- */
+.pill{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border-radius:999px;color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-align:left;white-space:nowrap;
+  transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,filter .3s}
+.pill svg{display:block;flex:0 0 auto}
+.pill::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pill-lit{color:#03171a;background:linear-gradient(180deg,#7df3f6 0%,#35d9e0 46%,#14a9b8 100%);box-shadow:0 14px 44px -10px rgba(47,214,221,.6),inset 0 -10px 20px -10px rgba(0,60,80,.45)}
+.pill-lit::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
+.pill-glass{padding:0 28px 0 9px;background:linear-gradient(180deg,rgba(150,190,220,.24),rgba(90,130,165,.13));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 14px 40px -14px rgba(0,0,0,.8)}
+.pill-glass::before{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.14) 50%,rgba(255,255,255,.34))}
+.pill-dot{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;border-radius:50%;color:#07131c;background:linear-gradient(180deg,#fff,#cfe0ec);box-shadow:0 4px 14px -4px rgba(0,0,0,.6)}
+.pill small{display:block;font-size:13px;font-weight:500;color:#b9c8d6;margin-bottom:1px}
+.pill:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:hover){.pill:hover{transform:translateY(-3px);filter:brightness(1.08)}.pill-lit:hover{box-shadow:0 20px 54px -10px rgba(47,214,221,.8),inset 0 -10px 20px -10px rgba(0,60,80,.45)}}
+@media(max-width:385px){.pill-lit svg{display:none}}
+@media(prefers-reduced-motion:reduce){.pill,.pill:hover{transition:none;transform:none}}
+
+/* where the page opens in space, the lines that drift behind it rest */
+#signal-bg{transition:opacity .8s}
+.in-space #signal-bg{opacity:0}

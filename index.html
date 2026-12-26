@@ -480,8 +480,6 @@ html:not(.js) .quiz{display:none}
 .brand-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:108px 0 0}
 .brand-hero .wrap{width:100%;max-width:1160px;margin:0 auto}
 .crest{position:relative;flex:1 1 auto;min-height:clamp(220px,40vh,460px);min-height:clamp(220px,40svh,460px);margin-top:18px;pointer-events:none}
-#signal-bg{transition:opacity .8s}
-.in-space #signal-bg{opacity:0}
 .bh-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:calc(1 - var(--h,0) * 1.4);
   background:radial-gradient(60% 46% at 10% 24%,rgba(40,70,160,.16),transparent 70%),radial-gradient(56% 44% at 92% 30%,rgba(120,50,130,.13),transparent 70%)}
 .bh-sky canvas{display:block;width:100%;height:100%}
@@ -490,20 +488,6 @@ html:not(.js) .quiz{display:none}
 .brand-hero .sub{text-wrap:balance;max-width:26em;margin:clamp(16px,2.6vh,28px) auto 0;font-size:clamp(21px,1.75vw,25px);line-height:1.4;color:#d5dee8}
 .bh-hot{background:linear-gradient(90deg,#62ecf2,#a5d8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;white-space:nowrap}
 .brand-hero .g-ctas{flex-wrap:nowrap;gap:14px;margin-top:clamp(24px,4.4vh,44px)}
-/* the two buttons: one lit, one clear glass, always side by side */
-.pill{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 30px;border-radius:999px;color:#fff;font-size:17px;font-weight:600;line-height:1.2;text-align:left;white-space:nowrap;
-  transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,filter .3s}
-.pill svg{display:block;flex:0 0 auto}
-.pill::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.pill-lit{color:#03171a;background:linear-gradient(180deg,#7df3f6 0%,#35d9e0 46%,#14a9b8 100%);box-shadow:0 14px 44px -10px rgba(47,214,221,.6),inset 0 -10px 20px -10px rgba(0,60,80,.45)}
-.pill-lit::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12) 55%,rgba(255,255,255,.3))}
-.pill-glass{padding:0 28px 0 9px;background:linear-gradient(180deg,rgba(150,190,220,.24),rgba(90,130,165,.13));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 14px 40px -14px rgba(0,0,0,.8)}
-.pill-glass::before{background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.14) 50%,rgba(255,255,255,.34))}
-.pill-dot{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;border-radius:50%;color:#07131c;background:linear-gradient(180deg,#fff,#cfe0ec);box-shadow:0 4px 14px -4px rgba(0,0,0,.6)}
-.pill small{display:block;font-size:13px;font-weight:500;color:#b9c8d6;margin-bottom:1px}
-.pill:focus-visible{outline:2px solid #fff;outline-offset:4px}
-@media(hover:hover){.pill:hover{transform:translateY(-3px);filter:brightness(1.08)}.pill-lit:hover{box-shadow:0 20px 54px -10px rgba(47,214,221,.8),inset 0 -10px 20px -10px rgba(0,60,80,.45)}}
 @media(max-width:620px){
   .brand-hero{padding:98px 0 0}
   .brand-hero .wrap{padding:0 18px}
@@ -512,8 +496,8 @@ html:not(.js) .quiz{display:none}
   .brand-hero .g-ctas{gap:clamp(7px,2.2vw,12px);margin-top:22px}
   .brand-hero .pill{width:auto;min-height:clamp(50px,14.6vw,62px);padding:0 clamp(11px,3.1vw,20px);gap:clamp(6px,1.8vw,10px);font-size:clamp(12.5px,3.65vw,17px)}
   .brand-hero .pill-glass{padding-left:clamp(5px,1.6vw,8px)}
-  .pill-dot{width:clamp(32px,10vw,44px);height:clamp(32px,10vw,44px)}
-  .pill small{font-size:.8em;margin-bottom:0}
+  .brand-hero .pill-dot{width:clamp(32px,10vw,44px);height:clamp(32px,10vw,44px)}
+  .brand-hero .pill small{font-size:.8em;margin-bottom:0}
 }
 @media(min-width:900px){
   .brand-hero{padding-top:clamp(84px,10.6vh,112px);padding-top:clamp(84px,10.6svh,112px)}
@@ -523,8 +507,6 @@ html:not(.js) .quiz{display:none}
   .brand-hero .sub{margin-top:clamp(10px,1.8vh,20px)}
   .brand-hero .g-ctas{margin-top:clamp(20px,3.3vh,34px)}
 }
-@media(max-width:385px){.pill-lit svg{display:none}}
-@media(prefers-reduced-motion:reduce){.pill,.pill:hover{transition:none;transform:none}}
 
 /* ── The galaxy you fly down to ──
    galaxy.js draws it on .calm-stage, which stays put while .orbit scrolls past.
