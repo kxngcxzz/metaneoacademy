@@ -182,10 +182,11 @@ True ratios: the three Series covers are 0.6264, the free guide cover is 0.7072.
 spelling. No invented product content, statistics or testimonials — if it is in quote marks,
 it must be verbatim from the source.
 
-**Known inconsistency between the two free PDFs.** The guide picks your gap by *most empty
-boxes* (p20); the 3 Gap Diagnostic picks the *lowest-numbered gap* (p5). Those can send the
-same person to different £19.99 books. `thank-you.html` step 03 now states a precedence rule.
-Fixing it properly means editing one of the PDFs.
+**One free PDF.** The 3 Gap Diagnostic was dropped as a separate download on 27 December 2026.
+Page 20 of the free database does the same job, and the two could send one person to different
+£19.99 databases. The home page still asks six questions, scored the way page 20 is: the gap with
+the biggest share of Nos, ties to the lower number. `3-gap-diagnostic.pdf` stays in the repo with
+nothing linking to it, so links in emails already sent keep working.
 
 **Verification harness** (scratchpad, recreate as needed): Playwright scripts measuring cover
 box ratios, retina sharpness, dead links, horizontal overflow, console errors, and GA4 / Meta
