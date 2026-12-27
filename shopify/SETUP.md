@@ -127,7 +127,9 @@ On Shopify:
 ## 12. Email signups
 Every sign-up form in the store saves to Shopify, not Mailchimp. People appear under **Customers** as
 email subscribers, tagged `Free database`, or `Waiting list` plus `Waiting for <name>` when they pressed
-Get notified. Emails go out from the **Messaging** app. Shopify only accepts sign-ups made on the store
+Get notified. Shopify only tags a person the first time they sign up. Someone already on the list who
+presses Get notified stays subscribed but gets no new tag, so when a database comes out, email all
+subscribers, not only that tag. Emails go out from the **Messaging** app. Shopify only accepts sign-ups made on the store
 itself, so metaneoacademy.com keeps using Mailchimp until the domain moves. Then export the Mailchimp
 list and import it under **Customers → Import**.
 
