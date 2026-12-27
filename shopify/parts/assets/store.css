@@ -95,3 +95,7 @@ html.bsk-open{overflow:hidden}
 .ar-head.ar-plain{display:block;height:auto;padding-top:clamp(120px,17vh,170px)}
 .ar-head.ar-plain .wrap{max-width:756px;margin-top:0}
 .ar-head.ar-plain h1{max-width:none}
+
+/* the "Get notified" box while an address is being sent: not modal, so Shopify's spam check
+   can put its puzzle on top */
+.ntf.ntf-wait{position:fixed;inset:0;z-index:1000;height:fit-content;margin:auto;border-radius:18px;box-shadow:0 0 0 200vmax rgba(3,4,6,.82)}

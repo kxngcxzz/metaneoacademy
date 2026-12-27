@@ -125,7 +125,11 @@ On Shopify:
   Pixel `999061072661691`). These report real purchases, which Whop could not.
 
 ## 12. Email signups
-The free-guide forms still post to your Mailchimp list, so nothing changes there.
+Every sign-up form in the store saves to Shopify, not Mailchimp. People appear under **Customers** as
+email subscribers, tagged `Free database`, or `Waiting list` plus `Waiting for <name>` when they pressed
+Get notified. Emails go out from the **Messaging** app. Shopify only accepts sign-ups made on the store
+itself, so metaneoacademy.com keeps using Mailchimp until the domain moves. Then export the Mailchimp
+list and import it under **Customers → Import**.
 
 ## 13. Redirects
 **Content → Menus → View URL redirects → Import** → `store/redirects.csv`. Old links such as

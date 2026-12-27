@@ -67,7 +67,9 @@ presenting it as an outcome of the method is an implied guarantee.
   seller. £30–60/year for a service address — do not use the home address.
 - **Whop success redirect** → should pass an order reference so `order-confirmation.html`
   can attribute purchases.
-- **Mailchimp** → still needs paying for before the list goes live.
+- **Mailchimp** → being dropped (owner's decision, 27 December 2026). The Shopify store saves sign-ups in
+  Shopify's customer list. This static site still posts to Mailchimp, because Shopify only accepts sign-ups
+  made on the store itself. When the domain moves, import the Mailchimp list into Shopify and close it.
 - **`hello@metaneoacademy.com`** → mailbox not live, but the address is published in
   `policies.html` and in the Organization schema.
 - **Whop checkout consent** → confirm it captures consent to immediate supply, which is what
