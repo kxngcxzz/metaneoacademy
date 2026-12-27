@@ -187,7 +187,9 @@ def shopify_forms(s):
         return ("{%%- form 'customer', id: '%s', class: '%s', data-capture: 'true', data-cta: '%s', return_to: '/pages/free-guide-download' -%%}"
                 '<input type="hidden" name="contact[tags]" value="Free database">%s{%%- endform -%%}' % (cta, cls, cta, inner))
     s = re.sub(r'<form class="([^"]*)" data-capture(?: data-cta="([^"]*)")? action="https://github\.us9\.list-manage[^>]*>(.*?)</form>', form, s, flags=re.S)
-    return re.sub(r'\s*<iframe name="mn-mc".*?</iframe>', '', s, flags=re.S)
+    s = re.sub(r'\s*<iframe name="mn-mc".*?</iframe>', '', s, flags=re.S)
+    # download page: a second chance to save the email if the spam check stopped the first
+    return re.sub(r'(<section class="eb-hero ty-hero".*?</section>\n)', lambda m: m.group(1) + "{%- render 'signup-again' -%}\n", s, count=1, flags=re.S)
 
 
 def convert(s, prices=True):
