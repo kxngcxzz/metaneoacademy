@@ -301,7 +301,7 @@ html.js .in-name{display:none}
 .ntf input[type=email]{width:100%;background:#05070a;border:1px solid var(--line2);border-radius:8px;padding:14px 16px;color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:16px;transition:.2s}
 .ntf input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.12)}
 .ntf input[type=email]::placeholder{color:var(--faint)}
-.ntf .btn{width:100%;margin-top:10px;border-radius:999px}
+.ntf .btn{width:100%;margin-top:10px;border-radius:999px;text-align:center}
 .ntf .btn[disabled]{opacity:.6;cursor:default}
 .ntf-e{font-size:14px;line-height:1.55;color:#ff9c8f;margin-top:12px}
 .ntf-e a{color:var(--cyan);text-decoration:underline}

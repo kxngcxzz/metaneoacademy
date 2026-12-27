@@ -1,0 +1,22 @@
+{%- comment -%}
+  The "Get notified" box for databases that aren't out yet. assets/signup.js opens it and
+  fills in the name. The address goes into Shopify's customer list as an email subscriber,
+  tagged with the database it was left for.
+{%- endcomment -%}
+<dialog class="ntf" id="notify" aria-labelledby="ntf-h">
+  <div class="ntf-box">
+    <button type="button" class="ntf-x" aria-label="Close">&times;</button>
+    <p class="ntf-k">Not out yet</p>
+    <h2 id="ntf-h" tabindex="-1">Get notified</h2>
+    <p class="ntf-p" aria-live="polite">Leave your email and we’ll tell you when it’s ready.</p>
+    {%- form 'customer', id: 'notify-form' -%}
+      <input type="hidden" name="contact[tags]" value="Waiting list">
+      <label for="ntf-email">Your email address</label>
+      <input type="email" id="ntf-email" name="contact[email]" placeholder="your@email.com" autocomplete="email" required>
+      <button class="btn btn-cyan" type="submit">Get notified</button>
+      <p class="ntf-e" role="alert"{% unless form.errors %} hidden{% endunless %}>That didn’t go through. Please check the address and try again.</p>
+      <p class="ntf-n">You’ll join our email list. Unsubscribe any time.</p>
+    {%- endform -%}
+    <a class="btn btn-ghost ntf-free" href="/pages/free-guide" hidden>Read the free database while you wait</a>
+  </div>
+</dialog>

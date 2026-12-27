@@ -80,6 +80,7 @@ TEXT = [
     ('processed securely by Whop', 'processed securely by Shopify'),
     ('Last updated: November 2026', 'Last updated: December 2026'),  # Shopify and Pendora named below
     ('Whop (payments and product delivery)', 'Shopify (payments), Pendora Downloads (product delivery)'),
+    ('Shopify (payments), Pendora Downloads (product delivery), Mailchimp (email list)', 'Shopify (payments and email list, with hCaptcha to stop spam sign-ups), Pendora Downloads (product delivery)'),
     ('Google Analytics, Meta and Whop (analytics and advertising, only with consent)', 'Google Analytics and Meta (analytics and advertising, only with consent)'),
     ('Google, Meta and Whop for analytics and advertising', 'Google and Meta for analytics and advertising'),
     ('share data with Google, Meta and Whop respectively', 'share data with Google and Meta respectively'),
@@ -171,8 +172,27 @@ def live_prices(s):
     return ''.join(out)
 
 
+forms_done = set()
+
+
+def shopify_forms(s):
+    """The static site's email forms become Shopify's own: the address goes into the store's
+    customer list as an email subscriber, and Shopify then opens the download page."""
+    def form(m):
+        cls, cta, inner = m.group(1), m.group(2) or 'free-home', m.group(3)
+        inner = re.sub(r'\s*<div aria-hidden="true"[^>]*><input type="text" name="b_[^>]*></div>', '', inner)
+        inner, n = re.subn(r'name="EMAIL"', 'name="contact[email]"', inner)
+        assert n == 1, 'no email box in the %s form' % cta
+        forms_done.add(cta)
+        return ("{%%- form 'customer', id: '%s', class: '%s', data-capture: 'true', data-cta: '%s', return_to: '/pages/free-guide-download' -%%}"
+                '<input type="hidden" name="contact[tags]" value="Free database">%s{%%- endform -%%}' % (cta, cls, cta, inner))
+    s = re.sub(r'<form class="([^"]*)" data-capture(?: data-cta="([^"]*)")? action="https://github\.us9\.list-manage[^>]*>(.*?)</form>', form, s, flags=re.S)
+    return re.sub(r'\s*<iframe name="mn-mc".*?</iframe>', '', s, flags=re.S)
+
+
 def convert(s, prices=True):
     s = sell_animation(s)
+    s = shopify_forms(s)
     # JSON-LD: absolute URLs, products instead of Whop
     def ld(m):
         body = re.sub(r'"(https?://[^"]+)"', lambda x: '"' + map_url(x.group(1), True) + '"', m.group(2))
@@ -278,6 +298,9 @@ def main():
     # clicks on Buy buttons are handled, and reported, by assets/basket.js
     js, n = re.subn(r"/\* ---- analytics: Whop click.*?\n\}\);\n", '', js, flags=re.S)
     assert n == 1, 'analytics block not found in signal.js'
+    # email sign-ups go to Shopify: see assets/signup.js and snippets/notify-dialog.liquid
+    js, n = re.subn(r"/\* ---- email capture.*?(?=/\* ---- meter fill on view)", '', js, flags=re.S)
+    assert n == 1, 'email block not found in signal.js'
     assert 'whop.com' not in js and 'policies.html' not in js and 'thank-you.html' not in js, 'signal.js still points at the old site'
     write('assets/signal.js', js)
     write('assets/galaxy.js', read('galaxy.js'))
@@ -351,6 +374,12 @@ def main():
     write('snippets/page-meta.liquid', page_meta(metas))
 
     json.dump({'files_to_upload': files_needed}, open(os.path.join(ROOT, 'shopify', 'store', 'files-to-upload.json'), 'w'), indent=2)
+    assert forms_done == {'free-hero', 'free-card', 'card-free', 'ebooks-free', 'free-home'}, forms_done
+    for d, _, fs in os.walk(OUT):      # nothing in the store may still send people to Mailchimp
+        for x in fs:
+            if x.endswith(('.liquid', '.js', '.json')):
+                t = open(os.path.join(d, x), encoding='utf-8').read().lower()
+                assert not re.search('list-manage|mailchimp|mn-mc', t), 'Mailchimp left in ' + x
     print('theme built:', sum(len(f) for _, _, f in os.walk(OUT)), 'files; upload to Files:', files_needed)
 
 
