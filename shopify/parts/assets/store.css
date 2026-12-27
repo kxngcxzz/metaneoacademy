@@ -99,3 +99,18 @@ html.bsk-open{overflow:hidden}
 /* the "Get notified" box while an address is being sent: not modal, so Shopify's spam check
    can put its puzzle on top */
 .ntf.ntf-wait{position:fixed;inset:0;z-index:1000;height:fit-content;margin:auto;border-radius:18px;box-shadow:0 0 0 200vmax rgba(3,4,6,.82)}
+
+/* sign-up buttons while Shopify's spam check runs */
+.su-busy{cursor:progress;justify-content:center;text-align:center;animation:su-wait .9s ease-in-out infinite alternate}
+@keyframes su-wait{to{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.su-busy{animation:none}}
+/* download page: the email didn't save, one more go */
+.su-again{position:relative;z-index:2;width:min(520px,calc(100% - 32px));margin:14px auto 0;padding:18px 20px 20px;border-radius:18px;background:rgba(12,17,26,.96);box-shadow:inset 0 0 0 1px rgba(47,214,221,.32),0 24px 60px -18px #000}
+.su-again[hidden],.su-again [hidden]{display:none}
+.su-again p{padding-right:34px;font-size:15px;line-height:1.45;color:var(--ink)}
+.su-form{display:flex;gap:10px;margin-top:14px}
+.su-form input[type=email]{flex:1 1 0;min-width:0;padding:0 16px;border:1px solid var(--line2);border-radius:999px;background:#05070a;color:var(--ink);font:inherit;font-size:16px}
+.su-form input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,214,221,.12)}
+.su-form .btn{flex:0 0 auto;border-radius:999px;white-space:nowrap}
+@media(min-width:1240px){.su-again{position:fixed;z-index:60;left:24px;bottom:24px;width:430px;margin:0}}
+@media(max-width:480px){.su-form{flex-direction:column}.su-form input[type=email]{flex:0 0 auto;height:50px}}

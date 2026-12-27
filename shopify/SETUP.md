@@ -131,6 +131,11 @@ Get notified. Emails go out from the **Messaging** app. Shopify only accepts sig
 itself, so metaneoacademy.com keeps using Mailchimp until the domain moves. Then export the Mailchimp
 list and import it under **Customers → Import**.
 
+Shopify runs a spam check (hCaptcha) on every sign-up. It takes about five seconds, and it sometimes goes
+quiet and sends nothing. The button says "Sending…", the check is asked again after 9 seconds, and after 18
+seconds the visitor gets the PDF anyway, with a box on the download page to save their email. The check can
+be turned off under **Online Store → Preferences**, but then bots can fill the list with fake addresses.
+
 ## 13. Redirects
 **Content → Menus → View URL redirects → Import** → `store/redirects.csv`. Old links such as
 `/book.html` and `/ebooks.html` then land on the new pages, which keeps Google rankings.

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Download page only, hidden until needed. Shopify's spam check sometimes goes quiet or is
+  blocked. The visitor still gets the PDF, and assets/signup.js opens this so they can save
+  their email with one more press.
+{%- endcomment -%}
+<div class="su-again" id="again" role="region" aria-label="Save your email" hidden>
+  <p role="status">Your email didn’t save. Want to hear when a new database comes out?</p>
+  {%- form 'customer', id: 'free-again', class: 'su-form', data-capture: 'true', data-cta: 'free-again', return_to: '/pages/free-guide-download' -%}
+    <input type="hidden" name="contact[tags]" value="Free database">
+    <input type="email" name="contact[email]" aria-label="Your email address" placeholder="your@email.com" autocomplete="email" required>
+    <button class="btn btn-cyan" type="submit">Save my email</button>
+  {%- endform -%}
+  <button type="button" class="ntf-x" aria-label="Close">&times;</button>
+</div>
