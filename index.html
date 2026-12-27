@@ -236,7 +236,7 @@
 
 
 /* ---------- QUIZ ----------
-   One question at a time, the same six as the 3 Gap Diagnostic. Cyan frame
+   One question at a time. Cyan frame
    because it is information; amber only appears on the result's buy button. */
 .quiz{max-width:860px;margin:0 auto 46px;border:1px solid var(--line2);border-radius:14px;
   background:linear-gradient(170deg,rgba(14,17,22,.94),rgba(10,12,16,.94));padding:30px 34px 32px;position:relative;overflow:hidden;
@@ -695,7 +695,7 @@ html:not(.js) .quiz{display:none}
       "name": "Which one should I start with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you want customers from social media, start with one of the three social media databases. If you want to make videos without filming, start with The AI Animation Method. For social media: if nobody sees your posts, start with The Algorithm Decoded. If you get views but no enquiries, start with The Social Media Game Strategy. If the right people follow you but nobody buys, start with The Content Engine Playbook. If you’re not sure, read the free database and answer the 3 Gap Diagnostic that comes with it."
+        "text": "If you want customers from social media, start with one of the three social media databases. If you want to make videos without filming, start with The AI Animation Method. For social media: if nobody sees your posts, start with The Algorithm Decoded. If you get views but no enquiries, start with The Social Media Game Strategy. If the right people follow you but nobody buys, start with The Content Engine Playbook. If you’re not sure, answer the six questions on our home page, or start with the free database."
       }
     },
     {
@@ -860,13 +860,12 @@ html:not(.js) .quiz{display:none}
     </div>
 
     <!-- ══ QUIZ ══
-         The six questions and the scoring are the 3 Gap Diagnostic's own (p5 of
-         3-gap-diagnostic.pdf), word for word: the first No decides it, and the
-         lowest-numbered gap wins. Keep them in step with the PDF. Hidden without
-         JavaScript, where the cards below still do the same job by reading. -->
+         Six questions, scored the way page 20 of the free database is: the gap with
+         the biggest share of Nos wins, and a tie goes to the lower number, so the page
+         and the PDF send people to the same database. Hidden without JavaScript, where the cards below still do the same job by reading. -->
     <div class="quiz reveal" id="quiz" aria-labelledby="quiz-title">
       <div class="qz-top">
-        <p class="qz-label" id="quiz-title">Which database should I start with? <span>Six yes-or-no questions from the free 3 Gap Diagnostic. Your first No tells you where to start.</span></p>
+        <p class="qz-label" id="quiz-title">Which database should I start with? <span>Answer six yes-or-no questions to find out.</span></p>
         <ol class="qz-bar" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
       </div>
 
@@ -949,7 +948,7 @@ html:not(.js) .quiz{display:none}
           <div class="gf-text">
             <span class="gnum"><span class="gf-tag">Free</span>Start here</span>
             <h3>How people make money from social media</h3>
-            <p class="desc">Read this one first if you’re just starting out. It’s 22 pages in plain English, and you get the 3 Gap Diagnostic with it.</p>
+            <p class="desc">Read this one first if you’re just starting out. It’s 22 pages in plain English, with a two-minute check that shows you what to work on first.</p>
           </div>
           <form class="gf-form" data-capture data-cta="card-free" action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
             <label for="gf-email">Enter your email to get it</label>
@@ -1274,7 +1273,7 @@ html:not(.js) .quiz{display:none}
 
       <div class="faq-item reveal">
         <button class="faq-q" type="button" aria-expanded="false">Which one should I start with?<span class="faq-ic" aria-hidden="true">+</span></button>
-        <div class="faq-a"><div>If you want customers from social media, start with one of the three social media databases. If you want to make videos without filming, start with <a href="book-ai-animation.html">The AI Animation Method</a>.<br><br>For social media: if nobody sees your posts, start with The Algorithm Decoded. If you get views but no enquiries, start with The Social Media Game Strategy. If the right people follow you but nobody buys, start with The Content Engine Playbook. If you’re not sure, read the <a href="free.html">free database</a> and answer the 3 Gap Diagnostic that comes with it.</div></div>
+        <div class="faq-a"><div>If you want customers from social media, start with one of the three social media databases. If you want to make videos without filming, start with <a href="book-ai-animation.html">The AI Animation Method</a>.<br><br>For social media: if nobody sees your posts, start with The Algorithm Decoded. If you get views but no enquiries, start with The Social Media Game Strategy. If the right people follow you but nobody buys, start with The Content Engine Playbook. If you’re not sure, answer the <a href="#quiz">six questions</a> on this page, or start with the <a href="free.html">free database</a>.</div></div>
       </div>
 
       <div class="faq-item reveal">
@@ -1319,7 +1318,7 @@ html:not(.js) .quiz{display:none}
       <div>
         <p class="fl2">Not ready to buy?</p>
         <h2>Start with the free database</h2>
-        <p>Social Media Monetisation 2026 is a full 22-page PDF, and it’s free. It comes with the 3 Gap Diagnostic, six questions that take under five minutes and show you what to work on first.</p>
+        <p>Social Media Monetisation 2026 is a full 22-page PDF, and it’s free. It has a two-minute check that shows you what to work on first, and a plan for your first seven days.</p>
         <form class="freecap" data-capture action="https://github.us9.list-manage.com/subscribe/post?u=e10336800a26923a690eb080a&amp;id=ec5515b542&amp;f_id=0036dae1f0" method="post" target="mn-mc">
           <input type="email" name="EMAIL" placeholder="your@email.com" required autocomplete="email" aria-label="Your email address">
           <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_e10336800a26923a690eb080a_ec5515b542" tabindex="-1" value=""></div>
@@ -1378,9 +1377,9 @@ html:not(.js) .quiz{display:none}
 <script src="galaxy.js"></script>
 <script>
 /* ── Which one is mine? ──
-   The 3 Gap Diagnostic's six questions in order. Q1-Q2 test Visibility, Q3-Q4
-   Audience, Q5-Q6 Conversion. The first No ends it and names that gap, which is
-   the PDF's own rule (lowest-numbered gap first). Six yeses: no gap found. */
+   Q1-Q2 test Visibility, Q3 Audience, Q4-Q6 Conversion, as page 20 of the free
+   database sorts them. Everyone answers all six. The gap with the biggest share of
+   Nos is the result, and a tie goes to the lower number. Six yeses: no gap found. */
 (function(){
   var quiz=document.getElementById('quiz'); if(!quiz) return;
   var Q=[
@@ -1391,11 +1390,11 @@ html:not(.js) .quiz{display:none}
     'Do I have a clear paid offer that my audience knows exists?',
     'Is there one clear step from watching my content to finding my offer?'
   ];
-  var GAP=[1,1,2,2,3,3], NAME={0:'none',1:'visibility',2:'audience',3:'conversion'};
+  var GAP=[1,1,2,3,3,3], NAME={0:'none',1:'visibility',2:'audience',3:'conversion'};
   var ask=quiz.querySelector('.qz-q'), text=ask.querySelector('.qz-text'), n=ask.querySelector('.qz-n'),
       back=ask.querySelector('.qz-back'), bars=quiz.querySelectorAll('.qz-bar li'),
       res=quiz.querySelectorAll('.qz-res'), foot=quiz.querySelector('.qz-foot'), up=quiz.querySelector('.qz-up');
-  var i=0;
+  var i=0, no=[];
   function anim(el){el.classList.remove('qz-in');void el.offsetWidth;el.classList.add('qz-in');}
   function focus(el){var t=el.querySelector('.qz-text');if(t)t.focus({preventScroll:true});}
   function bar(upto,now){bars.forEach(function(b,k){b.className=k<upto?'done':(k===now?'now':'');});}
@@ -1404,16 +1403,26 @@ html:not(.js) .quiz{display:none}
     text.textContent=Q[i]; n.textContent=i+1; back.hidden=i===0; bar(i,i);
     anim(ask); if(moveFocus) focus(ask);
   }
+  function score(){
+    var best=0, most=0;
+    [1,2,3].forEach(function(g){
+      var all=0, nos=0;
+      GAP.forEach(function(x,k){if(x===g){all++; if(no[k]) nos++;}});
+      if(nos/all>most){most=nos/all; best=g;}
+    });
+    return best;
+  }
+  function answer(v){no[i]=v; i++; if(i<Q.length) show(true); else result(score());}
   function result(g){
-    ask.hidden=true; bar(g?i+1:6,-1);
+    ask.hidden=true; bar(6,-1);
     var r=quiz.querySelector('.qz-res[data-gap="'+g+'"]'); r.hidden=false; anim(r); focus(r);
     foot.hidden=false; up.hidden=g===0;
-    if(typeof gtag==='function') gtag('event','quiz_result',{gap:NAME[g],questions_answered:g?i+1:6});
+    if(typeof gtag==='function') gtag('event','quiz_result',{gap:NAME[g],questions_answered:6});
   }
-  quiz.querySelector('.qz-yes').addEventListener('click',function(){i++; if(i>=Q.length) result(0); else show(true);});
-  quiz.querySelector('.qz-no').addEventListener('click',function(){result(GAP[i]);});
+  quiz.querySelector('.qz-yes').addEventListener('click',function(){answer(false);});
+  quiz.querySelector('.qz-no').addEventListener('click',function(){answer(true);});
   back.addEventListener('click',function(){if(i>0){i--;show(true);}});
-  quiz.querySelector('.qz-again').addEventListener('click',function(){i=0;show(true);});
+  quiz.querySelector('.qz-again').addEventListener('click',function(){i=0;no=[];show(true);});
   /* "See what is inside" lands on the card and lights it for a moment. */
   quiz.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="#gap-"]'); if(!a) return;
