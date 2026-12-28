@@ -70,7 +70,7 @@ TEXT = [
     ('Secure checkout via Whop', 'Secure checkout by Shopify'),
     ('Why do I pay through Whop?', 'How do checkout and delivery work?'),
     ('Whop handles the payment, the VAT and the file delivery, and keeps your databases in one library so you can download them again on any device. This site never sees your card details. The reviews on this page are from verified buyers on Whop.',
-     'Checkout is run by Shopify, so this site never sees your card details. As soon as your payment goes through, your download link appears on the order confirmation page and is sent to your email. The reviews on this page are from verified buyers on Whop, where the databases were first sold.'),
+     'Checkout is run by Shopify, so this site never sees your card details. As soon as your payment goes through, we email you a download link. If you can’t see it, check your spam or junk folder. Save your files when you get them, because the link doesn’t last forever. The reviews on this page are from verified buyers on Whop, where our social media databases were first sold.'),
     ('open your Whop orders or message', 'email hello@metaneoacademy.com or message'),
     ('target="_blank" rel="noopener">your Whop orders</a>', '>email us</a>'),
     ('open <a href="mailto:', '<a href="mailto:'),
