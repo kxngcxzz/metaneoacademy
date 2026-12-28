@@ -11,6 +11,7 @@ trial; pick a plan before you take real orders.
 `meta-neo-academy-theme.zip`. Leave it unpublished for now. Click **Customize** to look around.
 
 ## 3. Upload the videos and free PDFs
+**Done on 28 December 2026: all 31 videos and both PDFs are in the store.** To add or replace one:
 **Content → Files → Upload files**, and upload these from the website folder, keeping their
 names exactly (the theme finds them by name):
 
@@ -30,8 +31,7 @@ names exactly (the theme finds them by name):
 
 The paid guide PDFs do **not** go here. Files in this area are public.
 
-Shopify refuses video uploads on a trial store, so the videos can only go in once you've
-picked a plan. The two PDFs upload on the trial.
+Shopify refuses video uploads on a trial store. This store is on the Basic plan now, so they work.
 
 ## Pounds and dollars
 The store has a United States market that charges in US dollars (**Settings → Markets**). The
