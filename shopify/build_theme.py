@@ -283,7 +283,8 @@ def main():
     for f in pages_used + ['signal.js', 'signal.css', 'features.css']:
         refs |= set(re.findall(ASSET_RE, read(f)))
     refs |= {'shop-lights.webp', 'seconds-lights.webp', 'till-lights.webp', *ARTICLES.values()}
-    refs |= {'favicon.png', 'share-default.jpg', 'logo.webp', 'logo-364.png'}
+    refs |= {'share-default.jpg', 'logo.webp', 'logo-364.png'}
+    refs.discard('favicon.png')                                               # the store's tab icon is meta-neo-icon.png in Shopify Files
     files_needed = sorted(r for r in refs if in_files(r))
     for r in sorted(refs):
         if in_files(r) or not os.path.exists(os.path.join(ROOT, r)): continue
