@@ -25,6 +25,7 @@ names exactly (the theme finds them by name):
   `voiced-engine-1-peek.mp4` to `-4-peek.mp4`, `voiced-after-post-1-peek.mp4` to `-4-peek.mp4`
 - the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `voiced-*.webp`
 - `social-media-monetisation-2026.pdf` (the free database)
+- `meta-neo-icon.png`, the browser tab icon (already uploaded; it's the website's `favicon.png` under a new name)
 - `3-gap-diagnostic.pdf` (dropped as a download in December 2026; kept only so links in old emails work)
 
 The paid guide PDFs do **not** go here. Files in this area are public.
