@@ -442,12 +442,12 @@ html:not(.js) .quiz{display:none}
   .belt-sec .belt-p{font-size:16.5px}
 }
 /* While galaxy.js is flying you in (.em-on), this section is held still over the galaxy while
-   you fly up to the books, which stand in front of the middle. .em is how long it is held for. On very short
+   you fly up to the books, which stand in front of the middle. .em is how long it is held for (it goes with FAST in galaxy.js). On very short
    screens, and with reduced motion, it is an ordinary section. */
 .em-dark{display:none}
 .em-on .calm-run{display:none}
-.em-on .calm-on.orbit{height:230vh;margin-bottom:-188vh}
-.em-on .em{position:relative;height:188vh;pointer-events:none}
+.em-on .calm-on.orbit{height:174vh;margin-bottom:-132vh}
+.em-on .em{position:relative;height:132vh;pointer-events:none}
 .em-on .belt-sec{position:sticky;top:0;height:100vh;min-height:0;overflow:hidden;overflow:clip;padding:84px 0 14px;padding-bottom:calc(14px + 100vh - 100svh);--w:clamp(118px,27vh,244px);--w:clamp(118px,27svh,244px)}
 .em-on .belt-sec::before{display:none}
 .em-on .em-dark{display:block;position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(180deg,rgba(4,5,8,.30),rgba(4,5,8,.38) 34%,rgba(4,5,8,.16) 56%,rgba(4,5,8,.5) 84%,rgba(4,5,8,.8))}

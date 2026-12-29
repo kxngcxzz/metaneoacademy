@@ -406,8 +406,11 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
      The section is held still over the galaxy (.em-on) while we fly up to them: first they
      are lights, then small books, and they stop when the row fits the screen. Each one keeps
      its own spot in the galaxy, so they grow and spread out the way real things do as you
-     get close. It all hangs off the scroll, so scrolling back up flies away from them. */
-  var EA=.20,EB=1.14,NEAR=.30,PIN=.42,TMAX=400,trail=new Float32Array(TMAX*8),em=document.getElementById('em');
+     get close. It all hangs off the scroll, so scrolling back up flies away from them.
+     FAST is how much quicker the flight runs than the scroll: s counts screens flown, and the
+     books land (EB) after EB/FAST = 0.6 of a screen. The heights of .em and .orbit in
+     index.html go with it: PIN + (.em - 100vh) is where the row lets go, just after it lands. */
+  var FAST=1.9,EA=.20,EB=1.14,NEAR=.30,PIN=.42,TMAX=400,trail=new Float32Array(TMAX*8),em=document.getElementById('em');
   var bs=em&&em.querySelector('.belt-sec'),belt=bs&&bs.querySelector('.belt'),track=belt&&belt.querySelector('.belt-track');
   var dark=bs&&bs.querySelector('.em-dark'),heads=bs?[].slice.call(bs.querySelectorAll('h2,.belt-p')):[],on=false,items=[],half=1,pitch=1,rowY=0,roll_=null,done=null;
   function off(el,k){var v=0;while(el&&el!==bs){v+=el[k];el=el.offsetParent;}return v;}
@@ -519,7 +522,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   /* on a computer the galaxy leans a little with the mouse */
   if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches)
     addEventListener('pointermove',function(e){mx=e.clientX/w-.5;my=e.clientY/h-.5;},{passive:true});
-  /* where the camera is at s of the way down */
+  /* where the camera is once it has flown s screens */
   var cam_={};
   function eye(s){
     var phone=w<700,y=s*h,down=1-Math.exp(-s*DROP),D=4.4,E=cam_.E,back=Math.max(.34,lmix(D*Math.cos(E),.74,down)-s*.10-glide*down),high=lmix(D*Math.sin(E),.078,Math.pow(down,1.55));
@@ -528,7 +531,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
     return {down:down,back:back,high:high,f:f,pitch:pitch,sp:Math.sin(pitch),cp:Math.cos(pitch),cy:cy,roll:(phone?.20:.13)*(1-ease(0,.8,down))};
   }
   function draw(now){
-    var y=s*h,p=y/len,t=(now-t0)/1000,dt=Math.min(.1,Math.max(0,(now-gone)/1000)),phone=w<700;gone=now;
+    var y=s*h/FAST,p=y/len,t=(now-t0)/1000,dt=Math.min(.1,Math.max(0,(now-gone)/1000)),phone=w<700;gone=now;
     /* down goes from 0 to 1: quick at first, then levelling out just above the surface */
     var down=1-Math.exp(-s*DROP);
     if(!still){turn+=dt*.095*set.spin;run+=dt*.085*set.spin;glide+=dt*.004*down;}
@@ -573,7 +576,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   function step(now){
     raf=0;if(!seen||document.hidden)return;
     if(still){s=0;texOn=ready?1:0;draw(t0);return;}
-    var goal=Math.max(0,scrollY-top0)/h,d=goal-s,moving=Math.abs(d)>.0006;
+    var goal=Math.max(0,scrollY-top0)/h*FAST,d=goal-s,moving=Math.abs(d)>.0006;
     raf=requestAnimationFrame(step);
     var gap=Math.max(0,now-last);
     if(gap<14&&!dirty)return;                    /* 60 a second is plenty */
@@ -598,7 +601,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   try{init();}catch(e){if(window.console)console.warn(e);plain();return;}
   size();
   /* tabbing to a book that is still inside the galaxy brings it out */
-  if(bs)bs.addEventListener('focusin',function(e){if(on&&s<EB&&e.target.matches(':focus-visible'))scrollTo({top:top0+(EB+.05)*h});});
+  if(bs)bs.addEventListener('focusin',function(e){if(on&&s<EB&&e.target.matches(':focus-visible'))scrollTo({top:top0+(EB+.05)/FAST*h});});
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();seen=false;if(on){clear();on=false;document.documentElement.classList.remove('em-on');}});
   cv.addEventListener('webglcontextrestored',function(){shape='';init();size();seen=dirty=true;go();});
   var im=new Image();im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){pic=im;load();});};im.decoding='async';im.crossOrigin='anonymous';im.src=stage.getAttribute(Math.min(screen.width,screen.height)<700?'data-atlas-s':'data-atlas');
