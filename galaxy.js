@@ -1,14 +1,14 @@
 /* The home page's opening: a spiral galaxy made of screens. It turns slowly, and the
    screens stream through its two arms, bunching up as they go, the way stars do. Scrolling
-   down flies you to its surface and forward over it, and the databases come out of the
-   middle. Scrolling up pulls you back out. Everything is drawn live, the sky included.
+   down flies you to its surface and forward over it, up to the databases, which stand in
+   front of the middle. Scrolling up pulls you back out. Everything is drawn live, the sky included.
    The pictures come from one sheet (data-atlas, or data-atlas-s on a phone), 8 across and
    10 down: 0-39 tall, 40-59 square, 60-79 wide.
    With reduced motion on it is drawn once and stays still. Without WebGL2 the page shows
    the picture in .globe instead. */
 (function(){
 /* how it looks. spin and twirl of the arms, tilt = how far you look down on it, big = how close
-   it starts, size and amount of the screens, swirl of the books, sky = stars and far-off galaxies */
+   it starts, size and amount of the screens, swirl is not used any more (the books used to swirl out of the middle), sky = stars and far-off galaxies */
 var set={spin:1.2,twirl:1.7,tilt:.75,big:.85,size:1,amount:1,swirl:1,sky:1.7};
 /* the colours, from the middle out: core, inner arms, arms, far arms, sparks */
 var LOOK=[[1,.93,.76],[1,.66,.34],[.10,.74,.90],[.30,.34,.95],[.98,.34,.74]];
@@ -402,11 +402,12 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
     ready=dirty=true;go();
   }
 
-  /* The databases come out of the middle. The section is held still over the galaxy (.em-on)
-     while the books leave the core one after another. They slide out along the curl of the
-     arms (further out = further clockwise), the left-hand one first, so nobody crosses anybody, and only then does the row start to move.
-     It all hangs off the scroll, so scrolling back up pulls them in again. */
-  var EA=.46,EB=1.14,PIN=.42,TMAX=400,trail=new Float32Array(TMAX*8),em=document.getElementById('em');
+  /* The databases stand in the galaxy, just above its surface and in front of its middle.
+     The section is held still over the galaxy (.em-on) while we fly up to them: first they
+     are lights, then small books, and they stop when the row fits the screen. Each one keeps
+     its own spot in the galaxy, so they grow and spread out the way real things do as you
+     get close. It all hangs off the scroll, so scrolling back up flies away from them. */
+  var EA=.20,EB=1.14,NEAR=.30,PIN=.42,TMAX=400,trail=new Float32Array(TMAX*8),em=document.getElementById('em');
   var bs=em&&em.querySelector('.belt-sec'),belt=bs&&bs.querySelector('.belt'),track=belt&&belt.querySelector('.belt-track');
   var dark=bs&&bs.querySelector('.em-dark'),heads=bs?[].slice.call(bs.querySelectorAll('h2,.belt-p')):[],on=false,items=[],half=1,pitch=1,rowY=0,roll_=null,done=null;
   function off(el,k){var v=0;while(el&&el!==bs){v+=el[k];el=el.offsetParent;}return v;}
@@ -419,35 +420,34 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
     items=[].map.call(track.children,function(el,i){var o=items[i]||{el:el,on:0};o.x=off(el,'offsetLeft')+el.offsetWidth/2;o.y=off(el,'offsetTop')+el.offsetHeight/2;o.w=el.offsetWidth;o.h=el.offsetHeight;return o;});
     pitch=items[1].x-items[0].x;rowY=items[0].y;heads.forEach(function(e){e._y=off(e,'offsetTop')+e.offsetHeight/2;});
   }
-  /* where a book is, e of the way (0 to 1) from the core to its place */
-  var at={x:0,y:0,k:0,z:1};
-  function path(X,Y,cx,cy,e){
-    var k=1-Math.pow(1-e,1.75),a=-set.swirl*Math.min(4.7,2.05*Math.log(1/Math.max(k,.02))),flat=.40,fx=X-cx,fy=(Y-cy)/flat,ca=Math.cos(a),sa=Math.sin(a);
-    var out=Math.sin(Math.PI*Math.min(1,k))*Math.min(w*.20,210)*Math.min(1,Math.abs(set.swirl)),x=(fx*ca-fy*sa)*k-out*sa,y=(fx*sa+fy*ca)*k+out*ca;
-    at.x=cx+x;at.y=cy+y*flat;at.k=k;at.z=(.025+.975*Math.pow(k,1.5))*(1+.5*(1-k)*Math.max(-1,Math.min(1,y/(w*.4))));return at;
+  /* a spot in the galaxy as it looks from where the camera is, c */
+  function seen_(P,c){
+    var y=P[1]-c.high,z=P[2]+c.back,a=P[0],b=y*c.cp+z*c.sp,d=-y*c.sp+z*c.cp,cr=Math.cos(c.roll),sr=Math.sin(c.roll);
+    return [w/2+c.f*(a*cr-b*sr)/d,c.cy-c.f*(a*sr+b*cr)/d,d];
   }
-  function emerge(cx,cy){
-    var lean=set.swirl<0?-1:1,g=(s-EA)/(EB-EA),slip=Math.max(0,PIN*h-(scrollY-top0)),m=0,L=LOOK,tx=0,i,j;
+  /* and back: the spot that is at x, y on the screen and d away */
+  function spot(x,y,d,c){
+    var a=(x-w/2)*d/c.f,b=(c.cy-y)*d/c.f,cr=Math.cos(c.roll),sr=Math.sin(c.roll),X=a*cr+b*sr,V=-a*sr+b*cr;
+    return [X,V*c.cp-d*c.sp+c.high,V*c.sp+d*c.cp-c.back];
+  }
+  function arrive(c){
+    var slip=Math.max(0,PIN*h-(scrollY-top0)),m=0,L=LOOK,tx=0,i,z,end=eye(EB),land=ease(.70,EB,s),cy=c.cy;
     if(roll_){var d=roll_.effect.getComputedTiming().duration;tx=-((roll_.currentTime||0)%d)/d*half;}
-    var fin=g>=1;if(fin!==done){done=fin;belt.classList.toggle('em-hold',!fin);belt.classList.toggle('em-done',fin);}
+    var fin=s>=EB;if(fin!==done){done=fin;belt.classList.toggle('em-hold',!fin);belt.classList.toggle('em-done',fin);}
     dark.style.opacity=ease(.56,1.08,s).toFixed(3);
-    heads.forEach(function(e,i){var o=ease(.56+i*.30,.82+i*.24,s);e.style.opacity=o.toFixed(3);e.style.transform=o>=1?'none':'translate3d(0,'+((cy-e._y)*.55*(1-o)-slip).toFixed(1)+'px,0) scale('+(.55+.45*o).toFixed(3)+')';});
+    heads.forEach(function(e,i){var o=ease(.62+i*.24,.90+i*.20,s);e.style.opacity=o.toFixed(3);e.style.transform=o>=1?'none':'translate3d(0,'+((cy-e._y)*.30*(1-o)-slip).toFixed(1)+'px,0) scale('+(.72+.28*o).toFixed(3)+')';});
     for(i=0;i<items.length;i++){
-      var b=items[i],X=b.x+tx,Y=b.y,st=b.el.style,near=Math.abs(X-w/2)<Math.min(w*.5,750)+pitch*(w<700?1.7:.9);
-      if(fin||!near){if(b.on!==(fin?2:3)){st.cssText=fin?'':'opacity:0';b.on=fin?2:3;}continue;}
-      var u=Math.max(0,Math.min(1,.5+.5*(X-w/2)/(Math.min(w*.5,750)+pitch))),e=Math.max(0,Math.min(1,(g-(set.swirl<0?1-u:u)*.44)/.56));
-      if(e<=0){if(b.on!==3){st.cssText='opacity:0';b.on=3;}continue;}
+      var b=items[i],X=b.x+tx,Y=b.y,st=b.el.style,side=Math.abs(X-w/2)/pitch,near=side*pitch<Math.max(pitch*3.5,Math.min(w*.5,750)+pitch*.9);
+      if(fin||!near||s<EA-.08){if(b.on!==(fin?2:3)){st.cssText=fin?'':'opacity:0';b.on=fin?2:3;}continue;}
+      /* the middle one is nearest, the others a little further back on each side */
+      var far1=NEAR+.045*side,P=seen_(spot(X,Y,far1,end),c),k=far1/P[2]*c.f/end.f,x=P[0]+(X-P[0])*land,y=P[1]+(Y-P[1])*land;k+=(1-k)*land;
+      /* one of each: the row's second copies only come in at the very edges, at the end */
+      var again=side>3.5,o=again?ease(.92,EB,s):ease(EA+.025*side,EA+.20+.025*side,s),lit=again?0:ease(EA-.08,EA+.08,s)*(1-ease(EA+.08,EA+.42,s));
       if(b.on!==1){st.willChange='transform,opacity';b.on=1;}
-      var P=path(X,Y,cx,cy,e),k=P.k;
-      st.opacity=Math.min(1,e*6).toFixed(3);
-      st.transform='translate3d('+(P.x-X).toFixed(1)+'px,'+(P.y-Y-slip).toFixed(1)+'px,0) perspective(1000px) rotateZ('+((1-k)*lean*-28).toFixed(2)+'deg) rotateY('+((1-k)*lean*72).toFixed(2)+'deg) scale('+P.z.toFixed(4)+')';
-      /* its light, and the gold dust it leaves behind */
-      var glow=Math.min(1,e*6)*Math.pow(1-e,.55);
-      function put(x,y,r,a,q1){if(m>=TMAX||x+r<0||x-r>w||y+r<0||y-r>h)return;var o=m++*8,c0=L[0],c1=L[1],c2=L[2],v=q1<.5?q1*2:q1*2-1,p=q1<.5?c0:c1,n=q1<.5?c1:c2;trail[o]=x*q;trail[o+1]=y*q;trail[o+2]=r*q;trail[o+3]=a;for(var z=0;z<3;z++)trail[o+4+z]=p[z]+(n[z]-p[z])*v;}
-      put(P.x,P.y,Math.max(30,b.h*P.z*1.05),glow*.78,.2+.45*k);
-      for(j=1;j<34;j+=w<700?2:1){var ee=e-j*.0125;if(ee<=0)break;P=path(X,Y,cx,cy,ee);var f=1-j/34,jx=Math.sin(j*12.9+i*7.1),jy=Math.sin(j*78.2+i*3.7);
-        put(P.x+jx*b.w*P.z*.30,P.y+jy*b.w*P.z*.30,Math.max(7,b.w*P.z*(.12+.36*f)),glow*f*(w<700?1.5:.95),j/40);
-        if(j%2&&(w>=700||j%4===1))put(P.x+jy*b.w*P.z*.5,P.y+jx*b.w*P.z*.5,2.6+3.4*f,glow*f*2.6,.1);}
+      st.opacity=o.toFixed(3);st.zIndex=20-Math.round(side*2);
+      st.transform='translate3d('+(x-X).toFixed(1)+'px,'+(y-Y-slip).toFixed(1)+'px,0) perspective(1000px) rotateZ('+((end.roll-c.roll)*57.3*(1-land)).toFixed(2)+'deg) rotateX('+(-(c.pitch-end.pitch)*57.3*.9*(1-land)).toFixed(2)+'deg) scale('+k.toFixed(4)+')';
+      /* the light it is before it is close enough to be a book */
+      if(lit>.01&&m<TMAX&&x>-b.w&&x<w+b.w){var n=m++*8,c0=L[0],c1=L[1];trail[n]=x*q;trail[n+1]=y*q;trail[n+2]=Math.max(10,b.h*k*(.35+.55*o))*q;trail[n+3]=lit*(.85-.45*o);for(z=0;z<3;z++)trail[n+4+z]=c0[z]+(c1[z]-c0[z])*.55;}
     }
     return m;
   }
@@ -519,6 +519,14 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   /* on a computer the galaxy leans a little with the mouse */
   if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches)
     addEventListener('pointermove',function(e){mx=e.clientX/w-.5;my=e.clientY/h-.5;},{passive:true});
+  /* where the camera is at s of the way down */
+  var cam_={};
+  function eye(s){
+    var phone=w<700,y=s*h,down=1-Math.exp(-s*DROP),D=4.4,E=cam_.E,back=Math.max(.34,lmix(D*Math.cos(E),.74,down)-s*.10-glide*down),high=lmix(D*Math.sin(E),.078,Math.pow(down,1.55));
+    var f=lmix(cam_.f0,cam_.f1,down),pitch=Math.atan2(high,back),cy=mix(crest+foot0*(phone?.50:.51)-y*.35,h*.40,ease(.02,.85,s));
+    if(on)cy=mix(cy,mix(h*.40,rowY,.84),ease(.5,1.1,s));
+    return {down:down,back:back,high:high,f:f,pitch:pitch,sp:Math.sin(pitch),cp:Math.cos(pitch),cy:cy,roll:(phone?.20:.13)*(1-ease(0,.8,down))};
+  }
   function draw(now){
     var y=s*h,p=y/len,t=(now-t0)/1000,dt=Math.min(.1,Math.max(0,(now-gone)/1000)),phone=w<700;gone=now;
     /* down goes from 0 to 1: quick at first, then levelling out just above the surface */
@@ -529,13 +537,9 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
     var pat=2.35+turn-1.5*(1-open)+s*.30+ax*.12,S=WIND*set.twirl;
     var E=Math.max(.25,Math.min(1.35,(phone?.84:.64)*set.tilt))-ay*.07*(1-down),D=4.4;
     var wide=(phone?w*.425:Math.min(w*.285,h*.455,foot0*.98))*set.big*(.84+.16*open),f0=wide*D,f1=Math.max(w*.47,Math.min(w*.6,h*.52))*1.95;
-    var high=lmix(D*Math.sin(E),.078,Math.pow(down,1.55)),back=lmix(D*Math.cos(E),.74,down)-s*.10-glide*down;
-    back=Math.max(.34,back);
-    var f=lmix(f0,f1,down),pitch=Math.atan2(high,back),sp=Math.sin(pitch),cp=Math.cos(pitch),cam=[0,high,-back];
-    var roll=(phone?.20:.13)*(1-ease(0,.8,down));
-    var cy=mix(crest+foot0*(phone?.50:.51)-y*.35,h*.40,ease(.02,.85,s));
-    if(on)cy=mix(cy,mix(h*.40,rowY,.84),ease(.5,1.1,s));
-    var dim=on?1-ease(.62,1.2,s)*.45:1-ease(.62,1.02,p)*.82,foot=on?ease(.95,1.3,s):ease(.45,.8,p),burst=on?ease(EA-.12,EA+.16,s)*(1-ease(EB-.22,EB+.12,s)*.6):0,low=ease(.35,.95,down),veil=.80*(1-ease(.06,.34,s)),L=LOOK;
+    cam_.E=E;cam_.f0=f0;cam_.f1=f1;
+    var c_=eye(s),high=c_.high,back=c_.back,f=c_.f,pitch=c_.pitch,sp=c_.sp,cp=c_.cp,cam=[0,high,-back],roll=c_.roll,cy=c_.cy;
+    var dim=on?1-ease(.62,1.2,s)*.45:1-ease(.62,1.02,p)*.82,foot=on?ease(.95,1.3,s):ease(.45,.8,p),burst=on?ease(.34,.62,s)*(1-ease(EB-.22,EB+.12,s)*.6)*.45:0,low=ease(.35,.95,down),veil=.80*(1-ease(.06,.34,s)),L=LOOK;
     if(air)air.style.setProperty('--air',(ease(.12,.5,s)*(1-ease(.55,1.15,s))).toFixed(3));
     if(words&&!still){var o=1-ease(.10,.36,s);words.style.opacity=o.toFixed(3);words.style.visibility=o<.02?'hidden':'';}
     var N=Math.min(MAX,Math.round((phone?1300:Math.max(1200,2200*Math.min(1,Math.pow(wide/set.big/400,1.2))))*set.amount)),G0=mix(phone?1.22:1.18,1,Math.min(1,down*1.6)),m;
@@ -564,7 +568,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
     gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferSubData(gl.ARRAY_BUFFER,0,out,0,m*8);
     use(A);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m);
     gl.bindVertexArray(none);use(C);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    if(on){m=emerge(w/2,cy);if(m){gl.bindVertexArray(tvao);gl.bindBuffer(gl.ARRAY_BUFFER,tbuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,trail,0,m*8);use(T);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m);}}
+    if(on){m=arrive(c_);if(m){gl.bindVertexArray(tvao);gl.bindBuffer(gl.ARRAY_BUFFER,tbuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,trail,0,m*8);use(T);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,m);}}
   }
   function step(now){
     raf=0;if(!seen||document.hidden)return;
