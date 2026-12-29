@@ -15,6 +15,7 @@
   </div>
   <div class="wrap foot-bottom"><span>&copy; {{ 'now' | date: '%Y' }} Meta Neo Academy &middot; United Kingdom</span><span>{{ section.settings.tagline }}</span></div>
 </footer>
+<style>.mn-cookie-answered #shopify-pc__banner{display:none!important}</style>
 <script>
 /* "Cookies" opens Shopify's cookie preferences when the store's cookie banner is on
    (Settings > Customer privacy); otherwise it falls through to the cookie section
@@ -23,6 +24,32 @@ document.addEventListener('click',function(e){
   var a=e.target.closest('.mn-cookies');if(!a)return;
   if(window.privacyBanner&&typeof window.privacyBanner.showPreferences==='function'){e.preventDefault();window.privacyBanner.showPreferences();}
 });
+/* Shopify's cookie banner waits for its server to answer before it closes, so on a slow
+   connection the buttons look dead, and with an ad blocker the banner is back on every page.
+   Here it closes as soon as someone answers. If the answer was not saved, the same answer is
+   sent again on the next pages, for 7 days at most. Until it is saved, Shopify keeps
+   tracking off, as it does for anyone who has not answered. */
+(function(){
+  var KEY='mn_cookie_choice',WEEK=6048e5,root=document.documentElement,B='shopify-pc__banner',Q='shopify-pc__prefs';
+  if(/[?&]preview_privacy_banner=1/.test(location.search)||(window.Shopify&&Shopify.designMode))return;
+  function put(v){try{v?localStorage.setItem(KEY,v+'|'+Date.now()):localStorage.removeItem(KEY)}catch(_){}}
+  function got(){try{var v=(localStorage.getItem(KEY)||'').split('|');return Date.now()-v[1]<WEEK?v[0]:''}catch(_){return ''}}
+  function hide(id){var el=document.getElementById(id);if(el)el.style.display='none'}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button[id^="shopify-pc__"]'),m=b&&b.id.match(/^shopify-pc__(?:banner__btn|prefs__header)-(accept|decline|save)$/);
+    if(!m)return;
+    if(e.isTrusted)put(m[1]==='save'?'':m[1]);
+    hide(B);
+    if(b.id.indexOf(Q)===0){hide(Q);document.body.style.removeProperty('overflow')}
+  });
+  var said=got();if(said!=='accept'&&said!=='decline')return;
+  root.classList.add('mn-cookie-answered');
+  var n=0,timer=setInterval(function(){
+    var el=document.getElementById(B),btn=document.getElementById(B+'__btn-'+said);
+    if(el&&btn&&el.style.display==='block'){clearInterval(timer);btn.click()}
+    else if(++n>40)clearInterval(timer);
+  },250);
+})();
 </script>
 
 {% schema %}
