@@ -37,8 +37,10 @@ function galaxy(){
   if(!stage)return;
   var cv=stage.querySelector('canvas'),sec=orbit.querySelector('.crest'),air=stage.querySelector('.calm-air'),words=orbit.querySelector('.brand-hero .wrap');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the ordinary page: index.html has already given it the galaxy's shape */
+  function plain(){document.documentElement.classList.remove('em-on');orbit.classList.remove('calm-on','calm-still');orbit.classList.add('flat');}
   var gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:false,powerPreference:'high-performance'});
-  if(!gl){orbit.classList.add('flat');return;}
+  if(!gl){plain();return;}
   orbit.classList.add(still?'calm-still':'calm-on');
 
   /* The galaxy is flat, 1 across from the middle to the edge, and lies in x and z with y
@@ -589,7 +591,7 @@ void main(){vec3 c=texture(uFar,vU).rgb;o=vec4(c*c*vC,0.);}`;
   function resized(){size();go();}
   function go(){if(!raf&&seen&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(step);}}
 
-  try{init();}catch(e){if(window.console)console.warn(e);orbit.classList.remove('calm-on','calm-still');orbit.classList.add('flat');return;}
+  try{init();}catch(e){if(window.console)console.warn(e);plain();return;}
   size();
   /* tabbing to a book that is still inside the galaxy brings it out */
   if(bs)bs.addEventListener('focusin',function(e){if(on&&s<EB&&e.target.matches(':focus-visible'))scrollTo({top:top0+(EB+.05)*h});});

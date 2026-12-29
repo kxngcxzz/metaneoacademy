@@ -456,6 +456,8 @@ html:not(.js) .quiz{display:none}
 .em-on .belt{padding-top:100vh;margin-top:calc(58px - 100vh);padding-bottom:46px;pointer-events:none}
 .em-on .em-done .belt-track{pointer-events:auto}
 .em-on .em-hold .belt-track{animation-play-state:paused!important}
+/* until galaxy.js has placed them, the books are inside the galaxy */
+.em-on .belt:not(.em-hold):not(.em-done) .belt-item{opacity:0}
 /* the Loading bars wait until the row has landed: moving them inside a flying book is slow */
 .em-on .em-hold .rs-load i::after{animation:none}
 @media(max-width:620px){
@@ -771,6 +773,11 @@ html:not(.js) .quiz{display:none}
 
 <!-- ══════════ HERO ══════════ -->
 <div class="orbit">
+<script>
+/* Take the galaxy's shape before the first paint, so nothing jumps when galaxy.js starts.
+   galaxy.js puts it back to the ordinary page if it can't run. */
+(function(d,o){if(!window.WebGL2RenderingContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return;o.classList.add('calm-on');if(innerHeight>=560)d.classList.add('em-on');})(document.documentElement,document.currentScript.parentNode);
+</script>
 <div class="calm" aria-hidden="true"><div class="calm-stage" data-atlas="galaxy-screens.webp" data-atlas-s="galaxy-screens-s.webp"><canvas></canvas><div class="calm-air"></div></div></div>
 <section class="g-hero brand-hero">
   <div class="bh-sky" aria-hidden="true"><canvas></canvas></div>
@@ -1355,7 +1362,7 @@ html:not(.js) .quiz{display:none}
 
 <iframe name="mn-mc" style="display:none" title="newsletter" aria-hidden="true"></iframe>
 <script src="signal.js"></script>
-<script src="galaxy.js"></script>
+<script src="galaxy.js" onerror="document.documentElement.classList.remove('em-on');document.querySelector('.orbit').classList.replace('calm-on','flat')"></script>
 <script>
 /* ── Which one is mine? ──
    Q1-Q2 test Visibility, Q3 Audience, Q4-Q6 Conversion, as page 20 of the free
