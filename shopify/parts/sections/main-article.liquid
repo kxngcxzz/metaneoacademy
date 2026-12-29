@@ -27,10 +27,30 @@
         <a href="/pages/free-guide" class="pill pill-lit" data-cta="article-free">{{ section.settings.free_button }}</a>
       </div>
     </aside>
+
+    {%- if blog.articles.size > 1 %}
+    <nav class="ar-next" aria-labelledby="ar-next-h">
+      <h2 id="ar-next-h">{{ section.settings.next_heading }}</h2>
+      <div>
+        {%- assign shown = 0 -%}
+        {%- for other in blog.articles -%}
+        {%- if other.id != article.id and shown < 2 -%}
+        {%- assign shown = shown | plus: 1 %}
+        <a href="{{ other.url }}" data-cta="article-next">
+          {%- if other.image %}
+          <img src="{{ other.image | image_url: width: 640 }}" srcset="{{ other.image | image_url: width: 640 }} 640w, {{ other.image | image_url: width: 1200 }} 1200w" sizes="(max-width:700px) 92vw, 400px" alt="" width="640" height="360" loading="lazy" decoding="async">
+          {%- endif %}
+          <h3>{{ other.title }}</h3>
+          <span class="ar-meta">{% if other.tags.first %}{{ other.tags.first }} · {% endif %}{% render 'read-time', content: other.content %} min read</span>
+        </a>
+        {%- endif -%}
+        {%- endfor %}
+      </div>
+    </nav>
+    {%- endif %}
     </div>
   </div>
 </article>
-<script type="application/ld+json">{{ article | structured_data }}</script>
 
 {% schema %}
 {
@@ -39,7 +59,9 @@
     { "type": "header", "content": "Free database, at the end" },
     { "type": "text", "id": "free_heading", "label": "Heading", "default": "Find out what to work on first" },
     { "type": "textarea", "id": "free_text", "label": "Text", "default": "Social Media Monetisation 2026 is free. Page 20 is a two-minute check that shows you where you’re stuck. Try that first, then decide whether you want any of the paid databases." },
-    { "type": "text", "id": "free_button", "label": "Button", "default": "Get the free database" }
+    { "type": "text", "id": "free_button", "label": "Button", "default": "Get the free database" },
+    { "type": "header", "content": "Read next" },
+    { "type": "text", "id": "next_heading", "label": "Heading", "default": "Read next" }
   ],
   "disabled_on": { "groups": ["header", "footer"] }
 }

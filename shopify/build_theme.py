@@ -268,6 +268,7 @@ def meta_of(s):
         'og_title': g(r'<meta property="og:title" content="([^"]*)"'),
         'og_description': g(r'<meta property="og:description" content="([^"]*)"'),
         'og_image': g(r'<meta property="og:image" content="(?:https://metaneoacademy.com/)?([^"]*)"'),
+        'robots': g(r'<meta name="robots" content="([^"]*)"'),
         'og_type': g(r'<meta property="og:type" content="([^"]*)"') or 'website',
     }
 
@@ -322,7 +323,7 @@ def main():
         chunk = convert(chunk)
         if n == 'hero':
             chunk, settings = hero_settings(chunk)
-            chunk += "\n<script src=\"{{ 'galaxy.js' | asset_url }}\" defer></script>"
+            chunk += "\n<script src=\"{{ 'galaxy.js' | asset_url }}\" defer onerror=\"" + re.search(r'galaxy\.js" onerror="([^"]*)"', read('index.html')).group(1) + "\"></script>"
         else:
             settings = None
         if i == 0: chunk = convert(lds) + '\n' + chunk                 # ItemList / FAQ JSON-LD
@@ -415,13 +416,18 @@ def page_meta(metas):
            "  assign m_img = 'share-default.jpg'", '  case page_key']
     for k, m in metas.items():
         out.append("    when '%s'" % k)
+        if m.get('robots'): out.append("      assign m_robots = '%s'" % m['robots'])
         if k != 'article':
             out.append("      assign m_title = %s" % json.dumps(m['title'], ensure_ascii=False))
             if m['description']: out.append("      assign m_desc = %s" % json.dumps(html.unescape(m['description']), ensure_ascii=False))
             if m['og_title']: out.append("      assign m_og_title = %s" % json.dumps(html.unescape(m['og_title']), ensure_ascii=False))
             if m['og_description']: out.append("      assign m_og_desc = %s" % json.dumps(html.unescape(m['og_description']), ensure_ascii=False))
         if k != 'article' and m['og_image'] and not m['og_image'].startswith('http'): out.append("      assign m_img = '%s'" % m['og_image'])
-    out += ['  endcase', '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
+    # Shopify pages with nothing on them for a visitor from a search
+    out += ['  endcase', "  if template.name == 'search' or template.name == 'cart'", "    assign m_robots = 'noindex, follow'", '  endif',
+            "  if template.name == 'collection' and collection.handle == 'frontpage'", "    assign m_robots = 'noindex, follow'", '  endif',
+            "  if template.name == 'blog' and blog.articles_count == 0", "    assign m_robots = 'noindex, follow'", '  endif',
+            '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
             # newer share pictures are in Content > Files, the first ones are theme assets
             '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif',
             # an article shares its own picture; ours have a version with the logo on it
@@ -431,6 +437,7 @@ def page_meta(metas):
             '    endcase', '  endif', '-%}',
             '<title>{{ m_title }}</title>',
             '{%- if m_desc != blank %}<meta name="description" content="{{ m_desc | escape }}">{% endif %}',
+            '{%- if m_robots %}<meta name="robots" content="{{ m_robots }}">{% endif %}',
             '<meta property="og:type" content="{% if template.name == \'article\' %}article{% else %}website{% endif %}">',
             '<meta property="og:url" content="{{ canonical_url }}">',
             '<meta property="og:site_name" content="Meta Neo Academy">',
