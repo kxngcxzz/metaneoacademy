@@ -441,8 +441,8 @@ html:not(.js) .quiz{display:none}
   .belt-sec{--w:172px;--gap:28px;min-height:min(92vh,760px);padding:70px 0 44px}
   .belt-sec .belt-p{font-size:16.5px}
 }
-/* While galaxy.js is flying you in (.em-on), this section is held still over the galaxy and the
-   books come out of the middle one after another. .em is how long it is held for. On very short
+/* While galaxy.js is flying you in (.em-on), this section is held still over the galaxy while
+   you fly up to the books, which stand in front of the middle. .em is how long it is held for. On very short
    screens, and with reduced motion, it is an ordinary section. */
 .em-dark{display:none}
 .em-on .calm-run{display:none}
@@ -456,7 +456,7 @@ html:not(.js) .quiz{display:none}
 .em-on .belt{padding-top:100vh;margin-top:calc(58px - 100vh);padding-bottom:46px;pointer-events:none}
 .em-on .em-done .belt-track{pointer-events:auto}
 .em-on .em-hold .belt-track{animation-play-state:paused!important}
-/* until galaxy.js has placed them, the books are inside the galaxy */
+/* until galaxy.js has placed them, the books are too far away to see */
 .em-on .belt:not(.em-hold):not(.em-done) .belt-item{opacity:0}
 /* the Loading bars wait until the row has landed: moving them inside a flying book is slow */
 .em-on .em-hold .rs-load i::after{animation:none}
@@ -799,7 +799,7 @@ html:not(.js) .quiz{display:none}
 <div class="calm-run" aria-hidden="true"></div>
 </div>
 
-<!-- The databases. As you scroll, they come out of the middle of the galaxy (galaxy.js), then
+<!-- The databases. As you scroll, you fly up to them in the galaxy (galaxy.js), then they
      settle into a straight row that moves on its own, in order: Books 1, 2 and 3, the AI
      guide, then the ones still being made. The row holds every guide twice so it can loop
      without a seam; the second copy is hidden from screen readers and from the keyboard. -->
