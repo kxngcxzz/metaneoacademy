@@ -90,12 +90,12 @@ TEXT = [
 # "Get notified" where the store shows a Buy button. Each line must be found.
 ANIMATION = 'The AI Animation Method'
 ONLY_HERE = [
-    ('On sale soon, when our new shop opens. Leave your email and we’ll tell you.', 'Secure checkout by Shopify. Instant download.'),
-    ('First one on sale soon, more loading', 'One on sale, more loading'),
-    ('How to make videos without filming. On sale soon.', 'How to make videos without filming.'),
-    ('is £39.99, on sale soon.', 'is £39.99.'),
-    ('<b>£39.99</b> · On sale soon', '<b>£39.99</b> · One-time payment'),
-    ('· <b>On sale soon</b>', '· <b>On sale</b>'),
+    ('Out soon, when our new shop opens. Leave your email and we’ll tell you.', 'Secure checkout by Shopify. Instant download.'),
+    ('First one out soon, more loading', 'One out now, more loading'),
+    ('How to make videos without filming. Out soon.', 'How to make videos without filming.'),
+    ('is £39.99, out soon.', 'is £39.99.'),
+    ('<b>£39.99</b> · Out soon', '<b>£39.99</b> · One-time payment'),
+    ('· <b>Out soon</b>', '· <b>Out now</b>'),
 ]
 seen_here = set()
 
