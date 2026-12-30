@@ -15,7 +15,10 @@
   </div>
   <div class="wrap foot-bottom"><span>&copy; {{ 'now' | date: '%Y' }} Meta Neo Academy &middot; United Kingdom</span><span>{{ section.settings.tagline }}</span></div>
 </footer>
-<style>.mn-cookie-answered #shopify-pc__banner{display:none!important}</style>
+<style>.mn-cookie-answered #shopify-pc__banner{display:none!important}
+/* undo what browsers add to anything in the top layer; :where lets Shopify's own rules win */
+:where(#shopify-pc__banner[popover],#shopify-pc__prefs[popover]){inset:auto;color:inherit}
+:where(#shopify-pc__prefs[popover]){inset:0 0 auto;width:auto;height:0;padding:0;border:0;background:none;overflow:visible}</style>
 <script>
 /* "Cookies" opens Shopify's cookie preferences when the store's cookie banner is on
    (Settings > Customer privacy); otherwise it falls through to the cookie section
@@ -24,6 +27,23 @@ document.addEventListener('click',function(e){
   var a=e.target.closest('.mn-cookies');if(!a)return;
   if(window.privacyBanner&&typeof window.privacyBanner.showPreferences==='function'){e.preventDefault();window.privacyBanner.showPreferences();}
 });
+/* Some browser extensions (Dropship.io's is one) lay an invisible sheet over the bottom of every
+   page, above everything else, and it swallows the presses meant for the cookie box. The browser's
+   top layer sits above any z-index, so the box and its preferences are shown there. */
+(function(){
+  if(!('popover' in HTMLElement.prototype)||!window.MutationObserver)return;
+  function lift(el){
+    if(!el||el.hasAttribute('popover'))return;
+    el.setAttribute('popover','manual');
+    function sync(){
+      var want=el.style.display==='block',open=el.matches(':popover-open');
+      if(want&&!open)el.showPopover();else if(!want&&open)el.hidePopover();
+    }
+    new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['style']});sync();
+  }
+  function look(){lift(document.getElementById('shopify-pc__banner'));lift(document.getElementById('shopify-pc__prefs'))}
+  new MutationObserver(look).observe(document.body,{childList:true});look();
+})();
 /* Shopify's cookie banner waits for its server to answer before it closes, so on a slow
    connection the buttons look dead, and with an ad blocker the banner is back on every page.
    Here it closes as soon as someone answers. If the answer was not saved, the same answer is
