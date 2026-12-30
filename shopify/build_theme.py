@@ -86,6 +86,39 @@ TEXT = [
     ('share data with Google, Meta and Whop respectively', 'share data with Google and Meta respectively'),
 ]
 
+# The Legal page has to say what THIS shop really stores and loads. The static site had its own
+# cookie banner, Google Analytics and the Meta Pixel; the store has Shopify's banner and neither
+# of those. If the Google or Facebook app is ever added in Shopify, change the last line of
+# "What is used if you accept". Every line below must be found, or the build stops.
+LEGAL = [
+    ('analytics about how visitors use our website, collected only with your consent',
+     'how visitors use our website. Analytics cookies are only used with your consent'),
+    ('<li><strong>Name</strong>: when you complete a contact or booking form</li>',
+     '<li><strong>Name and billing details</strong>: when you buy from us or send us a message</li>'),
+    ('Shopify (payments and email list, with hCaptcha to stop spam sign-ups), Pendora Downloads (product delivery), Google Analytics and Meta (analytics and advertising, only with consent).</p>',
+     'Shopify (our shop, payments and email list, with hCaptcha to stop spam sign-ups, and analytics and advertising only with your consent) and Pendora Downloads (product delivery).</p><p>Shopify also keeps a longer <a href="/policies/privacy-policy">privacy notice for the shop</a>, which covers everything it handles for us.</p>'),
+    ('<strong>Analytics data</strong>: retained by Google Analytics for 14 months, and only collected if you accepted cookies',
+     '<strong>Analytics data</strong>: held by Shopify for as long as its own rules allow, and cookies are only used for it if you accepted them'),
+    ('Our processors are Shopify (payments and email list, with hCaptcha to stop spam sign-ups), Pendora Downloads (product delivery), and, only with your consent, Google and Meta for analytics and advertising. Some of these transfer',
+     'Our processors are Shopify (our shop, payments and email list, with hCaptcha to stop spam sign-ups, and analytics and advertising only with your consent) and Pendora Downloads (product delivery). They may transfer'),
+    ('Effective date: November 2026', 'Effective date: December 2026'),
+    ('<h3>Nothing is set until you accept</h3><p>When you first arrive you are asked to accept or reject non-essential cookies. Rejecting takes one click, exactly like accepting. If you reject, or if you simply ignore the choice, no analytics or advertising script is loaded at all.</p>',
+     '<h3>You choose first</h3><p>In the UK, and anywhere else the law asks for it, you are asked to accept or decline non-essential cookies when you first arrive. Declining takes one click, exactly like accepting. If you decline, or simply ignore the choice, analytics and advertising cookies are not set. Shopify may still record basic visit information without cookies, to run and protect the shop.</p>'),
+    ('<h3>What loads if you accept</h3><ul><li><strong>Google Analytics 4</strong>: how many people visit, which pages they read, and how they found us. Used to improve the site.</li><li><strong>Meta Pixel</strong>: measures whether our Instagram and Facebook advertising works, and allows us to show ads to people who have visited.</li></ul><p>These set cookies in your browser and share data with Google and Meta respectively, who act as our processors. They may transfer data outside the UK under their own safeguards.</p>',
+     '<h3>What is used if you accept</h3><ul><li><strong>Shopify analytics</strong>: how many people visit, which pages they read, how they found us, and which pages lead to sales. Used to improve the site.</li><li><strong>Shopify marketing</strong>: helps show and measure adverts.</li></ul><p>Shopify runs our shop and may transfer data outside the UK under its own safeguards. We do not use Google Analytics or the Meta Pixel on this site at the moment. If we add them, they will follow the same choice and we will list them here.</p>'),
+    ('<p>Two things are stored on your device regardless, because the site cannot work correctly without them, and neither tracks you: your cookie choice itself, so you are not asked again on every page; and a record that an order confirmation has already been counted, so refreshing that page does not report a second sale.</p>',
+     '<p>A few things are stored on your device whatever you choose, because the shop cannot work without them: what is in your basket, your country and currency, what Shopify needs to keep the shop secure, and your cookie choice, so you are not asked again on every page.</p>'),
+    ('<br>PLATFORM: <a href="https://whop.com/metaneo" target="_blank" rel="noopener">whop.com/metaneo</a>', ''),
+]
+
+
+def legal(s):
+    for a, c in LEGAL:
+        assert s.count(a) == 1, 'legal page: %d of: %s' % (s.count(a), a[:80])
+        s = s.replace(a, c)
+    return s
+
+
 # The AI Animation Method is sold only in this store, so the static site shows
 # "Get notified" where the store shows a Buy button. Each line must be found.
 ANIMATION = 'The AI Animation Method'
@@ -341,6 +374,7 @@ def main():
         write('assets/page-%s.css' % key, css)
         metas[key] = meta_of(src)
         content = convert((lds + '\n' if lds else '') + body + ('\n' + tail if tail else ''))
+        if key == 'legal': content = legal(content)
         write('sections/%s.liquid' % sec, section(content, label))
         write('templates/%s.json' % tpl, json.dumps({'sections': {'main': {'type': sec, 'settings': {}}}, 'order': ['main']}, indent=2))
 
