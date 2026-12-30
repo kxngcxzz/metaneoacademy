@@ -574,9 +574,9 @@ html.js .in-name{display:none}
 .scrolly .eb-land{scale:calc(1 + var(--h,0) * .16)}
 
 /* ============ A BOOK'S OWN PAGE (book*.html) ============
-   THE TOP: the words, then the book standing between four phones that are already playing.
-   --p is how wide a phone is. It follows the height of the window too, so the phones are
-   on screen before anyone scrolls. */
+   THE TOP: the words, then the book standing between four phones that are already playing
+   (AI Animation Method) or four pages from inside (the social media books). --p is how wide
+   a phone is. It follows the height of the window too, so they are on screen before anyone scrolls. */
 .an-hero.eb-hero{--ext:300px;--p:clamp(max(150px,min(15.4vw,176px)),22.5vh,min(max(150px,15.4vw),232px));padding:clamp(104px,14vh,136px) 0 40px}
 /* the galaxy fades out before the words that come next */
 .an-hero .eb-sky{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext)),transparent calc(100% - 30px));mask-image:linear-gradient(180deg,#000 calc(100% - var(--ext)),transparent calc(100% - 30px))}
@@ -596,6 +596,15 @@ html.js .in-name{display:none}
 .an-stage .rl-card:nth-of-type(3){order:4;z-index:2;margin-right:12px;transform:rotateY(-9deg);transform-origin:0 50%}
 .an-stage .rl-card:nth-of-type(4){order:5;width:calc(var(--p) * .88);transform:rotateY(-17deg);transform-origin:0 50%}
 @media(hover:hover){.an-stage .rl-card:nth-of-type(n):hover{transform:none;z-index:4}}
+/* the social media books show pages from inside instead of phones. Each one is only ever covered
+   on its right side, so all four headings can be read */
+.an-stage .an-leaf{flex:0 0 auto;width:calc(var(--p) * 1.2);margin:0 calc(var(--p) * -.1) 26px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.an-leaf img{display:block;width:100%;height:auto;border-radius:7px;filter:brightness(1.34);box-shadow:0 0 0 1px rgba(170,205,240,.3),0 30px 50px -12px #000}
+.an-stage .an-leaf:nth-of-type(1){order:1;width:calc(var(--p) * 1.06);transform:rotateY(17deg) rotate(-2.5deg);transform-origin:100% 100%}
+.an-stage .an-leaf:nth-of-type(2){order:2;z-index:2;transform:rotateY(9deg) rotate(-1deg);transform-origin:100% 100%}
+.an-stage .an-leaf:nth-of-type(3){order:4;z-index:1;margin-left:calc(var(--p) * .035);transform:rotateY(-9deg) rotate(1deg);transform-origin:0 100%}
+.an-stage .an-leaf:nth-of-type(4){order:5;z-index:2;width:calc(var(--p) * 1.06);margin-left:calc(var(--p) * -.235);transform:rotateY(-17deg) rotate(2.5deg);transform-origin:0 100%}
+@media(hover:hover){.an-stage .an-leaf:nth-of-type(n):hover{transform:none;z-index:4}}
 .an-cap{position:relative;z-index:4;width:max-content;max-width:100%;margin:8px auto 0;padding:11px 22px;border-radius:999px;font-size:15px;line-height:1.45;color:#e3eaf2;background:rgba(6,10,17,.8);box-shadow:inset 0 0 0 1px rgba(170,205,240,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-wrap:balance}
 @media(max-width:760px){
   .an-hero.eb-hero{--p:min(52vw,220px);--ext:150px;padding:102px 0 26px}
@@ -603,9 +612,11 @@ html.js .in-name{display:none}
   .an-stage::-webkit-scrollbar{display:none}
   .an-book{order:0;margin:0;width:min(55vw,232px);filter:none}
   .an-stage .rl-card:nth-of-type(n){order:0;width:var(--p);margin:0;transform:none;scroll-snap-align:center}
+  .an-stage .an-leaf:nth-of-type(n){order:0;width:min(58vw,250px);margin:0;transform:none;scroll-snap-align:center}
+  .an-stage .an-leaf:nth-of-type(1){order:1}   /* the contents page last: it repeats the title */
   .an-cap{border-radius:20px;padding:10px 18px;font-size:14.5px}
 }
-@media(prefers-reduced-motion:reduce){.an-stage .rl-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.an-stage .rl-card,.an-stage .an-leaf{transition:none}}
 
 /* WHAT YOU GET: three pages of the book on the left, the card on the right */
 .an-get.px-lib{padding:100px 0 96px}
