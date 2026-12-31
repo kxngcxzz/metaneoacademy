@@ -22,7 +22,7 @@ names exactly (the theme finds them by name):
 - `reel-camera.mp4`, `reel-automation.mp4`, `reel-agent.mp4`, `reel-chip.mp4`
 - the seven silent previews: `reel-camera-peek.mp4`, `reel-automation-peek.mp4`, `reel-agent-peek.mp4`, `reel-chip-peek.mp4`,
   `voiced-players-peek.mp4`, `voiced-engine-peek.mp4`, `voiced-after-post-peek.mp4`
-- the twelve silent clips in the phones on the book pages: `voiced-players-1-peek.mp4` to `-4-peek.mp4`,
+- no longer used since the social media book pages went back to still pages (kept in the store, nothing links to them): `voiced-players-1-peek.mp4` to `-4-peek.mp4`,
   `voiced-engine-1-peek.mp4` to `-4-peek.mp4`, `voiced-after-post-1-peek.mp4` to `-4-peek.mp4`
 - the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `voiced-*.webp`, and the book pages `page-gs-*`, `page-ce-*`, `page-alg-*`
 - `social-media-monetisation-2026.pdf` (the free database)
