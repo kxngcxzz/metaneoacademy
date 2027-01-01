@@ -464,7 +464,7 @@ def page_meta(metas):
             "  if template.name == 'blog' and blog.articles_count == 0", "    assign m_robots = 'noindex, follow'", '  endif',
             '  if m_og_title == blank', '    assign m_og_title = m_title', '  endif',
             # newer share pictures are in Content > Files, the first ones are theme assets
-            '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-'", '    assign m_src = m_img | file_url', '  endif',
+            '  assign m_src = m_img | asset_url', "  if m_img contains 'share-ai-' or m_img contains 'share-attention'", '    assign m_src = m_img | file_url', '  endif',
             # an article shares its own picture; ours have a version with the logo on it
             '  if article.image', '    assign m_src = article.image | image_url: width: 1200, height: 630, crop: \'center\'',
             '    case article.handle',
