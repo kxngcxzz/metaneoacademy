@@ -12,21 +12,11 @@ Last verified: all 10 pages at 375 / 768 / 1440 px and at device pixel ratio 1 a
 
 Things only the owner can do. Roughly in order of how much they cost if left.
 
-### 1. The free guide advertises a product that does not exist — LIVE NOW
+### 1. The free guide: now Attention to Income (2027 edition)
 
-Page 22 of `social-media-monetisation-2026.pdf`, the final page, item 4 under
-**"4 · THE FULL SYSTEM"**, sitting directly above the buy button:
-
-> **The Social Media Funnel Playbook**
-> The step-by-step guide to building your landing pages, your offer and the automated
-> emails that turn leads into sales.
-
-It is the only title in the PDF that is not a Meta Neo product. Every person who downloads
-the guide reads about it and cannot buy it.
-
-Three ways out: build it, cut item 4, or rename it to something that exists. All three need
-the source file the PDF was designed in — the text cannot be edited cleanly in the PDF
-itself without covering the original type and redrawing it in the embedded font.
+Since 1 January 2027 the free PDF is `attention-to-income-2027.pdf`, "Attention to Income: Your 2027 Head
+Start". Its last page lists only products that exist, each linked to its own page in the store. It is also
+part of the Series, so the copy in Pendora has to be the 2027 one.
 
 ### 2. Re-upload the three bookmarked ebooks to Whop
 

@@ -25,7 +25,8 @@ names exactly (the theme finds them by name):
 - no longer used since the social media book pages went back to still pages (kept in the store, nothing links to them): `voiced-players-1-peek.mp4` to `-4-peek.mp4`,
   `voiced-engine-1-peek.mp4` to `-4-peek.mp4`, `voiced-after-post-1-peek.mp4` to `-4-peek.mp4`
 - the still pictures that go with them (already uploaded to the store): `reel-*.webp`, `voiced-*.webp`, and the book pages `page-gs-*`, `page-ce-*`, `page-alg-*`
-- `social-media-monetisation-2026.pdf` (the free database)
+- `attention-to-income-2027.pdf` (the free database, Attention to Income), plus its pictures: `book3d-attention-*`, `cover-attention-*`, `share-attention.jpg`, `inside-free-2027-*`
+- `social-media-monetisation-2026.pdf` (last year's edition; kept so links people already have still work)
 - `meta-neo-icon.png`, the browser tab icon (already uploaded; it's the website's `favicon.png` under a new name)
 - `3-gap-diagnostic.pdf` (dropped as a download in December 2026; kept only so links in old emails work)
 
@@ -64,7 +65,7 @@ or buyers can get two emails. Attach:
 
 - each guide: its PDF
 - The AI Animation Method: three files, the PDF (the copy with clickable contents), the AI Animation Starter Pack zip and the AI Animation Maker skill
-- the Series: the three guide PDFs, Social Media Monetisation 2026, and the Creator Bonus Pack files
+- the Series: the three guide PDFs, Attention to Income, and the Creator Bonus Pack files
 
 The store says buyers get a download link on the order confirmation page and by email, so check
 both with a test order. The privacy policy names Pendora; change it there if the app changes.
@@ -142,8 +143,9 @@ be turned off under **Online Store → Preferences**, but then bots can fill the
 ## 13. Redirects
 **Content → Menus → View URL redirects → Import** → `store/redirects.csv`. Old links such as
 `/book.html` and `/ebooks.html` then land on the new pages, which keeps Google rankings.
-After step 3, also add redirects from `/social-media-monetisation-2026.pdf` and
-`/3-gap-diagnostic.pdf` to the file links Shopify shows you in Content → Files.
+After step 3, also add redirects to the file links Shopify shows you in Content → Files:
+`/attention-to-income-2027.pdf` and the old `/social-media-monetisation-2026.pdf` both go to the 2027 PDF,
+and `/3-gap-diagnostic.pdf` goes to its own file.
 
 ## 14. Test, then launch
 1. Place a test order for one guide and for the Series. Check the download links arrive.

@@ -44,7 +44,8 @@ ARTICLES = {
     'blog-why-social-media-isnt-bringing-customers.html': 'share-article-customers.jpg',
 }
 FILES = ('.mp4', '.pdf')            # served from Shopify Files (Content > Files)
-FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'seconds-', 'till-', 'share-article-', 'page-gs-', 'page-ce-', 'page-alg-')   # images also served from Files
+FILE_PREFIXES = ('reel-', 'voiced-', 'book3d-', 'hero-feed-', 'galaxy-', 'share-ai-', 'inside-ani-', 'inside-free-', 'bridge-', 'steps-', 'shop-', 'seconds-', 'till-', 'share-article-', 'page-gs-', 'page-ce-', 'page-alg-',
+                 'cover-attention', 'share-attention')   # images also served from Files
 
 
 def in_files(name):
