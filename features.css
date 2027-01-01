@@ -665,6 +665,8 @@ html.js .in-name{display:none}
 .an-in .fit b,.an-in p+ul{display:block}
 .an-in .fit b{margin-bottom:12px}
 .an-in p{margin-top:18px}
+.an-in>p:first-child{margin-top:0;max-width:66ch}
+.an-folds+h2{margin-top:clamp(44px,5vw,62px)}
 @supports(interpolate-size:allow-keywords){
   .an-folds{interpolate-size:allow-keywords}
   .an-folds details::details-content{height:0;overflow:hidden;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}

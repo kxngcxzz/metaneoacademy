@@ -185,8 +185,9 @@ def map_url(u, jsonld=False):
 PRICE_OF = {'19.99': 'guide', '44.99': 'series', '59.97': 'was', '39.98': 'two',
             '14.98': 'save', '5.01': 'rest', '15': 'per', '14': 'saveover', '39.99': 'animation'}
 
-# what other companies charge stays as written: Claude, about £20 a month
-NOT_OURS = {'20'}
+# what other companies charge stays as written: Claude, about £20 a month, or
+# about £25 with an AI voice
+NOT_OURS = {'20', '25'}
 
 
 def live_prices(s):
